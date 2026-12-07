@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect width="128" height="128" rx="24" fill="#1A4B4B"/>
+  <g id="sri-yantra-emblem">
+    <circle cx="64.00" cy="64.00" r="50.44" fill="none" stroke="#F7F5F0" stroke-width="1.14"/>
+    <circle cx="64.00" cy="64.00" r="48.62" fill="none" stroke="#F7F5F0" stroke-width="0.47" opacity="0.55"/>
+    <path d="M 64.00 23.44 C 66.54 17.85, 71.17 16.32, 73.54 16.06 C 75.62 17.21, 79.31 20.39, 79.52 26.53" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 79.52 26.53 C 84.01 22.34, 88.87 22.69, 91.16 23.36 C 92.65 25.22, 94.84 29.57, 92.68 35.32" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 92.68 35.32 C 98.43 33.16, 102.78 35.35, 104.64 36.84 C 105.31 39.13, 105.66 43.99, 101.47 48.48" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 101.47 48.48 C 107.61 48.69, 110.79 52.38, 111.94 54.46 C 111.68 56.83, 110.15 61.46, 104.56 64.00" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 104.56 64.00 C 110.15 66.54, 111.68 71.17, 111.94 73.54 C 110.79 75.62, 107.61 79.31, 101.47 79.52" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 101.47 79.52 C 105.66 84.01, 105.31 88.87, 104.64 91.16 C 102.78 92.65, 98.43 94.84, 92.68 92.68" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 92.68 92.68 C 94.84 98.43, 92.65 102.78, 91.16 104.64 C 88.87 105.31, 84.01 105.66, 79.52 101.47" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 79.52 101.47 C 79.31 107.61, 75.62 110.79, 73.54 111.94 C 71.17 111.68, 66.54 110.15, 64.00 104.56" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 64.00 104.56 C 61.46 110.15, 56.83 111.68, 54.46 111.94 C 52.38 110.79, 48.69 107.61, 48.48 101.47" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 48.48 101.47 C 43.99 105.66, 39.13 105.31, 36.84 104.64 C 35.35 102.78, 33.16 98.43, 35.32 92.68" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 35.32 92.68 C 29.57 94.84, 25.22 92.65, 23.36 91.16 C 22.69 88.87, 22.34 84.01, 26.53 79.52" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 26.53 79.52 C 20.39 79.31, 17.21 75.62, 16.06 73.54 C 16.32 71.17, 17.85 66.54, 23.44 64.00" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 23.44 64.00 C 17.85 61.46, 16.32 56.83, 16.06 54.46 C 17.21 52.38, 20.39 48.69, 26.53 48.48" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 26.53 48.48 C 22.34 43.99, 22.69 39.13, 23.36 36.84 C 25.22 35.35, 29.57 33.16, 35.32 35.32" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 35.32 35.32 C 33.16 29.57, 35.35 25.22, 36.84 23.36 C 39.13 22.69, 43.99 22.34, 48.48 26.53" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <path d="M 48.48 26.53 C 48.69 20.39, 52.38 17.21, 54.46 16.06 C 56.83 16.32, 61.46 17.85, 64.00 23.44" fill="none" stroke="#F7F5F0" stroke-width="0.884" stroke-linejoin="round"/>
+    <circle cx="64.00" cy="64.00" r="40.30" fill="none" stroke="#F7F5F0" stroke-width="0.83"/>
+    <path d="M 75.94 35.17 C 81.76 31.70, 88.77 34.06, 91.94 36.06 C 93.94 39.23, 96.30 46.24, 92.83 52.06" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 92.83 52.06 C 99.39 53.72, 102.68 60.34, 103.52 64.00 C 102.68 67.66, 99.39 74.28, 92.83 75.94" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 92.83 75.94 C 96.30 81.76, 93.94 88.77, 91.94 91.94 C 88.77 93.94, 81.76 96.30, 75.94 92.83" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 75.94 92.83 C 74.28 99.39, 67.66 102.68, 64.00 103.52 C 60.34 102.68, 53.72 99.39, 52.06 92.83" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 52.06 92.83 C 46.24 96.30, 39.23 93.94, 36.06 91.94 C 34.06 88.77, 31.70 81.76, 35.17 75.94" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 35.17 75.94 C 28.61 74.28, 25.32 67.66, 24.48 64.00 C 25.32 60.34, 28.61 53.72, 35.17 52.06" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 35.17 52.06 C 31.70 46.24, 34.06 39.23, 36.06 36.06 C 39.23 34.06, 46.24 31.70, 52.06 35.17" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <path d="M 52.06 35.17 C 53.72 28.61, 60.34 25.32, 64.00 24.48 C 67.66 25.32, 74.28 28.61, 75.94 35.17" fill="none" stroke="#F7F5F0" stroke-width="0.936" stroke-linejoin="round"/>
+    <circle cx="64.00" cy="64.00" r="30.94" fill="none" stroke="#F7F5F0" stroke-width="0.94"/>
+    <polygon points="64.00,34.88 88.96,81.68 39.04,81.68" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,43.72 85.32,74.92 42.68,74.92" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,51.52 80.12,69.20 47.88,69.20" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,57.76 73.36,75.44 54.64,75.44" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,93.12 88.96,46.32 39.04,46.32" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,85.32 85.32,53.08 42.68,53.08" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,78.04 80.64,58.80 47.36,58.80" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,71.28 74.92,51.52 53.08,51.52" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <polygon points="64.00,68.16 69.72,58.80 58.28,58.80" fill="none" stroke="#F7F5F0" stroke-width="0.99" stroke-linejoin="miter"/>
+    <circle cx="64.00" cy="64.00" r="1.87" fill="#D49A2A"/>
+  </g>
+</svg>

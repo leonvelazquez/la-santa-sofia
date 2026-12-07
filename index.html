@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Santa Sofía | Sacred Mayan Ceremonies &amp; Private In-Villa Yoga in Akumal</title>
+  <meta name="description" content="Bilingual Mayan &amp; symbolic wedding ceremonies, surprise cenote proposals, and private in-villa yoga in Akumal, Riviera Maya. Led by Sofía." />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F7F5F0;
+      --bg-surface: #EFECE4;
+      --bg-deep: #163F40;
+      --bg-deep-2: #102F30;
+      --ink-primary: #142222;
+      --ink-secondary: #435555;
+      --ink-on-dark: #F7F5F0;
+      --ink-on-dark-muted: #CBD6D4;
+      --accent-crimson: #B52B25;
+      --accent-crimson-hover: #96201B;
+      --accent-gold: #D49A2A;
+      --hairline: rgba(22, 63, 64, 0.14);
+      --hairline-dark: rgba(247, 245, 240, 0.18);
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Strict 3-size body scale below hero */
+      --text-heading: clamp(2.1rem, 3.6vw, 3.15rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.9375rem;
+
+      --radius: 4px;
+      --max-w: 1220px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    /* Header: borderless over hero, clean surface separation on scroll */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 1.15rem 0;
+      color: var(--ink-on-dark);
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out), padding 220ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background: rgba(247, 245, 240, 0.96);
+      backdrop-filter: blur(10px);
+      color: var(--ink-primary);
+      border-bottom-color: var(--hairline);
+      padding: 0.8rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .site-header .emblem-light { display: none; }
+    .site-header .emblem-dark { display: block; }
+    .site-header.scrolled .emblem-light { display: block; }
+    .site-header.scrolled .emblem-dark { display: none; }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      opacity: 0.9;
+      transition: opacity 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Connected segmented control for language */
+    .seg-control {
+      display: inline-flex;
+      border: 1px solid currentColor;
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: var(--text-sm);
+    }
+
+    .seg-control button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0.35rem 0.65rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .seg-control button[aria-pressed="true"] {
+      background: var(--ink-on-dark);
+      color: var(--bg-deep);
+    }
+
+    .site-header.scrolled .seg-control button[aria-pressed="true"] {
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.55rem;
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover { background: var(--accent-crimson-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-deep {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.55rem;
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+      border: 0;
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-deep:hover { background: var(--bg-deep-2); transform: translateY(-1px); }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.55rem;
+      background: var(--bg-page);
+      color: var(--bg-deep);
+      border: 0;
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-light:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .header-cta { padding: 0.55rem 1.05rem; }
+
+    /* Hero: full-bleed photographic takeover from y=0 */
+    .hero {
+      position: relative;
+      min-height: clamp(640px, 90dvh, 880px);
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      padding: 8rem 0 clamp(4rem, 9vh, 6.5rem);
+      background-color: var(--bg-deep-2);
+      color: var(--ink-on-dark);
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    /* Clean lower-third contrast clearing without muddying the sunbeams */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 47, 48, 0.52) 0%,
+        rgba(16, 47, 48, 0.18) 38%,
+        rgba(16, 47, 48, 0.72) 76%,
+        rgba(16, 47, 48, 0.92) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+    }
+
+    .hero h1 {
+      margin: 0 0 1.25rem;
+      font-family: var(--font-display);
+      font-size: clamp(3.15rem, 6.8vw, 6.1rem);
+      font-weight: 500;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      margin: 0 0 2rem;
+      max-width: 48ch;
+      font-size: var(--text-body);
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Audience Path Switcher Bar (Connected segmented tabs) */
+    .path-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--hairline);
+      padding: 1.5rem 0;
+    }
+
+    .path-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .path-label {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .audience-tabs {
+      display: inline-flex;
+      border: 1px solid var(--bg-deep);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .audience-tabs button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--bg-deep);
+      padding: 0.65rem 1.25rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .audience-tabs button[aria-selected="true"] {
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+    }
+
+    /* Shared Section Rhythm */
+    section {
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--bg-deep);
+    }
+
+    h3 {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--bg-deep);
+    }
+
+    p {
+      margin: 0 0 1.15rem;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 62ch;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    /* Editorial Alternating Experience Rows (Zero generic 3-col card cage) */
+    .experience-row {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+      padding: clamp(2.5rem, 4.5vw, 3.75rem) 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .experience-row.reverse {
+      grid-template-columns: 0.88fr 1.12fr;
+    }
+
+    .experience-row.reverse .exp-media { order: 2; }
+    .experience-row.reverse .exp-copy { order: 1; }
+
+    .exp-media {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--bg-surface);
+      aspect-ratio: 4 / 3;
+    }
+
+    .exp-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms var(--ease-out);
+    }
+
+    .exp-media:hover img { transform: scale(1.025); }
+
+    .exp-meta {
+      list-style: none;
+      padding: 0;
+      margin: 1.25rem 0 1.75rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .exp-meta li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: var(--text-sm);
+      color: var(--ink-primary);
+    }
+
+    .exp-meta li span:first-child { color: var(--ink-secondary); }
+    .exp-meta li span:last-child { font-weight: 500; text-align: right; }
+
+    /* Sofia Editorial Feature + Verified Testimonial */
+    .about-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .portrait-frame {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--bg-page);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .quote-block {
+      margin: 2rem 0 0;
+      padding: 1.5rem 0 0 1.5rem;
+      border-left: 2px solid var(--accent-crimson);
+    }
+
+    .quote-block blockquote {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      font-style: italic;
+      line-height: 1.38;
+      color: var(--ink-primary);
+    }
+
+    .quote-block cite {
+      display: block;
+      font-style: normal;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    .collaborators-strip {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 1rem 2.5rem;
+    }
+
+    .collaborators-strip .collab-title {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .collaborators-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--bg-deep);
+    }
+
+    /* B2B Deep Cenote Teal Section */
+    .b2b-section {
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+    }
+
+    .b2b-section h2, .b2b-section h3 { color: var(--ink-on-dark); }
+    .b2b-section p { color: var(--ink-on-dark-muted); }
+
+    .b2b-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.75rem 0 2rem;
+      font-size: var(--text-sm);
+    }
+
+    .spec-table tr { border-bottom: 1px solid var(--hairline-dark); }
+    .spec-table tr:first-child { border-top: 1px solid var(--hairline-dark); }
+    .spec-table th {
+      text-align: left;
+      padding: 0.85rem 1rem 0.85rem 0;
+      font-weight: 500;
+      color: var(--ink-on-dark-muted);
+      width: 40%;
+    }
+    .spec-table td {
+      padding: 0.85rem 0;
+      color: var(--ink-on-dark);
+      font-weight: 500;
+    }
+
+    /* Clean Form Surfaces */
+    .form-panel {
+      background: var(--bg-deep-2);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    .b2c-inquiry-section {
+      background: var(--bg-page);
+    }
+
+    .b2c-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .b2c-form-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: clamp(1.75rem, 3vw, 2.5rem);
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: var(--radius);
+      font-size: var(--text-body);
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .field input:focus, .field select:focus {
+      outline: 2px solid var(--accent-crimson);
+      outline-offset: 1px;
+      border-color: var(--accent-crimson);
+    }
+
+    .b2b-section .field input,
+    .b2b-section .field select {
+      background: rgba(247, 245, 240, 0.08);
+      border-color: var(--hairline-dark);
+      color: var(--ink-on-dark);
+    }
+
+    .b2b-section .field select option {
+      background: var(--bg-deep-2);
+      color: var(--ink-on-dark);
+    }
+
+    .b2b-section .field input::placeholder { color: rgba(203, 214, 212, 0.7); }
+
+    .form-note {
+      margin: 0.85rem 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+    }
+
+    .b2b-section .form-note { color: var(--ink-on-dark-muted); }
+
+    .form-confirm {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      background: rgba(22, 63, 64, 0.1);
+      color: var(--bg-deep);
+      border-left: 3px solid var(--bg-deep);
+    }
+
+    .b2b-section .form-confirm {
+      background: rgba(212, 154, 42, 0.16);
+      color: var(--ink-on-dark);
+      border-left-color: var(--accent-gold);
+    }
+
+    .form-confirm.visible { display: block; }
+
+    /* Visual gallery pair in Yoga section */
+    .sunrise-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+    .sunrise-strip figure {
+      margin: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-surface);
+    }
+
+    .sunrise-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Print-Ready Partner Dossier Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 47, 48, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--hairline);
+      color: var(--ink-primary);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 90;
+      background: var(--bg-deep-2);
+      color: var(--ink-on-dark);
+      padding: 0.95rem 1.35rem;
+      border-radius: var(--radius);
+      border-left: 3px solid var(--accent-gold);
+      font-size: var(--text-sm);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+      max-width: 380px;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Footer */
+    footer {
+      background: var(--bg-deep-2);
+      color: var(--ink-on-dark-muted);
+      padding: 3.5rem 0 2.5rem;
+      font-size: var(--text-sm);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .footer-logo { height: 54px; width: auto; }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      color: var(--ink-on-dark);
+    }
+
+    .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    /* Mobile Sticky CTA Bar */
+    .mobile-sticky {
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .experience-row,
+      .experience-row.reverse,
+      .about-grid,
+      .b2b-grid,
+      .b2c-grid {
+        grid-template-columns: 1fr;
+      }
+      .experience-row.reverse .exp-media { order: 0; }
+      .experience-row.reverse .exp-copy { order: 1; }
+    }
+
+    @media (max-width: 720px) {
+      .header-cta { display: none; }
+      .sunrise-strip { grid-template-columns: 1fr; }
+      body { padding-bottom: 72px; }
+      .mobile-sticky {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 70;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+        padding: 0.75rem 1rem;
+        background: rgba(247, 245, 240, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--hairline);
+      }
+      .mobile-sticky a {
+        text-align: center;
+        padding: 0.78rem 0.75rem;
+        font-size: 0.9375rem;
+      }
+      .toast { bottom: 5.5rem; right: 1rem; left: 1rem; max-width: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body > *:not(.modal-backdrop) { display: none !important; }
+      .modal-backdrop { position: static; background: #fff; padding: 0; display: block !important; }
+      .modal-sheet { max-height: none; overflow: visible; padding: 0; }
+      .modal-close, .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="La Santa Sofía Home">
+        <img src="assets/brand/logo-emblem-dark.svg" alt="" class="brand-emblem emblem-dark" width="38" height="38" />
+        <img src="assets/brand/logo-emblem.svg" alt="" class="brand-emblem emblem-light" width="38" height="38" />
+        <span class="brand-name">La Santa Sofía</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#ceremonies" data-i18n="nav.ceremonies">Ceremonies</a>
+        <a href="#yoga" data-i18n="nav.yoga">In-Villa Yoga</a>
+        <a href="#partners" data-i18n="nav.partners">Planners &amp; Villas</a>
+        <a href="#sofia" data-i18n="nav.sofia">About Sofía</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="seg-control" role="group" aria-label="Language selector">
+          <button type="button" id="langEn" aria-pressed="true">EN</button>
+          <button type="button" id="langEs" aria-pressed="false">ES</button>
+        </div>
+        <a href="#inquire" class="btn-primary header-cta" data-i18n="nav.cta">Check availability</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-bleed photographic Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-media">
+        <img src="assets/images/hero-cenote.webp" alt="Candlelit Mayan marriage ceremony inside a jungle cenote near Akumal, photographed by Del Sol Photography" />
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <h1 data-i18n="hero.title">Sacred ceremonies and private villa yoga in Akumal</h1>
+        <p data-i18n="hero.subtitle">Bilingual Mayan weddings, surprise cenote proposals, and personalized oceanfront yoga led by Sofía across Akumal and the Riviera Maya.</p>
+        <a href="#inquire" class="btn-primary" data-i18n="hero.cta">Check date availability</a>
+      </div>
+    </section>
+
+    <!-- Connected Audience Pathway Switcher -->
+    <div class="path-bar">
+      <div class="container path-bar-inner">
+        <p class="path-label" data-i18n="path.label">Choose your pathway to explore services and availability</p>
+        <div class="audience-tabs" role="tablist" aria-label="Visitor pathway">
+          <button type="button" role="tab" id="tabB2C" aria-selected="true" data-i18n="path.b2c">Couples &amp; Villa Guests</button>
+          <button type="button" role="tab" id="tabB2B" aria-selected="false" data-i18n="path.b2b">Wedding Planners &amp; Villas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- B2C Experiences -->
+    <section id="ceremonies">
+      <div class="container">
+        <div class="section-intro">
+          <h2 data-i18n="exp.heading">Experiences crafted for presence</h2>
+          <p data-i18n="exp.intro">Every ceremony and yoga session is prepared personally by Sofía. Select an experience below to prefill your date inquiry directly.</p>
+        </div>
+
+        <!-- Experience 1: Mayan & Symbolic Weddings -->
+        <article class="experience-row">
+          <div class="exp-media">
+            <img src="assets/images/altar-mayan.webp" alt="Handcrafted sacred Mayan altar with marigold petals, red flowers, copal incense, and candlelight prepared by Sofía" loading="lazy" />
+          </div>
+          <div class="exp-copy">
+            <h2 data-i18n="exp1.title">Mayan &amp; symbolic weddings</h2>
+            <p data-i18n="exp1.desc">Intimate destination weddings, vow renewals, and ancestral Mayan blessings officiated in English, Spanish, or both. Includes custom floral mandala altar, copal incense, conch blessing, and seamless coordination with your photographer.</p>
+            <ul class="exp-meta">
+              <li><span data-i18n="meta.duration">Duration</span><span>30–45 min</span></li>
+              <li><span data-i18n="meta.languages">Languages</span><span data-i18n="meta.bilingual">English &amp; Spanish</span></li>
+              <li><span data-i18n="meta.locations">Settings</span><span data-i18n="exp1.loc">Cenotes, beaches &amp; private villas</span></li>
+            </ul>
+            <button type="button" class="btn-primary js-select-service" data-service="Mayan / Symbolic Wedding" data-i18n="exp1.cta">Inquire for a wedding ceremony</button>
+          </div>
+        </article>
+
+        <!-- Experience 2: Surprise Proposals -->
+        <article class="experience-row reverse">
+          <div class="exp-media">
+            <img src="assets/images/hero-cenote.webp" alt="Surprise marriage proposal blessing in a candlelit Akumal cenote" loading="lazy" />
+          </div>
+          <div class="exp-copy">
+            <h2 data-i18n="exp2.title">Surprise cenote &amp; beach proposals</h2>
+            <p data-i18n="exp2.desc">Turn a private proposal into an unforgettable blessing ritual. Sofía coordinates discreetly with local photographers and styling teams so the altar, candles, and timing unfold effortlessly when you arrive.</p>
+            <ul class="exp-meta">
+              <li><span data-i18n="meta.duration">Duration</span><span>20–30 min</span></li>
+              <li><span data-i18n="meta.prep">Coordination</span><span data-i18n="exp2.prep">Discreet pre-arrival planning</span></li>
+              <li><span data-i18n="meta.coverage">Area</span><span>Akumal &amp; Riviera Maya</span></li>
+            </ul>
+            <button type="button" class="btn-primary js-select-service" data-service="Surprise Marriage Proposal" data-i18n="exp2.cta">Plan a surprise proposal</button>
+          </div>
+        </article>
+
+        <!-- Experience 3: Private In-Villa Yoga -->
+        <article class="experience-row" id="yoga">
+          <div class="exp-media">
+            <img src="assets/images/yoga-palapa.webp" alt="Private beachfront palapa yoga deck in Akumal set with mats, blocks, and straps overlooking the Caribbean Sea" loading="lazy" />
+          </div>
+          <div class="exp-copy">
+            <h2 data-i18n="exp3.title">Private in-villa yoga in Akumal</h2>
+            <p data-i18n="exp3.desc">Sofía comes directly to your rented villa, beachfront terrace, or palapa in Akumal. Tailored for couples, families, and small friend groups of any experience level, with mats and props arranged for your stay.</p>
+            <ul class="exp-meta">
+              <li><span data-i18n="meta.group">Group size</span><span data-i18n="exp3.group">2 to 12 guests</span></li>
+              <li><span data-i18n="meta.zone">Service zone</span><span data-i18n="exp3.zone">Akumal Bay, Half Moon Bay &amp; North Akumal</span></li>
+              <li><span data-i18n="meta.level">Level</span><span data-i18n="exp3.level">Adapted live to every participant</span></li>
+            </ul>
+            <button type="button" class="btn-primary js-select-service" data-service="Private In-Villa Yoga (Akumal)" data-i18n="exp3.cta">Book a private villa session</button>
+          </div>
+        </article>
+
+        <div class="sunrise-strip">
+          <figure>
+            <img src="assets/images/yoga-sunrise.webp" alt="Sunrise beach yoga mats and cushions along Akumal Bay" loading="lazy" />
+          </figure>
+          <figure>
+            <img src="assets/images/yoga-villa.webp" alt="Private oceanfront villa terrace yoga practice in Akumal" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Sofia & Verified Social Proof -->
+    <section class="about-section" id="sofia">
+      <div class="container">
+        <div class="about-grid">
+          <div class="portrait-frame">
+            <img src="assets/images/sofia-portrait.webp" alt="Sofía of La Santa Sofía wearing her ceremonial crimson headband and woven huipil in Akumal" loading="lazy" />
+          </div>
+          <div>
+            <h2 data-i18n="about.heading">Led by Sofía, Akumal luminary and ceremonial guide</h2>
+            <p data-i18n="about.p1">Based in Akumal along the Cancún–Tulum corridor, Sofía unites deep respect for sacred ritual with warm, grounded presence. Through Epiphany Ceremonies and Yoga en Akumal, she welcomes couples, families, and destination wedding teams from the United States, Canada, Europe, and Mexico.</p>
+            <p data-i18n="about.p2">To protect the intimacy and quality of every gathering, Sofía accepts a limited number of ceremonies and private villa sessions each week.</p>
+
+            <div class="quote-block">
+              <blockquote>“Just returned from 6 weeks in Akumal. Yoga with Sophia was an absolute highlight of my stay. She came to the home in Akumal that I had rented and taught a small group of 2–4 people. Sophia seamlessly adapted the class to the various levels of yoga background in the students. Her life-wisdom, yoga instruction, and her beautiful voice... Yoga en Akumal is a timeless treasure.”</blockquote>
+              <cite>Tilda Doscher · Verified Akumal Villa Guest</cite>
+            </div>
+          </div>
+        </div>
+
+        <div class="collaborators-strip">
+          <p class="collab-title" data-i18n="about.collab">Trusted alongside Riviera Maya wedding &amp; hospitality teams</p>
+          <div class="collaborators-list">
+            <span>Del Sol Photography</span>
+            <span>Candle Boutique Weddings</span>
+            <span>La Buena Vida Akumal</span>
+            <span>Las Casitas Akumal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B Section: Wedding Planners & Villa Property Managers -->
+    <section class="b2b-section" id="partners">
+      <div class="container b2b-grid">
+        <div>
+          <h2 data-i18n="b2b.heading">For wedding planners, venues &amp; villa managers</h2>
+          <p data-i18n="b2b.intro">Partner with a reliable, bilingual officiant and private yoga instructor who understands destination timelines, photography lighting windows, and luxury guest standards.</p>
+
+          <table class="spec-table" aria-label="Operational specifications for partners">
+            <tbody>
+              <tr>
+                <th data-i18n="b2b.spec1.k">Ceremony format</th>
+                <td data-i18n="b2b.spec1.v">30–45 min Mayan or symbolic ritual, bilingual EN/ES</td>
+              </tr>
+              <tr>
+                <th data-i18n="b2b.spec2.k">Altar &amp; elements</th>
+                <td data-i18n="b2b.spec2.v">Fresh flowers, copal incense, candles &amp; conch included</td>
+              </tr>
+              <tr>
+                <th data-i18n="b2b.spec3.k">Villa guest yoga</th>
+                <td data-i18n="b2b.spec3.v">Direct service across Akumal Bay, Half Moon Bay &amp; North Akumal</td>
+              </tr>
+              <tr>
+                <th data-i18n="b2b.spec4.k">Partner terms</th>
+                <td data-i18n="b2b.spec4.v">Preferred partner rates, priority date holds &amp; fast WhatsApp confirmation</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <button type="button" class="btn-light" id="openDossierBtn" data-i18n="b2b.dossierBtn">Open 1-page printable partner dossier</button>
+        </div>
+
+        <div class="form-panel">
+          <h3 data-i18n="b2b.formTitle">Request partner rates &amp; date availability</h3>
+          <p data-i18n="b2b.formSub">Four fields. Direct response from Sofía within 24 hours.</p>
+
+          <form id="b2bForm" novalidate>
+            <div class="field">
+              <label for="b2bName" data-i18n="b2b.fName">Your name</label>
+              <input type="text" id="b2bName" required placeholder="Elena Morales" />
+            </div>
+            <div class="field">
+              <label for="b2bCompany" data-i18n="b2b.fCompany">Agency, venue, or villa name</label>
+              <input type="text" id="b2bCompany" required placeholder="Riviera Weddings / Akumal Villas" />
+            </div>
+            <div class="field">
+              <label for="b2bEmail" data-i18n="b2b.fEmail">Work email</label>
+              <input type="email" id="b2bEmail" required placeholder="elena@agency.com" />
+            </div>
+            <div class="field">
+              <label for="b2bType" data-i18n="b2b.fType">Partnership type</label>
+              <select id="b2bType">
+                <option value="Wedding Planner / Agency">Wedding Planner / Agency</option>
+                <option value="Luxury Villa / Property Manager">Luxury Villa / Property Manager</option>
+                <option value="Photographer / Creative Partner">Photographer / Creative Partner</option>
+                <option value="Boutique Hotel / Venue">Boutique Hotel / Venue</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary" id="b2bSubmitBtn" style="width:100%;" data-i18n="b2b.fSubmit">Connect via WhatsApp &amp; Email</button>
+            <p class="form-note" data-i18n="b2b.fNote">No phone number required upfront. We send clean partner sheets without competing branding.</p>
+            <div class="form-confirm" id="b2bConfirm" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2C Quick Inquiry ("Ask Later, Not Now") -->
+    <section class="b2c-inquiry-section" id="inquire">
+      <div class="container b2c-grid">
+        <div>
+          <h2 data-i18n="b2c.heading">Check availability in 30 seconds</h2>
+          <p data-i18n="b2c.p1">Share only your experience, estimated date, and contact. Sofía will confirm availability first, then guide you personally through every detail of your ceremony or villa session.</p>
+          <p data-i18n="b2c.p2">Direct WhatsApp: <strong>+52 984 876 2652</strong><br />Email: <strong>svelazis@hotmail.com</strong><br />Location: Carretera Federal Cancún–Tulum KM 256, Akumal, Quintana Roo</p>
+        </div>
+
+        <div class="b2c-form-panel">
+          <form id="b2cForm" novalidate>
+            <div class="field">
+              <label for="b2cService" data-i18n="b2c.fService">Experience</label>
+              <select id="b2cService">
+                <option value="Mayan / Symbolic Wedding">Mayan / Symbolic Wedding</option>
+                <option value="Surprise Marriage Proposal">Surprise Marriage Proposal</option>
+                <option value="Private In-Villa Yoga (Akumal)">Private In-Villa Yoga (Akumal)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b2cDate" data-i18n="b2c.fDate">Estimated date</label>
+              <input type="date" id="b2cDate" required />
+            </div>
+            <div class="field">
+              <label for="b2cContact" data-i18n="b2c.fContact">Your name &amp; WhatsApp or email</label>
+              <input type="text" id="b2cContact" required placeholder="Sarah &amp; Daniel · sarah@email.com" />
+            </div>
+            <button type="submit" class="btn-primary" id="b2cSubmitBtn" style="width:100%;" data-i18n="b2c.fSubmit">Send availability request on WhatsApp</button>
+            <p class="form-note" data-i18n="b2c.fNote">Opens a prefilled message directly to Sofía. Location, guest count, and altar preferences are coordinated after confirming your date.</p>
+            <div class="form-confirm" id="b2cConfirm" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <img src="assets/brand/logo-primary-dark.svg" alt="La Santa Sofía Akumal" class="footer-logo" />
+        <div class="footer-links">
+          <a href="#ceremonies" data-i18n="nav.ceremonies">Ceremonies</a>
+          <a href="#yoga" data-i18n="nav.yoga">In-Villa Yoga</a>
+          <a href="#partners" data-i18n="nav.partners">Planners &amp; Villas</a>
+          <a href="design-system.html">Brand &amp; Design System</a>
+          <a href="https://instagram.com/la.santa.sofia" target="_blank" rel="noopener">@la.santa.sofia</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 La Santa Sofía · Akumal, Quintana Roo, Mexico</span>
+        <span>Authentic photography from La Santa Sofía archive &amp; Del Sol Photography (credit preserved pending commercial web release).</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bar -->
+  <div class="mobile-sticky" aria-label="Quick contact actions">
+    <a href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal." target="_blank" rel="noopener" class="btn-primary">WhatsApp Sofía</a>
+    <a href="#inquire" class="btn-deep" data-i18n="mobile.quote">Check dates</a>
+  </div>
+
+  <!-- Printable 1-Page Partner Dossier Modal -->
+  <div class="modal-backdrop" id="dossierModal" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h2 id="dossierTitle" style="margin-bottom:0.25rem;">Partner Dossier: La Santa Sofía</h2>
+          <p style="margin:0; font-size:0.9375rem;">Sacred Mayan Ceremonies (Epiphany Ceremonies) &amp; Private In-Villa Yoga (Yoga en Akumal)</p>
+        </div>
+        <button type="button" class="modal-close" id="closeDossierBtn" aria-label="Close dossier">×</button>
+      </div>
+      <img src="assets/brand/b2b-partner-card.svg" alt="La Santa Sofía Partner Card" style="width:100%; border-radius:4px; margin-bottom:1.5rem; border:1px solid var(--hairline);" />
+      <h3>Ceremony Operational Checklist for Planners</h3>
+      <p><strong>Duration:</strong> 30 to 45 minutes (flexible for sunset photo windows). <strong>Languages:</strong> Fluent English, Spanish, or bilingual flow. <strong>Included:</strong> Custom floral mandala altar, copal incense, candles, conch shell blessing, and script personalization. <strong>Space required:</strong> 3m x 3m clear flat surface on beach, cenote platform, or villa terrace.</p>
+      <h3>Private In-Villa Yoga for Property Managers</h3>
+      <p><strong>Zone:</strong> Akumal Bay, Half Moon Bay, and North Akumal. <strong>Capacity:</strong> Couples, families, and small villa groups (2 to 12 guests). All mats, blocks, and straps provided upon request. Ideal addition to your Villa Guest Guide.</p>
+      <div class="no-print" style="display:flex; gap:1rem; margin-top:1.75rem; flex-wrap:wrap;">
+        <button type="button" class="btn-primary" onclick="window.print()">Print or Save as PDF</button>
+        <a href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20am%20a%20wedding%20planner%20%2F%20villa%20manager%20interested%20in%20partnering." target="_blank" rel="noopener" class="btn-deep">Message Sofía on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WA_NUMBER = '529848762652';
+
+    const copy = {
+      en: {
+        'nav.ceremonies': 'Ceremonies',
+        'nav.yoga': 'In-Villa Yoga',
+        'nav.partners': 'Planners & Villas',
+        'nav.sofia': 'About Sofía',
+        'nav.cta': 'Check availability',
+        'hero.title': 'Sacred ceremonies and private villa yoga in Akumal',
+        'hero.subtitle': 'Bilingual Mayan weddings, surprise cenote proposals, and personalized oceanfront yoga led by Sofía across Akumal and the Riviera Maya.',
+        'hero.cta': 'Check date availability',
+        'path.label': 'Choose your pathway to explore services and availability',
+        'path.b2c': 'Couples & Villa Guests',
+        'path.b2b': 'Wedding Planners & Villas',
+        'exp.heading': 'Experiences crafted for presence',
+        'exp.intro': 'Every ceremony and yoga session is prepared personally by Sofía. Select an experience below to prefill your date inquiry directly.',
+        'exp1.title': 'Mayan & symbolic weddings',
+        'exp1.desc': 'Intimate destination weddings, vow renewals, and ancestral Mayan blessings officiated in English, Spanish, or both. Includes custom floral mandala altar, copal incense, conch blessing, and seamless coordination with your photographer.',
+        'exp1.loc': 'Cenotes, beaches & private villas',
+        'exp1.cta': 'Inquire for a wedding ceremony',
+        'exp2.title': 'Surprise cenote & beach proposals',
+        'exp2.desc': 'Turn a private proposal into an unforgettable blessing ritual. Sofía coordinates discreetly with local photographers and styling teams so the altar, candles, and timing unfold effortlessly when you arrive.',
+        'exp2.prep': 'Discreet pre-arrival planning',
+        'exp2.cta': 'Plan a surprise proposal',
+        'exp3.title': 'Private in-villa yoga in Akumal',
+        'exp3.desc': 'Sofía comes directly to your rented villa, beachfront terrace, or palapa in Akumal. Tailored for couples, families, and small friend groups of any experience level, with mats and props arranged for your stay.',
+        'exp3.group': '2 to 12 guests',
+        'exp3.zone': 'Akumal Bay, Half Moon Bay & North Akumal',
+        'exp3.level': 'Adapted live to every participant',
+        'exp3.cta': 'Book a private villa session',
+        'meta.duration': 'Duration',
+        'meta.languages': 'Languages',
+        'meta.bilingual': 'English & Spanish',
+        'meta.locations': 'Settings',
+        'meta.prep': 'Coordination',
+        'meta.coverage': 'Area',
+        'meta.group': 'Group size',
+        'meta.zone': 'Service zone',
+        'meta.level': 'Level',
+        'about.heading': 'Led by Sofía, Akumal luminary and ceremonial guide',
+        'about.p1': 'Based in Akumal along the Cancún–Tulum corridor, Sofía unites deep respect for sacred ritual with warm, grounded presence. Through Epiphany Ceremonies and Yoga en Akumal, she welcomes couples, families, and destination wedding teams from the United States, Canada, Europe, and Mexico.',
+        'about.p2': 'To protect the intimacy and quality of every gathering, Sofía accepts a limited number of ceremonies and private villa sessions each week.',
+        'about.collab': 'Trusted alongside Riviera Maya wedding & hospitality teams',
+        'b2b.heading': 'For wedding planners, venues & villa managers',
+        'b2b.intro': 'Partner with a reliable, bilingual officiant and private yoga instructor who understands destination timelines, photography lighting windows, and luxury guest standards.',
+        'b2b.spec1.k': 'Ceremony format',
+        'b2b.spec1.v': '30–45 min Mayan or symbolic ritual, bilingual EN/ES',
+        'b2b.spec2.k': 'Altar & elements',
+        'b2b.spec2.v': 'Fresh flowers, copal incense, candles & conch included',
+        'b2b.spec3.k': 'Villa guest yoga',
+        'b2b.spec3.v': 'Direct service across Akumal Bay, Half Moon Bay & North Akumal',
+        'b2b.spec4.k': 'Partner terms',
+        'b2b.spec4.v': 'Preferred partner rates, priority date holds & fast WhatsApp confirmation',
+        'b2b.dossierBtn': 'Open 1-page printable partner dossier',
+        'b2b.formTitle': 'Request partner rates & date availability',
+        'b2b.formSub': 'Four fields. Direct response from Sofía within 24 hours.',
+        'b2b.fName': 'Your name',
+        'b2b.fCompany': 'Agency, venue, or villa name',
+        'b2b.fEmail': 'Work email',
+        'b2b.fType': 'Partnership type',
+        'b2b.fSubmit': 'Connect via WhatsApp & Email',
+        'b2b.fNote': 'No phone number required upfront. We send clean partner sheets without competing branding.',
+        'b2c.heading': 'Check availability in 30 seconds',
+        'b2c.p1': 'Share only your experience, estimated date, and contact. Sofía will confirm availability first, then guide you personally through every detail of your ceremony or villa session.',
+        'b2c.fService': 'Experience',
+        'b2c.fDate': 'Estimated date',
+        'b2c.fContact': 'Your name & WhatsApp or email',
+        'b2c.fSubmit': 'Send availability request on WhatsApp',
+        'b2c.fNote': 'Opens a prefilled message directly to Sofía. Location, guest count, and altar preferences are coordinated after confirming your date.',
+        'mobile.quote': 'Check dates'
+      },
+      es: {
+        'nav.ceremonies': 'Ceremonias',
+        'nav.yoga': 'Yoga en Villa',
+        'nav.partners': 'Planners y Villas',
+        'nav.sofia': 'Sobre Sofía',
+        'nav.cta': 'Consultar fechas',
+        'hero.title': 'Ceremonias sagradas y yoga privado en Akumal',
+        'hero.subtitle': 'Bodas mayas bilingües, pedidas de mano en cenote y yoga privado frente al mar guiados por Sofía en Akumal y la Riviera Maya.',
+        'hero.cta': 'Consultar disponibilidad',
+        'path.label': 'Elige tu ruta para explorar servicios y disponibilidad',
+        'path.b2c': 'Parejas y Huéspedes',
+        'path.b2b': 'Wedding Planners y Villas',
+        'exp.heading': 'Experiencias creadas para estar presente',
+        'exp.intro': 'Cada ceremonia y sesión de yoga es preparada personalmente por Sofía. Elige una experiencia para prellenar tu consulta de fecha.',
+        'exp1.title': 'Bodas mayas y simbólicas',
+        'exp1.desc': 'Bodas destino íntimas, renovación de votos y bendiciones mayas ancestrales oficiadas en inglés, español o bilingüe. Incluye altar floral en mandala, copal, bendición de caracol y coordinación con tu fotógrafo.',
+        'exp1.loc': 'Cenotes, playas y villas privadas',
+        'exp1.cta': 'Cotizar ceremonia de boda',
+        'exp2.title': 'Pedidas de mano sorpresa en cenote o playa',
+        'exp2.desc': 'Convierte una propuesta privada en un ritual inolvidable. Sofía coordina con discreción junto a fotógrafos y decoradores locales para que el altar, las velas y el momento estén listos al llegar.',
+        'exp2.prep': 'Planeación discreta previa',
+        'exp2.cta': 'Planear pedida de mano',
+        'exp3.title': 'Yoga privado en villa en Akumal',
+        'exp3.desc': 'Sofía llega directamente a tu villa rentada, terraza frente al mar o palapa en Akumal. Sesiones adaptadas para parejas, familias y grupos pequeños de cualquier nivel, con tapetes y bloques incluidos.',
+        'exp3.group': '2 a 12 personas',
+        'exp3.zone': 'Bahía de Akumal, Media Luna y Akumal Norte',
+        'exp3.level': 'Adaptado en vivo a cada participante',
+        'exp3.cta': 'Reservar yoga en mi villa',
+        'meta.duration': 'Duración',
+        'meta.languages': 'Idiomas',
+        'meta.bilingual': 'Inglés y Español',
+        'meta.locations': 'Locaciones',
+        'meta.prep': 'Coordinación',
+        'meta.coverage': 'Zona',
+        'meta.group': 'Tamaño de grupo',
+        'meta.zone': 'Zona de servicio',
+        'meta.level': 'Nivel',
+        'about.heading': 'Guiado por Sofía, referente cultural y ceremonial en Akumal',
+        'about.p1': 'Con base en Akumal en el corredor Cancún–Tulum, Sofía une el respeto profundo por el ritual sagrado con una presencia cálida y cercana. A través de Epiphany Ceremonies y Yoga en Akumal, acompaña a parejas, familias y equipos de bodas destino de EE. UU., Canadá, Europa y México.',
+        'about.p2': 'Para cuidar la intimidad y calidad de cada encuentro, Sofía acepta un número limitado de ceremonias y sesiones privadas cada semana.',
+        'about.collab': 'Colaboraciones reales con equipos de bodas y hospitalidad en Riviera Maya',
+        'b2b.heading': 'Para wedding planners, venues y administradores de villas',
+        'b2b.intro': 'Alíate con una oficiante bilingüe e instructora de yoga confiable que entiende los tiempos de bodas destino, ventanas de luz para fotografía y estándares de hospitalidad de lujo.',
+        'b2b.spec1.k': 'Formato de ceremonia',
+        'b2b.spec1.v': 'Ritual maya o simbólico de 30–45 min, bilingüe EN/ES',
+        'b2b.spec2.k': 'Altar y elementos',
+        'b2b.spec2.v': 'Flores frescas, copal, velas y caracol incluidos',
+        'b2b.spec3.k': 'Yoga para huéspedes',
+        'b2b.spec3.v': 'Servicio directo en Bahía de Akumal, Media Luna y Akumal Norte',
+        'b2b.spec4.k': 'Condiciones aliados',
+        'b2b.spec4.v': 'Tarifas preferentes, bloqueo prioritario y respuesta rápida por WhatsApp',
+        'b2b.dossierBtn': 'Abrir dossier imprimible de 1 página',
+        'b2b.formTitle': 'Solicitar tarifas de aliado y disponibilidad',
+        'b2b.formSub': 'Cuatro campos. Respuesta directa de Sofía en menos de 24 horas.',
+        'b2b.fName': 'Tu nombre',
+        'b2b.fCompany': 'Agencia, venue o nombre de villa',
+        'b2b.fEmail': 'Correo corporativo',
+        'b2b.fType': 'Tipo de alianza',
+        'b2b.fSubmit': 'Conectar por WhatsApp y Correo',
+        'b2b.fNote': 'No pedimos teléfono de entrada. Enviamos fichas neutras listas para compartir con tus novios.',
+        'b2c.heading': 'Consulta disponibilidad en 30 segundos',
+        'b2c.p1': 'Comparte solo tu experiencia, fecha estimada y contacto. Sofía confirma primero disponibilidad y después coordina contigo cada detalle de tu ceremonia o sesión.',
+        'b2c.fService': 'Experiencia',
+        'b2c.fDate': 'Fecha estimada',
+        'b2c.fContact': 'Tu nombre y WhatsApp o correo',
+        'b2c.fSubmit': 'Enviar solicitud por WhatsApp',
+        'b2c.fNote': 'Abre un mensaje prellenado directo con Sofía. La locación, asistentes y detalles del altar se coordinan tras confirmar la fecha.',
+        'mobile.quote': 'Ver fechas'
+      }
+    };
+
+    let currentLang = 'en';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('langEn').setAttribute('aria-pressed', String(lang === 'en'));
+      document.getElementById('langEs').setAttribute('aria-pressed', String(lang === 'es'));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (copy[lang][key]) el.textContent = copy[lang][key];
+      });
+    }
+
+    document.getElementById('langEn').addEventListener('click', () => setLanguage('en'));
+    document.getElementById('langEs').addEventListener('click', () => setLanguage('es'));
+
+    // Header scroll separation
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Toast helper
+    const toastEl = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+    }
+
+    // Audience segmented switcher
+    const tabB2C = document.getElementById('tabB2C');
+    const tabB2B = document.getElementById('tabB2B');
+    tabB2C.addEventListener('click', () => {
+      tabB2C.setAttribute('aria-selected', 'true');
+      tabB2B.setAttribute('aria-selected', 'false');
+      document.getElementById('ceremonies').scrollIntoView({ behavior: 'smooth' });
+    });
+    tabB2B.addEventListener('click', () => {
+      tabB2B.setAttribute('aria-selected', 'true');
+      tabB2C.setAttribute('aria-selected', 'false');
+      document.getElementById('partners').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Per-service direct CTA prefill + immediate UI feedback
+    document.querySelectorAll('.js-select-service').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const svc = btn.getAttribute('data-service');
+        const select = document.getElementById('b2cService');
+        select.value = svc;
+        const original = btn.textContent;
+        btn.textContent = currentLang === 'en' ? '✓ Selected below' : '✓ Seleccionado abajo';
+        setTimeout(() => { btn.textContent = original; }, 1800);
+        showToast(currentLang === 'en' ? `Prefilled: ${svc}` : `Prellenado: ${svc}`);
+        document.getElementById('inquire').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('b2cDate').focus(), 450);
+      });
+    });
+
+    // B2C Quick Inquiry submit
+    document.getElementById('b2cForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const service = document.getElementById('b2cService').value;
+      const date = document.getElementById('b2cDate').value || (currentLang === 'en' ? 'Flexible dates' : 'Fechas flexibles');
+      const contact = document.getElementById('b2cContact').value.trim();
+      if (!contact) {
+        showToast(currentLang === 'en' ? 'Please add your name and WhatsApp or email.' : 'Por favor agrega tu nombre y WhatsApp o correo.');
+        document.getElementById('b2cContact').focus();
+        return;
+      }
+      const msg = currentLang === 'en'
+        ? `Hello Sofía, I would like to check availability for ${service} around ${date}. Contact: ${contact}.`
+        : `Hola Sofía, me gustaría consultar disponibilidad para ${service} alrededor del ${date}. Contacto: ${contact}.`;
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const btn = document.getElementById('b2cSubmitBtn');
+      btn.textContent = currentLang === 'en' ? '✓ WhatsApp message ready' : '✓ Mensaje de WhatsApp listo';
+      const confirm = document.getElementById('b2cConfirm');
+      confirm.innerHTML = currentLang === 'en'
+        ? `Your inquiry for <strong>${service}</strong> (${date}) is ready. <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">Open WhatsApp now →</a>`
+        : `Tu solicitud para <strong>${service}</strong> (${date}) está lista. <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;">Abrir WhatsApp ahora →</a>`;
+      confirm.classList.add('visible');
+      showToast(currentLang === 'en' ? '✓ Availability request prepared for WhatsApp' : '✓ Solicitud preparada para WhatsApp');
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    // B2B Partner Form submit
+    document.getElementById('b2bForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('b2bName').value.trim();
+      const company = document.getElementById('b2bCompany').value.trim();
+      const email = document.getElementById('b2bEmail').value.trim();
+      const type = document.getElementById('b2bType').value;
+      if (!name || !company || !email) {
+        showToast(currentLang === 'en' ? 'Please complete your name, agency/villa, and work email.' : 'Completa tu nombre, agencia/villa y correo corporativo.');
+        return;
+      }
+      const msg = `Hello Sofía, I am ${name} from ${company} (${type}). I would love to receive your partner rates and availability. Email: ${email}`;
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const mailUrl = `mailto:svelazis@hotmail.com?subject=${encodeURIComponent('Partner Inquiry: ' + company)}&body=${encodeURIComponent(msg)}`;
+      document.getElementById('b2bSubmitBtn').textContent = currentLang === 'en' ? '✓ Partner intro ready' : '✓ Contacto de aliado listo';
+      const confirm = document.getElementById('b2bConfirm');
+      confirm.innerHTML = `Ready to connect for <strong>${company}</strong>: <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:600;color:#fff;">Send via WhatsApp →</a> &nbsp;|&nbsp; <a href="${mailUrl}" style="text-decoration:underline;font-weight:600;color:#fff;">Send via Email →</a>`;
+      confirm.classList.add('visible');
+      showToast(currentLang === 'en' ? '✓ Partner inquiry prepared' : '✓ Solicitud de alianza lista');
+    });
+
+    // Partner Dossier Modal
+    const modal = document.getElementById('dossierModal');
+    document.getElementById('openDossierBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeDossierBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+  </script>
+</body>
+</html>

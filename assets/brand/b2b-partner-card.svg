@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 600" width="1050" height="600">
+  <rect width="1050" height="600" rx="20" fill="#F7F5F0"/>
+  <rect x="0" y="0" width="380" height="600" rx="20" fill="#163F40"/>
+  <rect x="360" y="0" width="20" height="600" fill="#163F40"/>
+  <g id="sri-yantra-emblem">
+    <circle cx="190.00" cy="240.00" r="111.55" fill="none" stroke="#F7F5F0" stroke-width="2.53"/>
+    <circle cx="190.00" cy="240.00" r="107.52" fill="none" stroke="#F7F5F0" stroke-width="1.03" opacity="0.55"/>
+    <path d="M 190.00 150.30 C 195.62 137.94, 205.85 134.56, 211.09 133.98 C 215.71 136.52, 223.87 143.56, 224.33 157.13" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 224.33 157.13 C 234.24 147.86, 245.00 148.65, 250.06 150.12 C 253.35 154.23, 258.19 163.86, 253.43 176.57" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 253.43 176.57 C 266.14 171.81, 275.77 176.65, 279.88 179.94 C 281.35 185.00, 282.14 195.76, 272.87 205.67" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 272.87 205.67 C 286.44 206.13, 293.48 214.29, 296.02 218.91 C 295.44 224.15, 292.06 234.38, 279.70 240.00" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 279.70 240.00 C 292.06 245.62, 295.44 255.85, 296.02 261.09 C 293.48 265.71, 286.44 273.87, 272.87 274.33" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 272.87 274.33 C 282.14 284.24, 281.35 295.00, 279.88 300.06 C 275.77 303.35, 266.14 308.19, 253.43 303.43" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 253.43 303.43 C 258.19 316.14, 253.35 325.77, 250.06 329.88 C 245.00 331.35, 234.24 332.14, 224.33 322.87" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 224.33 322.87 C 223.87 336.44, 215.71 343.48, 211.09 346.02 C 205.85 345.44, 195.62 342.06, 190.00 329.70" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 190.00 329.70 C 184.38 342.06, 174.15 345.44, 168.91 346.02 C 164.29 343.48, 156.13 336.44, 155.67 322.87" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 155.67 322.87 C 145.76 332.14, 135.00 331.35, 129.94 329.88 C 126.65 325.77, 121.81 316.14, 126.57 303.43" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 126.57 303.43 C 113.86 308.19, 104.23 303.35, 100.12 300.06 C 98.65 295.00, 97.86 284.24, 107.13 274.33" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 107.13 274.33 C 93.56 273.87, 86.52 265.71, 83.98 261.09 C 84.56 255.85, 87.94 245.62, 100.30 240.00" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 100.30 240.00 C 87.94 234.38, 84.56 224.15, 83.98 218.91 C 86.52 214.29, 93.56 206.13, 107.13 205.67" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 107.13 205.67 C 97.86 195.76, 98.65 185.00, 100.12 179.94 C 104.23 176.65, 113.86 171.81, 126.57 176.57" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 126.57 176.57 C 121.81 163.86, 126.65 154.23, 129.94 150.12 C 135.00 148.65, 145.76 147.86, 155.67 157.13" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <path d="M 155.67 157.13 C 156.13 143.56, 164.29 136.52, 168.91 133.98 C 174.15 134.56, 184.38 137.94, 190.00 150.30" fill="none" stroke="#F7F5F0" stroke-width="1.9549999999999998" stroke-linejoin="round"/>
+    <circle cx="190.00" cy="240.00" r="89.12" fill="none" stroke="#F7F5F0" stroke-width="1.84"/>
+    <path d="M 216.41 176.25 C 229.27 168.57, 244.77 173.79, 251.80 178.20 C 256.21 185.23, 261.43 200.73, 253.75 213.59" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 253.75 213.59 C 268.28 217.26, 275.55 231.91, 277.40 240.00 C 275.55 248.09, 268.28 262.74, 253.75 266.41" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 253.75 266.41 C 261.43 279.27, 256.21 294.77, 251.80 301.80 C 244.77 306.21, 229.27 311.43, 216.41 303.75" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 216.41 303.75 C 212.74 318.28, 198.09 325.55, 190.00 327.40 C 181.91 325.55, 167.26 318.28, 163.59 303.75" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 163.59 303.75 C 150.73 311.43, 135.23 306.21, 128.20 301.80 C 123.79 294.77, 118.57 279.27, 126.25 266.41" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 126.25 266.41 C 111.72 262.74, 104.45 248.09, 102.60 240.00 C 104.45 231.91, 111.72 217.26, 126.25 213.59" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 126.25 213.59 C 118.57 200.73, 123.79 185.23, 128.20 178.20 C 135.23 173.79, 150.73 168.57, 163.59 176.25" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <path d="M 163.59 176.25 C 167.26 161.72, 181.91 154.45, 190.00 152.60 C 198.09 154.45, 212.74 161.72, 216.41 176.25" fill="none" stroke="#F7F5F0" stroke-width="2.07" stroke-linejoin="round"/>
+    <circle cx="190.00" cy="240.00" r="68.42" fill="none" stroke="#F7F5F0" stroke-width="2.07"/>
+    <polygon points="190.00,175.60 245.20,279.10 134.80,279.10" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,195.15 237.15,264.15 142.85,264.15" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,212.40 225.65,251.50 154.35,251.50" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,226.20 210.70,265.30 169.30,265.30" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,304.40 245.20,200.90 134.80,200.90" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,287.15 237.15,215.85 142.85,215.85" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,271.05 226.80,228.50 153.20,228.50" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,256.10 214.15,212.40 165.85,212.40" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <polygon points="190.00,249.20 202.65,228.50 177.35,228.50" fill="none" stroke="#F7F5F0" stroke-width="2.18" stroke-linejoin="miter"/>
+    <circle cx="190.00" cy="240.00" r="4.14" fill="#D49A2A"/>
+  </g>
+  <text x="190" y="416" text-anchor="middle" font-family="Georgia, 'Cormorant Garamond', serif" font-size="30" letter-spacing="4" fill="#F7F5F0">LA SANTA SOFÍA</text>
+  <text x="190" y="452" text-anchor="middle" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3.5" fill="#D49A2A">AKUMAL · RIVIERA MAYA</text>
+
+  <text x="440" y="128" font-family="Georgia, 'Cormorant Garamond', serif" font-size="44" font-weight="500" fill="#163F40">Sofía · La Santa Sofía</text>
+  <text x="440" y="166" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" letter-spacing="2.5" fill="#B52B25">MASTER OF CEREMONIES &amp; PRIVATE YOGA</text>
+  <line x1="440" y1="200" x2="970" y2="200" stroke="#163F40" stroke-width="1.2" opacity="0.2"/>
+
+  <text x="440" y="256" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#163F40">Sacred Mayan &amp; Symbolic Ceremonies</text>
+  <text x="440" y="286" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#455E5E">Bilingual EN/ES · Full flower &amp; copal altar · 30–45 min</text>
+
+  <text x="440" y="346" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#163F40">Private In-Villa Yoga in Akumal</text>
+  <text x="440" y="376" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#455E5E">Couples, families &amp; villa groups · Mats &amp; props brought to you</text>
+
+  <line x1="440" y1="430" x2="970" y2="430" stroke="#163F40" stroke-width="1.2" opacity="0.2"/>
+  <text x="440" y="482" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#163F40">WhatsApp: +52 984 876 2652</text>
+  <text x="440" y="514" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="16" fill="#455E5E">svelazis@hotmail.com  ·  @la.santa.sofia</text>
+  <text x="440" y="546" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="14" fill="#6B7E7E">Carretera Federal Cancún–Tulum KM 256, Akumal, Q. Roo</text>
+</svg>

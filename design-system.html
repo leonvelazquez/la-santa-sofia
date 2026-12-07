@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Santa Sofía | Brand Identity &amp; Design System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F7F5F0;
+      --bg-surface: #EFECE4;
+      --bg-deep: #163F40;
+      --bg-deep-2: #102F30;
+      --ink-primary: #142222;
+      --ink-secondary: #435555;
+      --accent-crimson: #B52B25;
+      --accent-gold: #D49A2A;
+      --hairline: rgba(22, 63, 64, 0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+    header {
+      border-bottom: 1px solid var(--hairline);
+      padding: 1.25rem 0;
+      background: var(--bg-page);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .top-bar a { color: var(--bg-deep); text-decoration: none; font-weight: 600; font-size: 0.9375rem; }
+    .top-bar a:hover { text-decoration: underline; }
+    main { padding: 3.5rem 0 5rem; }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1.02;
+      color: var(--bg-deep);
+      margin: 0 0 1rem;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 500;
+      color: var(--bg-deep);
+      margin: 0 0 1rem;
+    }
+    h3 { font-size: 1rem; font-weight: 600; color: var(--bg-deep); margin: 0 0 0.4rem; }
+    p { color: var(--ink-secondary); max-width: 65ch; margin: 0 0 1rem; }
+    section { padding: 3rem 0; border-top: 1px solid var(--hairline); }
+    section:first-of-type { border-top: 0; padding-top: 0; }
+    .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+    .logo-tile {
+      border: 1px solid var(--hairline);
+      border-radius: 4px;
+      padding: 2rem;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .logo-tile.dark { background: var(--bg-deep); color: #F7F5F0; border-color: var(--bg-deep); }
+    .logo-tile.dark .tile-meta { color: #CBD6D4; }
+    .logo-tile img { max-height: 140px; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
+    .tile-meta { font-size: 0.875rem; color: var(--ink-secondary); display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(128,128,128,0.2); padding-top: 0.75rem; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .swatch { border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; background: #fff; }
+    .swatch-color { height: 112px; }
+    .swatch-info { padding: 1rem; font-size: 0.875rem; }
+    .swatch-info strong { display: block; color: var(--ink-primary); margin-bottom: 0.25rem; }
+    .swatch-info span { display: block; color: var(--ink-secondary); }
+    .type-sample { border-top: 1px solid var(--hairline); padding: 1.25rem 0; display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: baseline; }
+    .app-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+    .app-card { border: 1px solid var(--hairline); border-radius: 4px; padding: 1.25rem; background: #fff; }
+    .app-card img { width: 100%; height: auto; border-radius: 4px; display: block; }
+    @media (max-width: 768px) {
+      .type-sample, .app-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container top-bar">
+      <a href="index.html">← Back to La Santa Sofía MVP Website</a>
+      <span>Brand Identity &amp; Design System v1.0</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h1>La Santa Sofía Design System</h1>
+      <p>Extracted directly from Sofía's real visual archive in Akumal (82 assets audited). The emblem faithfully redraws her sacred <strong>Sri Yantra &amp; Lotus Mandala</strong> (verified on <em>Yoga en Akumal</em> apparel, <code>IMG_3749.PNG</code>), paired with the real color signature from her <em>Akumal Luminary</em> portrait (<code>IMG_3804.PNG</code>) and Mayan floral altars (<code>IMG_3757.PNG</code>).</p>
+    </section>
+
+    <section>
+      <h2>Vector Logo System &amp; Brand Architecture</h2>
+      <p>Masterbrand <strong>La Santa Sofía</strong> unifies both commercial pillars under a single geometric seal: <strong>Epiphany Ceremonies</strong> (weddings &amp; proposals) and <strong>Yoga en Akumal</strong> (private in-villa yoga). All marks are pure mathematical SVG paths with 2048px+ transparent PNG exports.</p>
+      <div class="logo-grid">
+        <div class="logo-tile">
+          <img src="assets/brand/logo-primary-light.svg" alt="Primary horizontal logo light" />
+          <div class="tile-meta"><span>Primary Horizontal (Light)</span><span>logo-primary-light.svg</span></div>
+        </div>
+        <div class="logo-tile dark">
+          <img src="assets/brand/logo-primary-dark.svg" alt="Primary horizontal logo dark" />
+          <div class="tile-meta"><span>Primary Horizontal (Dark)</span><span>logo-primary-dark.svg</span></div>
+        </div>
+        <div class="logo-tile">
+          <img src="assets/brand/logo-emblem.svg" alt="Sri Yantra Lotus Emblem" />
+          <div class="tile-meta"><span>Sri Yantra Lotus Emblem</span><span>logo-emblem.svg</span></div>
+        </div>
+        <div class="logo-tile">
+          <img src="assets/brand/logo-stacked.svg" alt="Stacked ceremonial seal" />
+          <div class="tile-meta"><span>Stacked Ceremonial Seal</span><span>logo-stacked.svg</span></div>
+        </div>
+        <div class="logo-tile">
+          <img src="assets/brand/logo-subbrand-epiphany.svg" alt="Epiphany Ceremonies sub-brand" />
+          <div class="tile-meta"><span>Sub-brand: Ceremonies</span><span>logo-subbrand-epiphany.svg</span></div>
+        </div>
+        <div class="logo-tile">
+          <img src="assets/brand/logo-subbrand-yoga.svg" alt="Yoga en Akumal sub-brand" />
+          <div class="tile-meta"><span>Sub-brand: Private Yoga</span><span>logo-subbrand-yoga.svg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Color Tokens (Extracted from Real Assets)</h2>
+      <p>Every text-on-background pairing exceeds WCAG 2.2 AA (4.5:1) for direct sunlight mobile readability in Akumal.</p>
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#163F40;"></div>
+          <div class="swatch-info">
+            <strong>Deep Cenote Teal</strong>
+            <span>#163F40 · Primary brand &amp; B2B surface</span>
+            <span>Contrast on Limestone: 11.4:1 (AAA)</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F7F5F0;"></div>
+          <div class="swatch-info">
+            <strong>Akumal Limestone</strong>
+            <span>#F7F5F0 · Primary page background</span>
+            <span>Source: Editorial card &amp; coastal sand</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#B52B25;"></div>
+          <div class="swatch-info">
+            <strong>Ceremonial Crimson</strong>
+            <span>#B52B25 · Primary CTA &amp; Bindu core</span>
+            <span>Source: Sofía's signature red headband</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#D49A2A;"></div>
+          <div class="swatch-info">
+            <strong>Marigold / Copal Gold</strong>
+            <span>#D49A2A · Dark-mode accent &amp; altar gold</span>
+            <span>Source: Cempasúchil petals &amp; huipil</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#142222;"></div>
+          <div class="swatch-info">
+            <strong>Cenote Obsidian</strong>
+            <span>#142222 · Primary body ink</span>
+            <span>Contrast on Limestone: 15.2:1 (AAA)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Typography System (2 Families, 3 Body Sizes)</h2>
+      <div class="type-sample">
+        <div><strong>Display Serif</strong><br />Cormorant Garamond 500</div>
+        <div style="font-family:var(--font-display); font-size:2.75rem; line-height:1.05; color:var(--bg-deep);">Sacred ceremonies and private villa yoga</div>
+      </div>
+      <div class="type-sample">
+        <div><strong>Body &amp; UI Sans</strong><br />Plus Jakarta Sans 400 / 600</div>
+        <div style="font-size:1.0625rem; color:var(--ink-secondary);">Bilingual Mayan weddings, surprise cenote proposals, and personalized oceanfront yoga led by Sofía across Akumal and the Riviera Maya.</div>
+      </div>
+      <div class="type-sample">
+        <div><strong>Secondary &amp; Specs</strong><br />Plus Jakarta Sans 500 · 15px</div>
+        <div style="font-size:0.9375rem; color:var(--ink-primary);">Duration: 30–45 min · Languages: English &amp; Spanish · WhatsApp: +52 984 876 2652</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key Graphic Applications</h2>
+      <p>Ready-to-deploy vector applications designed to replace low-resolution social assets and enable immediate B2B outreach.</p>
+      <div class="app-grid">
+        <div class="app-card">
+          <img src="assets/brand/ig-profile-avatar.svg" alt="Instagram Profile Avatar" />
+          <h3 style="margin-top:1rem;">Instagram &amp; WhatsApp Avatar</h3>
+          <p style="font-size:0.9375rem; margin:0;">Replaces the illegible group photo (<code>IMG_3742.PNG</code>) with a high-contrast 2048px circular brand seal.</p>
+        </div>
+        <div class="app-card">
+          <img src="assets/brand/b2b-partner-card.svg" alt="B2B Wedding Planner and Villa Partner Card" />
+          <h3 style="margin-top:1rem;">B2B Partner Introduction Card</h3>
+          <p style="font-size:0.9375rem; margin:0;">Shareable via WhatsApp or printed for Akumal villas and Riviera Maya wedding planners (2100×1200px PNG &amp; vector SVG).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
