@@ -1,0 +1,31 @@
+# La Santa Sofía — Search & AI Crawler Directives
+User-agent: *
+Allow: /
+Disallow: /design-system.html
+
+# Explicitly welcome AI search and answer engines
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://lasantasofia.com/sitemap.xml

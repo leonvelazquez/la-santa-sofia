@@ -14,8 +14,16 @@
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
-  <!-- Open Graph / WhatsApp / Social Link Preview -->
+  <!-- SEO, Bilingual Hreflang & AI Discovery -->
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://lasantasofia.com/" />
+  <link rel="alternate" hreflang="en" href="https://lasantasofia.com/" />
+  <link rel="alternate" hreflang="es" href="https://lasantasofia.com/?lang=es" />
+  <link rel="alternate" hreflang="x-default" href="https://lasantasofia.com/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://lasantasofia.com/llms.txt" />
+  <link rel="preload" as="image" href="assets/images/hero-cenote.webp" fetchpriority="high" />
+
+  <!-- Open Graph / WhatsApp / Social Link Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="La Santa Sofía" />
   <meta property="og:url" content="https://lasantasofia.com/" />
@@ -31,6 +39,152 @@
   <meta name="twitter:title" content="La Santa Sofía | Sacred Mayan Ceremonies &amp; Private Yoga in Akumal" />
   <meta name="twitter:description" content="Bilingual Mayan weddings, surprise cenote proposals, and private in-villa yoga in Akumal, Riviera Maya." />
   <meta name="twitter:image" content="https://lasantasofia.com/assets/images/og-preview.jpg" />
+
+  <!-- Structured Data Graph (SEO / AEO / GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lasantasofia.com/#website",
+        "url": "https://lasantasofia.com/",
+        "name": "La Santa Sofía",
+        "inLanguage": ["en", "es"],
+        "publisher": { "@id": "https://lasantasofia.com/#business" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lasantasofia.com/#sofia",
+        "name": "Sofía",
+        "jobTitle": "Mayan & Symbolic Wedding Officiant and Private Yoga Instructor",
+        "worksFor": { "@id": "https://lasantasofia.com/#business" },
+        "knowsLanguage": ["en", "es"],
+        "sameAs": ["https://instagram.com/la.santa.sofia"]
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://lasantasofia.com/#business",
+        "name": "La Santa Sofía",
+        "alternateName": ["Epiphany Ceremonies", "Yoga en Akumal"],
+        "url": "https://lasantasofia.com/",
+        "image": "https://lasantasofia.com/assets/images/og-preview.jpg",
+        "logo": "https://lasantasofia.com/assets/brand/logo-emblem.svg",
+        "description": "Bilingual (English & Spanish) sacred Mayan and symbolic wedding ceremonies, surprise cenote proposals, and private in-villa yoga in Akumal and the Riviera Maya.",
+        "email": "sofia@lasantasofia.com",
+        "telephone": "+52-984-876-2652",
+        "founder": { "@id": "https://lasantasofia.com/#sofia" },
+        "sameAs": ["https://instagram.com/la.santa.sofia"],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Akumal",
+          "addressRegion": "Q.R.",
+          "addressCountry": "MX"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 20.3961,
+          "longitude": -87.3143
+        },
+        "areaServed": [
+          { "@type": "Place", "name": "Akumal, Quintana Roo, Mexico" },
+          { "@type": "Place", "name": "Akumal Bay" },
+          { "@type": "Place", "name": "Half Moon Bay, Akumal" },
+          { "@type": "Place", "name": "North Akumal" },
+          { "@type": "Place", "name": "Riviera Maya, Mexico" },
+          { "@type": "Place", "name": "Cancún–Tulum Corridor" }
+        ],
+        "availableLanguage": ["English", "Spanish"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Ceremonies & Private Villa Yoga",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Mayan & Symbolic Wedding Ceremonies",
+                "serviceType": "Wedding Officiant & Mayan Ceremony",
+                "description": "30–45 minute bilingual (EN/ES) intimate destination weddings, vow renewals, and ancestral Mayan blessings at cenotes, beaches, and private villas. Includes custom floral mandala altar, copal incense, candles, conch shell blessing, and photographer coordination."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Surprise Cenote & Beach Proposals",
+                "serviceType": "Marriage Proposal Blessing Ritual",
+                "description": "20–30 minute private proposal ritual with discreet pre-arrival coordination alongside local photographers and stylists, including floral altar and candlelight."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Private In-Villa Yoga in Akumal",
+                "serviceType": "Private Mobile Yoga Instruction",
+                "description": "Private yoga brought directly to rented villas, beachfront terraces, and palapas across Akumal Bay, Half Moon Bay, and North Akumal for 2 to 12 guests, with mats and props included."
+              }
+            }
+          ]
+        },
+        "review": {
+          "@type": "Review",
+          "author": { "@type": "Person", "name": "Tilda Doscher" },
+          "reviewBody": "Just returned from 6 weeks in Akumal. Yoga with Sophia was an absolute highlight of my stay. She came to the home in Akumal that I had rented and taught a small group of 2–4 people. Sophia seamlessly adapted the class to the various levels of yoga background in the students. Her life-wisdom, yoga instruction, and her beautiful voice... Yoga en Akumal is a timeless treasure.",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lasantasofia.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How long does a Mayan or symbolic wedding ceremony in Akumal take, and what is included?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mayan and symbolic wedding ceremonies last 30 to 45 minutes and are timed flexibly around sunset photography lighting windows. Every ceremony includes a handcrafted floral mandala altar, copal incense, candles, conch shell blessing, personalized script, and coordination with your photographer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if it rains on the day of our beach or cenote ceremony?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La Santa Sofía offers a weather-flexible guarantee: if tropical weather shifts on your day, we seamlessly relocate the altar to your covered villa terrace or adjust the ceremony schedule with zero penalty fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Sofía come directly to our rented villa in Akumal for private yoga?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Private yoga is a mobile in-villa service across Akumal Bay, Half Moon Bay, and North Akumal. Sofía travels directly to your rented villa, beachfront terrace, or palapa with mats, blocks, and straps for groups of 2 to 12 guests, adapting live to all experience levels."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can our ceremony be officiated in English, Spanish, or both?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Sofía officiates fluently in English, Spanish, or a naturally woven bilingual EN/ES flow so international couples and family members from both languages feel fully included."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do quotes, availability, and wedding planner partnerships work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Couples and villa guests receive date availability and a transparent custom quote within 24 hours with no hidden extras. Wedding planners, luxury villas, and venues also have access to preferred partner rates, priority date holds, and a clean 1-page printable partner dossier."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -794,6 +948,60 @@
       border-bottom-color: var(--accent-crimson);
     }
 
+    /* Editorial AEO FAQ Section */
+    .faq-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .faq-list {
+      max-width: 820px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 0;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--bg-deep);
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent-crimson);
+      flex-shrink: 0;
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .faq-item[open] summary::after {
+      content: '−';
+    }
+
+    .faq-item p {
+      margin: 0 0 1.35rem;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
     /* Visual gallery pair in Yoga section */
     .sunrise-strip {
       display: grid;
@@ -1016,7 +1224,7 @@
     <!-- Full-bleed photographic Hero -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-media">
-        <img src="assets/images/hero-cenote.webp" alt="Candlelit Mayan marriage ceremony inside a jungle cenote near Akumal, photographed by Del Sol Photography" />
+        <img src="assets/images/hero-cenote.webp" alt="Candlelit Mayan marriage ceremony inside a jungle cenote near Akumal, photographed by Del Sol Photography" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
@@ -1231,6 +1439,38 @@
       </div>
     </section>
 
+    <!-- Frequently Asked Questions (AEO / GEO) -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-intro">
+          <h2 data-i18n="faq.heading">Frequently asked questions</h2>
+          <p data-i18n="faq.intro">Clear answers about Mayan ceremonies, private in-villa yoga in Akumal, tropical weather flexibility, and bilingual bookings.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">How long does a Mayan or symbolic wedding ceremony in Akumal take, and what is included?</summary>
+            <p data-i18n="faq.a1">Mayan and symbolic wedding ceremonies last 30 to 45 minutes and are timed flexibly around sunset photography lighting windows. Every ceremony includes a handcrafted floral mandala altar, copal incense, candles, conch shell blessing, personalized script, and coordination with your photographer.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">What happens if it rains on the day of our beach or cenote ceremony?</summary>
+            <p data-i18n="faq.a2">La Santa Sofía offers a weather-flexible guarantee: if tropical weather shifts on your day, we seamlessly relocate the altar to your covered villa terrace or adjust the ceremony schedule with zero penalty fees.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">Does Sofía come directly to our rented villa in Akumal for private yoga?</summary>
+            <p data-i18n="faq.a3">Yes. Private yoga is a mobile in-villa service across Akumal Bay, Half Moon Bay, and North Akumal. Sofía travels directly to your rented villa, beachfront terrace, or palapa with mats, blocks, and straps for groups of 2 to 12 guests, adapting live to all experience levels.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">Can our ceremony be officiated in English, Spanish, or both?</summary>
+            <p data-i18n="faq.a4">Yes. Sofía officiates fluently in English, Spanish, or a naturally woven bilingual EN/ES flow so international couples and family members from both languages feel fully included.</p>
+          </details>
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">How do quotes, availability, and wedding planner partnerships work?</summary>
+            <p data-i18n="faq.a5">Couples and villa guests receive date availability and a transparent custom quote within 24 hours with no hidden extras. Wedding planners, luxury villas, and venues also have access to preferred partner rates, priority date holds, and a clean 1-page printable partner dossier.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- B2C Quick Inquiry ("Ask Later, Not Now") -->
     <section class="b2c-inquiry-section" id="inquire">
       <div class="container b2c-grid">
@@ -1438,7 +1678,19 @@
         'dossier.h2': 'Private In-Villa Yoga for Property Managers',
         'dossier.p2': '<strong>Zone:</strong> Akumal Bay, Half Moon Bay, and North Akumal (mobile service directly to guest villas). <strong>Capacity:</strong> Couples, families, and small villa groups (2 to 12 guests). All mats, blocks, and straps provided upon request. Ideal addition to your Villa Guest Guide.',
         'dossier.print': 'Print or Save as PDF',
-        'dossier.wa': 'Message Sofía on WhatsApp'
+        'dossier.wa': 'Message Sofía on WhatsApp',
+        'faq.heading': 'Frequently asked questions',
+        'faq.intro': 'Clear answers about Mayan ceremonies, private in-villa yoga in Akumal, tropical weather flexibility, and bilingual bookings.',
+        'faq.q1': 'How long does a Mayan or symbolic wedding ceremony in Akumal take, and what is included?',
+        'faq.a1': 'Mayan and symbolic wedding ceremonies last 30 to 45 minutes and are timed flexibly around sunset photography lighting windows. Every ceremony includes a handcrafted floral mandala altar, copal incense, candles, conch shell blessing, personalized script, and coordination with your photographer.',
+        'faq.q2': 'What happens if it rains on the day of our beach or cenote ceremony?',
+        'faq.a2': 'La Santa Sofía offers a weather-flexible guarantee: if tropical weather shifts on your day, we seamlessly relocate the altar to your covered villa terrace or adjust the ceremony schedule with zero penalty fees.',
+        'faq.q3': 'Does Sofía come directly to our rented villa in Akumal for private yoga?',
+        'faq.a3': 'Yes. Private yoga is a mobile in-villa service across Akumal Bay, Half Moon Bay, and North Akumal. Sofía travels directly to your rented villa, beachfront terrace, or palapa with mats, blocks, and straps for groups of 2 to 12 guests, adapting live to all experience levels.',
+        'faq.q4': 'Can our ceremony be officiated in English, Spanish, or both?',
+        'faq.a4': 'Yes. Sofía officiates fluently in English, Spanish, or a naturally woven bilingual EN/ES flow so international couples and family members from both languages feel fully included.',
+        'faq.q5': 'How do quotes, availability, and wedding planner partnerships work?',
+        'faq.a5': 'Couples and villa guests receive date availability and a transparent custom quote within 24 hours with no hidden extras. Wedding planners, luxury villas, and venues also have access to preferred partner rates, priority date holds, and a clean 1-page printable partner dossier.'
       },
       es: {
         'meta.title': 'La Santa Sofía | Ceremonias Mayas Sagradas y Yoga Privado en Villa en Akumal',
@@ -1552,7 +1804,19 @@
         'dossier.h2': 'Yoga Privado en Villa para Property Managers',
         'dossier.p2': '<strong>Zona:</strong> Bahía de Akumal, Media Luna y Akumal Norte (servicio a domicilio directo en villas). <strong>Capacidad:</strong> Parejas, familias y grupos privados (2 a 12 huéspedes). Tapetes, bloques y cinturones incluidos bajo solicitud. Complemento ideal para tu Guía del Huésped.',
         'dossier.print': 'Imprimir o guardar en PDF',
-        'dossier.wa': 'Escribir a Sofía por WhatsApp'
+        'dossier.wa': 'Escribir a Sofía por WhatsApp',
+        'faq.heading': 'Preguntas frecuentes',
+        'faq.intro': 'Respuestas directas sobre ceremonias mayas, yoga privado en villa en Akumal, flexibilidad ante el clima y reservas bilingües.',
+        'faq.q1': '¿Cuánto dura una ceremonia maya o simbólica en Akumal y qué incluye?',
+        'faq.a1': 'Las ceremonias mayas y simbólicas duran entre 30 y 45 minutos y se programan con flexibilidad según la ventana de luz para fotografía al atardecer. Incluyen altar floral en mandala hecho a mano, incienso de copal, velas, bendición de caracol, guion personalizado y coordinación con tu fotógrafo.',
+        'faq.q2': '¿Qué pasa si llueve el día de nuestra ceremonia en playa o cenote?',
+        'faq.a2': 'La Santa Sofía cuenta con garantía flexible ante el clima: si el clima tropical cambia ese día, trasladamos sin complicaciones el altar a la terraza techada de tu villa o ajustamos el horario sin cargos ni penalizaciones.',
+        'faq.q3': '¿Sofía va directamente a nuestra villa rentada en Akumal para dar yoga privado?',
+        'faq.a3': 'Sí. El yoga privado es un servicio a domicilio en Bahía de Akumal, Bahía de la Media Luna y Akumal Norte. Sofía llega directamente a tu villa, terraza frente al mar o palapa con tapetes, bloques y cinturones para grupos de 2 a 12 personas, adaptando la sesión en vivo a todos los niveles.',
+        'faq.q4': '¿Pueden oficiar nuestra ceremonia en inglés, español o bilingüe?',
+        'faq.a4': 'Sí. Sofía oficia con total fluidez en inglés, español o en un formato bilingüe EN/ES entrelazado de forma natural para que parejas internacionales y familiares de ambos idiomas se sientan plenamente incluidos.',
+        'faq.q5': '¿Cómo funcionan las cotizaciones, disponibilidad y alianzas con wedding planners?',
+        'faq.a5': 'Las parejas y huéspedes reciben confirmación de disponibilidad y una cotización a medida transparente en menos de 24 horas, sin cargos ocultos. Los wedding planners, villas de lujo y venues cuentan además con tarifas preferentes de aliado, bloqueo prioritario de fechas y un dossier imprimible de 1 página.'
       }
     };
 
