@@ -1026,7 +1026,7 @@
 
         <div class="form-panel">
           <h3 data-i18n="b2b.formTitle">Request partner rates &amp; date availability</h3>
-          <p data-i18n="b2b.formSub">Four fields. Direct response from Sofía within 24 hours.</p>
+          <p data-i18n="b2b.formSub">Quick request. Direct response from Sofía within 24 hours.</p>
 
           <form id="b2bForm" novalidate>
             <div class="field">
@@ -1042,6 +1042,10 @@
               <input type="email" id="b2bEmail" required placeholder="elena@agency.com" />
             </div>
             <div class="field">
+              <label for="b2bWhatsapp" data-i18n="b2b.fWhatsapp">WhatsApp / Phone (optional)</label>
+              <input type="tel" id="b2bWhatsapp" placeholder="+52 984 123 4567" />
+            </div>
+            <div class="field">
               <label for="b2bType" data-i18n="b2b.fType">Partnership type</label>
               <select id="b2bType">
                 <option value="Wedding Planner / Agency">Wedding Planner / Agency</option>
@@ -1051,7 +1055,7 @@
               </select>
             </div>
             <button type="submit" class="btn-primary" id="b2bSubmitBtn" style="width:100%;" data-i18n="b2b.fSubmit">Connect via WhatsApp &amp; Email</button>
-            <p class="form-note" data-i18n="b2b.fNote">No phone number required upfront. We send clean partner sheets without competing branding.</p>
+            <p class="form-note" data-i18n="b2b.fNote">WhatsApp is optional. We send clean partner sheets without competing branding.</p>
             <div class="form-confirm" id="b2bConfirm" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -1200,13 +1204,14 @@
         'b2b.spec4.v': 'Preferred partner rates, priority date holds & fast WhatsApp confirmation',
         'b2b.dossierBtn': 'Open 1-page printable partner dossier',
         'b2b.formTitle': 'Request partner rates & date availability',
-        'b2b.formSub': 'Four fields. Direct response from Sofía within 24 hours.',
+        'b2b.formSub': 'Quick request. Direct response from Sofía within 24 hours.',
         'b2b.fName': 'Your name',
         'b2b.fCompany': 'Agency, venue, or villa name',
         'b2b.fEmail': 'Work email',
+        'b2b.fWhatsapp': 'WhatsApp / Phone (optional)',
         'b2b.fType': 'Partnership type',
         'b2b.fSubmit': 'Connect via WhatsApp & Email',
-        'b2b.fNote': 'No phone number required upfront. We send clean partner sheets without competing branding.',
+        'b2b.fNote': 'WhatsApp is optional. We send clean partner sheets without competing branding.',
         'b2c.heading': 'Check availability in 30 seconds',
         'b2c.p1': 'Share only your experience, estimated date, and contact. Sofía will confirm availability first, then guide you personally through every detail of your ceremony or villa session.',
         'b2c.fService': 'Experience',
@@ -1269,13 +1274,14 @@
         'b2b.spec4.v': 'Tarifas preferentes, bloqueo prioritario y respuesta rápida por WhatsApp',
         'b2b.dossierBtn': 'Abrir dossier imprimible de 1 página',
         'b2b.formTitle': 'Solicitar tarifas de aliado y disponibilidad',
-        'b2b.formSub': 'Cuatro campos. Respuesta directa de Sofía en menos de 24 horas.',
+        'b2b.formSub': 'Solicitud rápida. Respuesta directa de Sofía en menos de 24 horas.',
         'b2b.fName': 'Tu nombre',
         'b2b.fCompany': 'Agencia, venue o nombre de villa',
         'b2b.fEmail': 'Correo corporativo',
+        'b2b.fWhatsapp': 'WhatsApp / Teléfono (opcional)',
         'b2b.fType': 'Tipo de alianza',
         'b2b.fSubmit': 'Conectar por WhatsApp y Correo',
-        'b2b.fNote': 'No pedimos teléfono de entrada. Enviamos fichas neutras listas para compartir con tus novios.',
+        'b2b.fNote': 'El WhatsApp es opcional. Enviamos fichas neutras listas para compartir con tus novios.',
         'b2c.heading': 'Consulta disponibilidad en 30 segundos',
         'b2c.p1': 'Comparte solo tu experiencia, fecha estimada y contacto. Sofía confirma primero disponibilidad y después coordina contigo cada detalle de tu ceremonia o sesión.',
         'b2c.fService': 'Experiencia',
@@ -1380,12 +1386,14 @@
       const name = document.getElementById('b2bName').value.trim();
       const company = document.getElementById('b2bCompany').value.trim();
       const email = document.getElementById('b2bEmail').value.trim();
+      const whatsapp = document.getElementById('b2bWhatsapp').value.trim();
       const type = document.getElementById('b2bType').value;
       if (!name || !company || !email) {
         showToast(currentLang === 'en' ? 'Please complete your name, agency/villa, and work email.' : 'Completa tu nombre, agencia/villa y correo corporativo.');
         return;
       }
-      const msg = `Hello Sofía, I am ${name} from ${company} (${type}). I would love to receive your partner rates and availability. Email: ${email}`;
+      const waPart = whatsapp ? ` · WhatsApp: ${whatsapp}` : '';
+      const msg = `Hello Sofía, I am ${name} from ${company} (${type}). I would love to receive your partner rates and availability. Email: ${email}${waPart}`;
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       const mailUrl = `mailto:svelazis@hotmail.com?subject=${encodeURIComponent('Partner Inquiry: ' + company)}&body=${encodeURIComponent(msg)}`;
       document.getElementById('b2bSubmitBtn').textContent = currentLang === 'en' ? '✓ Partner intro ready' : '✓ Contacto de aliado listo';
