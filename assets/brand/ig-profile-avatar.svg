@@ -41,6 +41,6 @@
     <polygon points="540.00,490.00 570.25,440.50 509.75,440.50" fill="none" stroke="#F7F5F0" stroke-width="5.22" stroke-linejoin="miter"/>
     <circle cx="540.00" cy="468.00" r="9.90" fill="#D49A2A"/>
   </g>
-  <text x="540" y="826" text-anchor="middle" font-family="Georgia, 'Cormorant Garamond', serif" font-size="62" font-weight="500" letter-spacing="9" fill="#F7F5F0">LA SANTA SOFÍA</text>
+  <text x="540" y="826" text-anchor="middle" font-family="Georgia, 'Cormorant Garamond', serif" font-size="62" font-weight="500" letter-spacing="9" fill="#F7F5F0">SANTA SOFÍA<tspan font-size="26" dy="-24" dx="4">®</tspan></text>
   <text x="540" y="882" text-anchor="middle" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="24" font-weight="500" letter-spacing="8" fill="#D49A2A">AKUMAL · RIVIERA MAYA</text>
 </svg>

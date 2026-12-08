@@ -40,6 +40,6 @@
     <circle cx="90.00" cy="90.00" r="2.66" fill="#B52B25"/>
   </g>
   <line x1="188" y1="34" x2="188" y2="146" stroke="#1A4B4B" stroke-width="1.2" opacity="0.28"/>
-  <text x="216" y="96" font-family="Georgia, 'Cormorant Garamond', serif" font-size="52" font-weight="500" letter-spacing="4.5" fill="#1A4B4B">LA SANTA SOFÍA</text>
+  <text x="216" y="96" font-family="Georgia, 'Cormorant Garamond', serif" font-size="52" font-weight="500" letter-spacing="4.5" fill="#1A4B4B">SANTA SOFÍA<tspan font-size="22" dy="-20" dx="4">®</tspan></text>
   <text x="218" y="132" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="500" letter-spacing="4.2" fill="#B52B25">AKUMAL · SACRED CEREMONIES &amp; YOGA</text>
 </svg>
