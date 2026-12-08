@@ -1147,6 +1147,68 @@
       pointer-events: none;
     }
 
+    /* Editorial Cenote Ceremony Video Gallery */
+    .ceremony-films {
+      margin-top: clamp(3rem, 5vw, 4.5rem);
+      padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+      border-top: 1px solid var(--hairline);
+    }
+
+    .films-header {
+      max-width: 640px;
+      margin-bottom: 2rem;
+    }
+
+    .films-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .film-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .film-frame {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-deep-2);
+      aspect-ratio: 9 / 16;
+      border: 1px solid var(--hairline);
+    }
+
+    .film-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-card figcaption {
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .film-card figcaption strong {
+      display: block;
+      color: var(--bg-deep);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    @media (max-width: 820px) {
+      .films-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+    }
+
     @media (max-width: 960px) {
       .nav-links { display: none; }
       .experience-row,
@@ -1326,6 +1388,51 @@
           <figure>
             <img src="assets/images/yoga-villa.webp" alt="Private oceanfront villa terrace yoga practice in Akumal" loading="lazy" />
           </figure>
+        </div>
+
+        <!-- Real Cenote Ceremony Films (Vertical 9:16, Lightweight MP4) -->
+        <div class="ceremony-films" id="ceremony-films">
+          <div class="films-header">
+            <h2 data-i18n="films.heading">Inside a real Akumal cenote ceremony</h2>
+            <p data-i18n="films.intro">Unedited moments from an intimate candlelit Mayan wedding officiated by Sofía — hear her bilingual guidance, copal blessing, and live ceremony music.</p>
+          </div>
+          <div class="films-grid">
+            <figure class="film-card">
+              <div class="film-frame">
+                <video controls playsinline preload="metadata" data-video-name="ceremony_altar_cenote" aria-label="Sofía opening a candlelit Mayan cenote ceremony with copal incense and live harp">
+                  <source src="assets/videos/ceremony-altar-cenote.mp4#t=0.1" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption>
+                <strong data-i18n="films.v1Title">Sacred altar &amp; copal opening</strong>
+                <span data-i18n="films.v1Desc">Handcrafted floral mandala altar, candlelight, and live harp beside turquoise cenote waters.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="film-card">
+              <div class="film-frame">
+                <video controls playsinline preload="metadata" data-video-name="ceremony_officiating_en" aria-label="Sofía officiating a Mayan wedding ceremony in English inside an Akumal cenote">
+                  <source src="assets/videos/ceremony-officiating-en.mp4#t=0.1" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption>
+                <strong data-i18n="films.v2Title">Bilingual guidance in English &amp; Spanish</strong>
+                <span data-i18n="films.v2Desc">Hear Sofía's warm, grounded voice welcoming international couples and their families.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="film-card">
+              <div class="film-frame">
+                <video controls playsinline preload="metadata" data-video-name="ceremony_blessing_drum" aria-label="Sofía leading the ceremonial shawl and drum blessing for the couple">
+                  <source src="assets/videos/ceremony-blessing-drum.mp4#t=0.1" type="video/mp4" />
+                </video>
+              </div>
+              <figcaption>
+                <strong data-i18n="films.v3Title">Ancestral union &amp; drum blessing</strong>
+                <span data-i18n="films.v3Desc">The sacred rebozo embrace and ceremonial drum sealing the couple's vows.</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         <!-- Editorial Planning Assurance Strip -->
@@ -1692,6 +1799,14 @@
         'meta.group': 'Group size',
         'meta.zone': 'Service zone',
         'meta.level': 'Level',
+        'films.heading': 'Inside a real Akumal cenote ceremony',
+        'films.intro': 'Unedited moments from an intimate candlelit Mayan wedding officiated by Sofía — hear her bilingual guidance, copal blessing, and live ceremony music.',
+        'films.v1Title': 'Sacred altar & copal opening',
+        'films.v1Desc': 'Handcrafted floral mandala altar, candlelight, and live harp beside turquoise cenote waters.',
+        'films.v2Title': 'Bilingual guidance in English & Spanish',
+        'films.v2Desc': "Hear Sofía's warm, grounded voice welcoming international couples and their families.",
+        'films.v3Title': 'Ancestral union & drum blessing',
+        'films.v3Desc': "The sacred rebozo embrace and ceremonial drum sealing the couple's vows.",
         'assure.weatherTitle': 'Weather-flexible in the Caribbean',
         'assure.weatherDesc': 'If tropical weather shifts on your day, we seamlessly relocate to your covered villa terrace or adjust the ceremony schedule with zero penalty fees.',
         'assure.quoteTitle': 'Transparent inclusions, custom quote in 24h',
@@ -1818,6 +1933,14 @@
         'meta.group': 'Tamaño de grupo',
         'meta.zone': 'Zona de servicio',
         'meta.level': 'Nivel',
+        'films.heading': 'Así se vive una ceremonia real en cenote',
+        'films.intro': 'Momentos reales de una boda maya íntima a la luz de las velas oficiada por Sofía: escucha su guía bilingüe, la apertura con copal y la música en vivo.',
+        'films.v1Title': 'Altar sagrado y apertura con copal',
+        'films.v1Desc': 'Altar floral en mandala hecho a mano, velas y arpa en vivo frente a las aguas turquesa del cenote.',
+        'films.v2Title': 'Guía bilingüe en inglés y español',
+        'films.v2Desc': 'Escucha la voz cálida y cercana de Sofía acompañando a parejas internacionales y sus familias.',
+        'films.v3Title': 'Unión ancestral y bendición con tambor',
+        'films.v3Desc': 'El abrazo con rebozo sagrado y el tambor ceremonial sellando los votos de la pareja.',
         'assure.weatherTitle': 'Política flexible ante el clima tropical',
         'assure.weatherDesc': 'Si el clima cambia el día de tu evento, trasladamos sin complicaciones el altar a la terraza techada de tu villa o ajustamos el horario sin cargos ni penalizaciones.',
         'assure.quoteTitle': 'Transparencia total, cotización en 24 h',
@@ -2283,6 +2406,16 @@
         if (item.open) {
           trackEvent('faq_expand', { faq_index: idx + 1 });
         }
+      });
+    });
+
+    // Seguimiento de reproducción de videos reales de ceremonia
+    document.querySelectorAll('video[data-video-name]').forEach(vid => {
+      let tracked = false;
+      vid.addEventListener('play', () => {
+        if (tracked) return;
+        tracked = true;
+        trackEvent('video_play', { video_name: vid.getAttribute('data-video-name') });
       });
     });
   </script>
