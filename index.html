@@ -16,6 +16,7 @@
 
   <!-- SEO, Bilingual Hreflang & AI Discovery -->
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <!-- Google Search Console: si verificas por etiqueta HTML, pega aquí <meta name="google-site-verification" content="TU_TOKEN" /> -->
   <link rel="canonical" href="https://lasantasofia.com/" />
   <link rel="alternate" hreflang="en" href="https://lasantasofia.com/" />
   <link rel="alternate" hreflang="es" href="https://lasantasofia.com/?lang=es" />
@@ -1136,6 +1137,16 @@
       display: none;
     }
 
+    /* Honeypot anti-spam field */
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
     @media (max-width: 960px) {
       .nav-links { display: none; }
       .experience-row,
@@ -1406,6 +1417,7 @@
           <p data-i18n="b2b.formSub">Quick request. Direct response from Sofía within 24 hours.</p>
 
           <form id="b2bForm" novalidate>
+            <input type="text" id="b2bHp" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="field">
               <label for="b2bName" data-i18n="b2b.fName">Your name</label>
               <input type="text" id="b2bName" name="name" required placeholder="Elena Morales" data-i18n-placeholder="b2b.pName" />
@@ -1480,12 +1492,13 @@
           <ul class="contact-details">
             <li><span data-i18n="b2c.zoneLabel">Service area:</span> <strong data-i18n="b2c.zoneValue">Based in Akumal — Bringing private ceremonies &amp; yoga directly to your villa, beach, or cenote across the Cancún–Tulum corridor.</strong></li>
             <li><span data-i18n="b2c.emailLabel">Email:</span> <a href="mailto:sofia@lasantasofia.com">sofia@lasantasofia.com</a></li>
-            <li><span data-i18n="b2c.waLabel">Direct WhatsApp:</span> <a href="https://wa.me/529848762652" target="_blank" rel="noopener">+52 984 876 2652</a></li>
+            <li><span data-i18n="b2c.waLabel">Direct WhatsApp:</span> <a href="https://wa.me/529848762652" data-wa-loc="contact_section" target="_blank" rel="noopener">+52 984 876 2652</a></li>
           </ul>
         </div>
 
         <div class="b2c-form-panel">
           <form id="b2cForm" novalidate>
+            <input type="text" id="b2cHp" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="field">
               <label for="b2cService" data-i18n="b2c.fService">Experience</label>
               <select id="b2cService" name="experience">
@@ -1532,7 +1545,7 @@
 
   <!-- Mobile Sticky Bar -->
   <div class="mobile-sticky" aria-label="Quick contact actions">
-    <a id="mobileWaLink" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal." target="_blank" rel="noopener" class="btn-primary" data-i18n="mobile.wa">WhatsApp Sofía</a>
+    <a id="mobileWaLink" data-wa-loc="mobile_sticky" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal." target="_blank" rel="noopener" class="btn-primary" data-i18n="mobile.wa">WhatsApp Sofía</a>
     <a href="#inquire" class="btn-deep" data-i18n="mobile.quote">Check dates</a>
   </div>
 
@@ -1552,8 +1565,8 @@
       <h3 data-i18n="dossier.h2">Private In-Villa Yoga for Property Managers</h3>
       <p data-i18n-html="dossier.p2"><strong>Zone:</strong> Akumal Bay, Half Moon Bay, and North Akumal (mobile service directly to guest villas). <strong>Capacity:</strong> Couples, families, and small villa groups (2 to 12 guests). All mats, blocks, and straps provided upon request. Ideal addition to your Villa Guest Guide.</p>
       <div class="no-print" style="display:flex; gap:1rem; margin-top:1.75rem; flex-wrap:wrap;">
-        <button type="button" class="btn-primary" onclick="window.print()" data-i18n="dossier.print">Print or Save as PDF</button>
-        <a id="dossierWaLink" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20am%20a%20wedding%20planner%20%2F%20villa%20manager%20interested%20in%20partnering." target="_blank" rel="noopener" class="btn-deep" data-i18n="dossier.wa">Message Sofía on WhatsApp</a>
+        <button type="button" class="btn-primary" id="printDossierBtn" onclick="window.print()" data-i18n="dossier.print">Print or Save as PDF</button>
+        <a id="dossierWaLink" data-wa-loc="dossier_modal" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20am%20a%20wedding%20planner%20%2F%20villa%20manager%20interested%20in%20partnering." target="_blank" rel="noopener" class="btn-deep" data-i18n="dossier.wa">Message Sofía on WhatsApp</a>
       </div>
     </div>
   </div>
@@ -1561,9 +1574,77 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const WA_NUMBER = '529848762652';
-    const CONTACT_EMAIL = 'sofia@lasantasofia.com';
-    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+    // =========================================================================
+    // CONFIGURACIÓN CENTRAL (CRM Google Sheets + Analítica GA4)
+    // Ver instrucciones paso a paso en docs/SETUP-CRM-ANALYTICS.md
+    // =========================================================================
+    const SITE_CONFIG = {
+      waNumber: '529848762652',
+      contactEmail: 'sofia@lasantasofia.com',
+      fallbackEmail: 'santasofiayoga@gmail.com', // Correo activo de Sofía (respaldo si falta webhook)
+      crmWebhookUrl: '',    // Pega aquí la URL /exec de Google Apps Script
+      ga4MeasurementId: ''  // Pega aquí tu ID de GA4 (ej. G-XXXXXXXXXX)
+    };
+
+    const WA_NUMBER = SITE_CONFIG.waNumber;
+    const CONTACT_EMAIL = SITE_CONFIG.contactEmail;
+    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${SITE_CONFIG.fallbackEmail}`;
+
+    // =========================================================================
+    // ANALÍTICA (GA4 + Eventos de Conversión + Atribución UTM)
+    // =========================================================================
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    const ANALYTICS_DEBUG = new URLSearchParams(window.location.search).get('debug_analytics') === '1';
+
+    (function initAnalytics() {
+      // Capturar UTMs de entrada (Instagram bio, Google Business Profile, QR B2B)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const utm = {
+          utmSource: params.get('utm_source') || '',
+          utmMedium: params.get('utm_medium') || '',
+          utmCampaign: params.get('utm_campaign') || ''
+        };
+        if (utm.utmSource || utm.utmMedium || utm.utmCampaign) {
+          sessionStorage.setItem('lss_utm', JSON.stringify(utm));
+        }
+      } catch (_) {}
+
+      // Cargar GA4 automáticamente si ga4MeasurementId está configurado
+      const gaId = (SITE_CONFIG.ga4MeasurementId || '').trim();
+      if (!gaId) return;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+      document.head.appendChild(script);
+      gtag('js', new Date());
+      gtag('config', gaId, { anonymize_ip: true, debug_mode: ANALYTICS_DEBUG });
+    })();
+
+    function getStoredUtm() {
+      try {
+        return JSON.parse(sessionStorage.getItem('lss_utm') || '{}');
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function trackEvent(eventName, params = {}) {
+      const payload = {
+        ...params,
+        page_language: typeof currentLang === 'string' ? currentLang : 'en'
+      };
+      if (SITE_CONFIG.ga4MeasurementId) {
+        gtag('event', eventName, payload);
+      } else {
+        window.dataLayer.push({ event: eventName, ...payload });
+      }
+      if (ANALYTICS_DEBUG) {
+        console.log('[LSS Analytics]', eventName, payload);
+      }
+    }
 
     const copy = {
       en: {
@@ -1863,8 +1944,8 @@
       }
     }
 
-    document.getElementById('langEn').addEventListener('click', () => setLanguage('en'));
-    document.getElementById('langEs').addEventListener('click', () => setLanguage('es'));
+    document.getElementById('langEn').addEventListener('click', () => { setLanguage('en'); trackEvent('language_switch', { language: 'en' }); });
+    document.getElementById('langEs').addEventListener('click', () => { setLanguage('es'); trackEvent('language_switch', { language: 'es' }); });
 
     // Initialize language from URL param (?lang=es) or localStorage
     (function initLang() {
@@ -1902,11 +1983,13 @@
     tabB2C.addEventListener('click', () => {
       tabB2C.setAttribute('aria-selected', 'true');
       tabB2B.setAttribute('aria-selected', 'false');
+      trackEvent('audience_tab_click', { audience: 'b2c' });
       document.getElementById('ceremonies').scrollIntoView({ behavior: 'smooth' });
     });
     tabB2B.addEventListener('click', () => {
       tabB2B.setAttribute('aria-selected', 'true');
       tabB2C.setAttribute('aria-selected', 'false');
+      trackEvent('audience_tab_click', { audience: 'b2b' });
       document.getElementById('partners').scrollIntoView({ behavior: 'smooth' });
     });
 
@@ -1914,6 +1997,7 @@
     document.querySelectorAll('.js-select-service').forEach(btn => {
       btn.addEventListener('click', () => {
         const svc = btn.getAttribute('data-service');
+        trackEvent('service_cta_click', { service: svc });
         const select = document.getElementById('b2cService');
         select.value = svc;
         const selectedLabel = select.options[select.selectedIndex]?.textContent || svc;
@@ -1926,14 +2010,50 @@
       });
     });
 
-    // Native AJAX submit helper with graceful fallback
-    async function submitNativeLead(payload) {
+    // Envío principal a Google Apps Script (CRM Contactos + correo a santasofiayoga@gmail.com)
+    // con respaldo automático a FormSubmit si aún no se pega crmWebhookUrl.
+    async function submitLead(crmPayload, fallbackPayload) {
+      const webhook = (SITE_CONFIG.crmWebhookUrl || '').trim();
+      const enrichedCrm = {
+        ...crmPayload,
+        ...getStoredUtm(),
+        pageUrl: window.location.href
+      };
+
+      if (webhook) {
+        try {
+          // text/plain evita preflight CORS con redirecciones 302 de Google Apps Script
+          const res = await fetch(webhook, {
+            method: 'POST',
+            mode: 'cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(enrichedCrm)
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => ({ ok: true }));
+            if (data.ok !== false) return true;
+          }
+        } catch (_) {
+          // Reintento no-cors para navegadores estrictos (guarda el lead sin perderlo)
+          try {
+            await fetch(webhook, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(enrichedCrm)
+            });
+            return true;
+          } catch (_) {}
+        }
+      }
+
+      // Respaldo a correo directo (santasofiayoga@gmail.com) vía FormSubmit
       try {
         const res = await fetch(FORMSUBMIT_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            ...payload,
+            ...fallbackPayload,
             _template: 'table',
             _captcha: 'false'
           })
@@ -1975,14 +2095,27 @@
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Availability Request: ' + service)}&body=${encodeURIComponent(msg)}`;
 
-      const delivered = await submitNativeLead({
-        _subject: `New Availability Request: ${service} (${date})`,
-        Form: 'B2C Availability Inquiry',
-        Experience: service,
-        'Estimated Date': date,
-        Contact: contact,
-        Language: currentLang.toUpperCase()
-      });
+      const delivered = await submitLead(
+        {
+          leadType: 'B2C',
+          service: service,
+          estimatedDate: date,
+          contact: contact,
+          language: currentLang.toUpperCase(),
+          _hp: document.getElementById('b2cHp')?.value || ''
+        },
+        {
+          _subject: `New Availability Request: ${service} (${date})`,
+          Form: 'B2C Availability Inquiry',
+          Experience: service,
+          'Estimated Date': date,
+          Contact: contact,
+          Language: currentLang.toUpperCase()
+        }
+      );
+
+      trackEvent('form_submit_b2c', { service: service, delivered: delivered });
+      trackEvent('generate_lead', { lead_type: 'B2C', service: service, delivered: delivered });
 
       btn.disabled = false;
       btn.textContent = currentLang === 'en' ? '✓ Request received' : '✓ Solicitud recibida';
@@ -1996,12 +2129,12 @@
           ? `<p class="confirm-title">Thank you — your request is in Sofía's inbox.</p>
              <p class="confirm-text">We received your inquiry for <strong>${safeService}</strong> (${safeDate}) and will reply within 24 hours with availability and a tailored quote.</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">Want an immediate reply? Message Sofía on WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2c_confirm" target="_blank" rel="noopener" class="btn-wa-secondary">Want an immediate reply? Message Sofía on WhatsApp →</a>
              </div>`
           : `<p class="confirm-title">Gracias — tu solicitud ya está en la bandeja de Sofía.</p>
              <p class="confirm-text">Recibimos tu consulta para <strong>${safeService}</strong> (${safeDate}). Responderemos en menos de 24 horas con disponibilidad y cotización a medida.</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">¿Quieres respuesta inmediata? Escríbele por WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2c_confirm" target="_blank" rel="noopener" class="btn-wa-secondary">¿Quieres respuesta inmediata? Escríbele por WhatsApp →</a>
              </div>`;
         showToast(currentLang === 'en' ? '✓ Request sent to Sofía' : '✓ Solicitud enviada a Sofía');
       } else {
@@ -2009,13 +2142,13 @@
           ? `<p class="confirm-title">Your request for ${safeService} (${safeDate}) is ready.</p>
              <p class="confirm-text">Send it directly via your preferred channel for a reply within 24 hours:</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">Message Sofía on WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2c_fallback" target="_blank" rel="noopener" class="btn-wa-secondary">Message Sofía on WhatsApp →</a>
                <a href="${mailUrl}" style="text-decoration:underline;font-weight:600;color:var(--bg-deep);">Send by Email →</a>
              </div>`
           : `<p class="confirm-title">Tu solicitud para ${safeService} (${safeDate}) está lista.</p>
              <p class="confirm-text">Envíala directo por tu canal preferido para recibir respuesta en menos de 24 horas:</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">Escribir a Sofía por WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2c_fallback" target="_blank" rel="noopener" class="btn-wa-secondary">Escribir a Sofía por WhatsApp →</a>
                <a href="${mailUrl}" style="text-decoration:underline;font-weight:600;color:var(--bg-deep);">Enviar por Correo →</a>
              </div>`;
         showToast(currentLang === 'en' ? '✓ Request ready — choose WhatsApp or Email below' : '✓ Solicitud lista — elige WhatsApp o Correo abajo');
@@ -2050,17 +2183,32 @@
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Partner Inquiry: ' + company)}&body=${encodeURIComponent(msg)}`;
 
-      const delivered = await submitNativeLead({
-        _subject: `New B2B Partner Inquiry: ${company} (${type})`,
-        _replyto: email,
-        Form: 'B2B Partner Request',
-        Name: name,
-        Company: company,
-        Email: email,
-        WhatsApp: whatsapp || 'Not provided',
-        'Partnership Type': type,
-        Language: currentLang.toUpperCase()
-      });
+      const delivered = await submitLead(
+        {
+          leadType: 'B2B',
+          name: name,
+          company: company,
+          email: email,
+          whatsapp: whatsapp,
+          partnershipType: type,
+          language: currentLang.toUpperCase(),
+          _hp: document.getElementById('b2bHp')?.value || ''
+        },
+        {
+          _subject: `New B2B Partner Inquiry: ${company} (${type})`,
+          _replyto: email,
+          Form: 'B2B Partner Request',
+          Name: name,
+          Company: company,
+          Email: email,
+          WhatsApp: whatsapp || 'Not provided',
+          'Partnership Type': type,
+          Language: currentLang.toUpperCase()
+        }
+      );
+
+      trackEvent('form_submit_b2b', { partnership_type: type, delivered: delivered });
+      trackEvent('generate_lead', { lead_type: 'B2B', service: type, delivered: delivered });
 
       btn.disabled = false;
       btn.textContent = currentLang === 'en' ? '✓ Partner request received' : '✓ Solicitud de aliado recibida';
@@ -2073,12 +2221,12 @@
           ? `<p class="confirm-title">Thank you — partner request received for ${safeCompany}.</p>
              <p class="confirm-text">Sofía will reply to ${escapeHtml(email)} within 24 hours with preferred partner rates and clean client sheets.</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">Need an immediate date hold? Message on WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2b_confirm" target="_blank" rel="noopener" class="btn-wa-secondary">Need an immediate date hold? Message on WhatsApp →</a>
              </div>`
           : `<p class="confirm-title">Gracias — solicitud de alianza recibida para ${safeCompany}.</p>
              <p class="confirm-text">Sofía responderá a ${escapeHtml(email)} en menos de 24 horas con tarifas de aliado y fichas limpias para tus clientes.</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">¿Necesitas bloqueo inmediato? Escribe por WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2b_confirm" target="_blank" rel="noopener" class="btn-wa-secondary">¿Necesitas bloqueo inmediato? Escribe por WhatsApp →</a>
              </div>`;
         showToast(currentLang === 'en' ? '✓ Partner request sent to Sofía' : '✓ Solicitud de aliado enviada a Sofía');
       } else {
@@ -2086,13 +2234,13 @@
           ? `<p class="confirm-title">Partner inquiry ready for ${safeCompany}.</p>
              <p class="confirm-text">Connect directly with Sofía via WhatsApp or email:</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">Message on WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2b_fallback" target="_blank" rel="noopener" class="btn-wa-secondary">Message on WhatsApp →</a>
                <a href="${mailUrl}" style="text-decoration:underline;font-weight:600;color:#fff;">Send by Email →</a>
              </div>`
           : `<p class="confirm-title">Solicitud de alianza lista para ${safeCompany}.</p>
              <p class="confirm-text">Conecta directo con Sofía por WhatsApp o correo:</p>
              <div class="confirm-actions">
-               <a href="${waUrl}" target="_blank" rel="noopener" class="btn-wa-secondary">Escribir por WhatsApp →</a>
+               <a href="${waUrl}" data-wa-loc="b2b_fallback" target="_blank" rel="noopener" class="btn-wa-secondary">Escribir por WhatsApp →</a>
                <a href="${mailUrl}" style="text-decoration:underline;font-weight:600;color:#fff;">Enviar por Correo →</a>
              </div>`;
         showToast(currentLang === 'en' ? '✓ Partner inquiry ready' : '✓ Solicitud de alianza lista');
@@ -2103,10 +2251,40 @@
 
     // Partner Dossier Modal
     const modal = document.getElementById('dossierModal');
-    document.getElementById('openDossierBtn').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('openDossierBtn').addEventListener('click', () => {
+      modal.classList.add('open');
+      trackEvent('dossier_open');
+    });
+    document.getElementById('printDossierBtn')?.addEventListener('click', () => {
+      trackEvent('dossier_print');
+    });
     document.getElementById('closeDossierBtn').addEventListener('click', () => modal.classList.remove('open'));
     modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    // Seguimiento global delegado de clics en WhatsApp, Correo y FAQ
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      if (href.includes('wa.me')) {
+        trackEvent('whatsapp_click', {
+          click_location: link.getAttribute('data-wa-loc') || 'other'
+        });
+      } else if (href.startsWith('mailto:')) {
+        trackEvent('email_click', {
+          click_location: link.closest('footer') ? 'footer' : 'content'
+        });
+      }
+    });
+
+    document.querySelectorAll('.faq-item').forEach((item, idx) => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          trackEvent('faq_expand', { faq_index: idx + 1 });
+        }
+      });
+    });
   </script>
 </body>
 </html>

@@ -1,0 +1,291 @@
+/**
+ * La Santa Sofía — CRM & Email Lead Webhook (Google Apps Script, $0/mes)
+ *
+ * Conectado al Google Sheet: "La Santa Sofía — Estrategia Digital & CRM"
+ * ID: 10L7QMYafRtJWZtArSDG4yytJdOfN2QvopTQReQ4sAsI
+ *
+ * Cómo desplegar (1 minuto):
+ * 1. Abre el Google Sheet -> Extensiones -> Apps Script.
+ * 2. Reemplaza el contenido de Código.gs con este archivo y guarda (Cmd+S).
+ * 3. Haz clic en Implementar -> Nueva implementación -> Aplicación web.
+ *    - Ejecutar como: Yo (leonvelazquez@gmail.com)
+ *    - Quién tiene acceso: Cualquier persona
+ * 4. Autoriza permisos y copia la URL de la aplicación web (termina en /exec).
+ * 5. Pega esa URL en SITE_CONFIG.crmWebhookUrl dentro de index.html.
+ */
+
+const CONFIG = {
+  SHEET_NAME: 'CRM Contactos',
+  TIMEZONE: 'America/Cancun',
+  NOTIFY_TO: 'santasofiayoga@gmail.com',
+  NOTIFY_CC: 'leonvelazquez@gmail.com', // Deja '' si no quieres copia
+  SPREADSHEET_ID: '10L7QMYafRtJWZtArSDG4yytJdOfN2QvopTQReQ4sAsI',
+  BRAND_NAME: 'La Santa Sofía'
+};
+
+/**
+ * Recibe POST desde #b2cForm y #b2bForm en lasantasofia.com
+ */
+function doPost(e) {
+  try {
+    const data = parsePayload_(e);
+
+    // Filtro anti-spam silencioso (honeypot)
+    if (data._hp && String(data._hp).trim() !== '') {
+      return jsonResponse_({ ok: true, ignored: true });
+    }
+
+    const now = new Date();
+    const fecha = Utilities.formatDate(now, CONFIG.TIMEZONE, 'yyyy-MM-dd HH:mm');
+    const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    const proximoSeguimiento = Utilities.formatDate(tomorrow, CONFIG.TIMEZONE, 'yyyy-MM-dd');
+
+    const tipo = (data.leadType || 'B2C').toUpperCase() === 'B2B' ? 'B2B' : 'B2C';
+    const lang = (data.language || 'EN').toUpperCase();
+
+    let nombre = '';
+    let contacto = '';
+    let servicio = '';
+    let fechaEstimada = '';
+    let origen = tipo === 'B2B' ? 'Web B2B' : 'Web B2C';
+    let empresa = '';
+    let replyToEmail = '';
+
+    if (tipo === 'B2C') {
+      const parsed = splitB2CContact_(data.contact || '');
+      nombre = parsed.name || 'Prospecto Web';
+      contacto = parsed.contact || String(data.contact || '').trim();
+      servicio = normalizeService_(data.service || '');
+      fechaEstimada = String(data.estimatedDate || 'Flexible').trim();
+      replyToEmail = extractEmail_(data.contact || '');
+    } else {
+      nombre = String(data.name || '').trim();
+      empresa = String(data.company || '').trim();
+      const email = String(data.email || '').trim();
+      const wa = String(data.whatsapp || '').trim();
+      contacto = [email, wa].filter(Boolean).join(' · ');
+      servicio = normalizeService_(data.partnershipType || 'B2B Partner');
+      fechaEstimada = '';
+      replyToEmail = extractEmail_(email);
+    }
+
+    const notasParts = ['Idioma: ' + lang];
+    if (data.utmSource || data.utmMedium || data.utmCampaign) {
+      const utm = [data.utmSource, data.utmMedium, data.utmCampaign].filter(Boolean).join(' / ');
+      notasParts.push('UTM: ' + utm);
+    }
+    if (data.pageUrl) {
+      notasParts.push('URL: ' + data.pageUrl);
+    }
+    const notas = notasParts.join(' | ');
+
+    // 1. Guardar fila en Google Sheets (CRM Contactos: columnas A..K)
+    const ss = SpreadsheetApp.openById(CONFIG.SPREADSHEET_ID);
+    const sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
+    if (!sheet) {
+      throw new Error('No se encontró la pestaña: ' + CONFIG.SHEET_NAME);
+    }
+
+    sheet.appendRow([
+      fecha,              // A: Fecha
+      tipo,               // B: Tipo (B2C / B2B)
+      nombre,             // C: Nombre
+      contacto,           // D: Contacto (WhatsApp / Email)
+      servicio,           // E: Servicio / Interés
+      fechaEstimada,      // F: Fecha estimada
+      'Nuevo',            // G: Estado
+      proximoSeguimiento, // H: Próximo seguimiento (24h)
+      notas,              // I: Notas
+      origen,             // J: Origen
+      empresa             // K: Empresa / Villa (B2B)
+    ]);
+
+    // 2. Enviar correo de notificación a Sofía (santasofiayoga@gmail.com)
+    sendLeadEmail_({
+      fecha: fecha,
+      tipo: tipo,
+      nombre: nombre,
+      contacto: contacto,
+      servicio: servicio,
+      fechaEstimada: fechaEstimada,
+      empresa: empresa,
+      notas: notas,
+      lang: lang,
+      replyToEmail: replyToEmail
+    });
+
+    return jsonResponse_({ ok: true, leadType: tipo, savedAt: fecha });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  }
+}
+
+/**
+ * Permite verificar rápidamente en el navegador que el endpoint está activo.
+ */
+function doGet() {
+  return jsonResponse_({
+    ok: true,
+    service: 'La Santa Sofía CRM Webhook',
+    status: 'ready'
+  });
+}
+
+/**
+ * Ejecuta esta función desde el editor de Apps Script para probar
+ * la escritura en CRM Contactos y el envío de correo a santasofiayoga@gmail.com.
+ */
+function testLeadSubmission() {
+  const mockEvent = {
+    postData: {
+      contents: JSON.stringify({
+        leadType: 'B2C',
+        service: 'Mayan / Symbolic Wedding',
+        estimatedDate: '2026-11-14',
+        contact: 'Prueba Sistema · test@example.com',
+        language: 'ES',
+        utmSource: 'test_script',
+        pageUrl: 'https://lasantasofia.com/'
+      })
+    }
+  };
+  const result = doPost(mockEvent);
+  Logger.log(result.getContent());
+}
+
+// --- Helpers internos ---
+
+function parsePayload_(e) {
+  if (e && e.postData && e.postData.contents) {
+    try {
+      return JSON.parse(e.postData.contents);
+    } catch (_) {
+      // Fallback a parámetros de formulario si no es JSON
+    }
+  }
+  return (e && e.parameter) ? e.parameter : {};
+}
+
+function splitB2CContact_(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return { name: '', contact: '' };
+
+  // Si viene separado por "·", "|", " - " o ","
+  const sepMatch = text.split(/\s*[·|,]\s*|\s+-\s+/);
+  if (sepMatch.length >= 2) {
+    return {
+      name: sepMatch[0].trim(),
+      contact: sepMatch.slice(1).join(' · ').trim()
+    };
+  }
+
+  // Si contiene un correo incrustado después del nombre
+  const email = extractEmail_(text);
+  if (email && text.length > email.length + 1) {
+    const possibleName = text.replace(email, '').replace(/[<>()\-·,:]/g, '').trim();
+    if (possibleName) {
+      return { name: possibleName, contact: email };
+    }
+  }
+
+  return { name: '', contact: text };
+}
+
+function extractEmail_(str) {
+  const match = String(str || '').match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  return match ? match[0] : '';
+}
+
+function normalizeService_(val) {
+  const s = String(val || '').trim();
+  const lower = s.toLowerCase();
+  if (lower.indexOf('wedding') !== -1 && lower.indexOf('planner') === -1) return 'Mayan Wedding';
+  if (lower.indexOf('proposal') !== -1) return 'Surprise Proposal';
+  if (lower.indexOf('yoga') !== -1) return 'In-Villa Yoga';
+  if (lower.indexOf('planner') !== -1) return 'B2B Wedding Planner';
+  if (lower.indexOf('villa') !== -1 || lower.indexOf('hotel') !== -1) return 'B2B Villa / Hotel';
+  return s || 'Consulta General';
+}
+
+function sendLeadEmail_(lead) {
+  const sheetUrl = 'https://docs.google.com/spreadsheets/d/' + CONFIG.SPREADSHEET_ID + '/edit';
+  const badge = lead.tipo === 'B2B' ? '🤝 NUEVO ALIADO B2B' : '✨ NUEVA CONSULTA B2C';
+  const subject = badge + ' — ' + lead.servicio + (lead.empresa ? ' (' + lead.empresa + ')' : (lead.fechaEstimada ? ' (' + lead.fechaEstimada + ')' : ''));
+
+  const plainBody = [
+    badge + ' en lasantasofia.com',
+    '----------------------------------------',
+    'Fecha: ' + lead.fecha,
+    'Tipo: ' + lead.tipo,
+    'Nombre: ' + lead.nombre,
+    lead.empresa ? 'Empresa / Villa: ' + lead.empresa : null,
+    'Contacto: ' + lead.contacto,
+    'Servicio / Interés: ' + lead.servicio,
+    lead.fechaEstimada ? 'Fecha estimada: ' + lead.fechaEstimada : null,
+    'Idioma del visitante: ' + lead.lang,
+    'Notas: ' + lead.notas,
+    '',
+    'Abrir CRM en Google Sheets: ' + sheetUrl
+  ].filter(Boolean).join('\n');
+
+  const htmlBody =
+    '<div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #142222; max-width: 560px;">' +
+    '  <div style="background: #1A4B4B; color: #F7F5F0; padding: 18px 22px; border-radius: 6px 6px 0 0;">' +
+    '    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;">' + CONFIG.BRAND_NAME + ' · CRM Web</div>' +
+    '    <h2 style="margin: 6px 0 0; font-size: 20px;">' + escapeHtml_(badge) + '</h2>' +
+    '  </div>' +
+    '  <div style="border: 1px solid #E2DDD3; border-top: 0; padding: 20px 22px; background: #FFFFFF; border-radius: 0 0 6px 6px;">' +
+    '    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">' +
+    rowHtml_('Fecha', lead.fecha) +
+    rowHtml_('Tipo', lead.tipo) +
+    rowHtml_('Nombre', lead.nombre) +
+    (lead.empresa ? rowHtml_('Empresa / Villa', lead.empresa) : '') +
+    rowHtml_('Contacto', lead.contacto) +
+    rowHtml_('Servicio / Interés', lead.servicio) +
+    (lead.fechaEstimada ? rowHtml_('Fecha estimada', lead.fechaEstimada) : '') +
+    rowHtml_('Idioma', lead.lang) +
+    rowHtml_('Notas', lead.notas) +
+    '    </table>' +
+    '    <div style="margin-top: 20px;">' +
+    '      <a href="' + sheetUrl + '" style="display: inline-block; background: #B52B25; color: #FFFFFF; text-decoration: none; padding: 10px 18px; border-radius: 4px; font-weight: 600; font-size: 14px;">Abrir CRM en Google Sheets →</a>' +
+    '    </div>' +
+    '  </div>' +
+    '</div>';
+
+  const mailOptions = {
+    to: CONFIG.NOTIFY_TO,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: CONFIG.BRAND_NAME + ' Web'
+  };
+  if (CONFIG.NOTIFY_CC) {
+    mailOptions.cc = CONFIG.NOTIFY_CC;
+  }
+  if (lead.replyToEmail) {
+    mailOptions.replyTo = lead.replyToEmail;
+  }
+
+  MailApp.sendEmail(mailOptions);
+}
+
+function rowHtml_(label, value) {
+  return '<tr>' +
+    '<td style="padding: 8px 10px 8px 0; color: #526666; font-weight: 600; width: 38%; border-bottom: 1px solid #F0ECE4;">' + escapeHtml_(label) + '</td>' +
+    '<td style="padding: 8px 0; color: #142222; border-bottom: 1px solid #F0ECE4;">' + escapeHtml_(value || '—') + '</td>' +
+    '</tr>';
+}
+
+function escapeHtml_(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
