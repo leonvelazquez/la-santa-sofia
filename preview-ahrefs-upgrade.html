@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Vista Previa Privada — Comparador Akumal &amp; Galería | La Santa Sofía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F7F5F0;
+      --bg-surface: #EFECE4;
+      --bg-deep: #163F40;
+      --bg-deep-2: #102F30;
+      --ink-primary: #142222;
+      --ink-secondary: #435555;
+      --ink-on-dark: #F7F5F0;
+      --ink-on-dark-muted: #CBD6D4;
+      --accent-crimson: #B52B25;
+      --accent-crimson-hover: #96201B;
+      --accent-gold: #D49A2A;
+      --hairline: rgba(22, 63, 64, 0.14);
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius: 4px;
+      --max-w: 1180px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .proto-banner {
+      background: #102F30;
+      color: #F7F5F0;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      border-bottom: 2px solid var(--accent-gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .proto-badge {
+      background: var(--accent-gold);
+      color: #102F30;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-right: 0.5rem;
+    }
+
+    .seg-control {
+      display: inline-flex;
+      border: 1px solid rgba(247, 245, 240, 0.5);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .seg-control button {
+      border: 0;
+      background: transparent;
+      color: #F7F5F0;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-control button[aria-pressed="true"] {
+      background: #F7F5F0;
+      color: #102F30;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+    }
+
+    section {
+      padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: var(--bg-deep);
+      margin: 0 0 0.85rem;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+    h2 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); }
+
+    p {
+      margin: 0 0 1.25rem;
+      color: var(--ink-secondary);
+      max-width: 66ch;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    /* =====================================================================
+       PIEZA 1: COMPARADOR INTERACTIVO DE ESCENARIOS EN AKUMAL
+       ===================================================================== */
+    .comparator-section {
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .priority-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .priority-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--bg-deep);
+      margin-right: 0.4rem;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: #FFFFFF;
+      color: var(--ink-primary);
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 180ms var(--ease-out);
+    }
+    .pill-btn:hover { border-color: var(--bg-deep); }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+      border-color: var(--bg-deep);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .setting-card {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    }
+
+    .setting-card.recommended {
+      border: 2px solid var(--accent-crimson);
+      box-shadow: 0 12px 28px rgba(22, 63, 64, 0.10);
+      transform: translateY(-3px);
+    }
+
+    .setting-img {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-deep-2);
+    }
+    .setting-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rec-tag {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 3px;
+      display: none;
+    }
+    .setting-card.recommended .rec-tag { display: inline-block; }
+
+    .setting-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .setting-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--bg-deep);
+      margin: 0 0 0.35rem;
+    }
+
+    .setting-best {
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .tradeoff-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.875rem;
+    }
+    .tradeoff-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .tradeoff-list span:first-child { color: var(--ink-secondary); }
+    .tradeoff-list span:last-child { color: var(--ink-primary); font-weight: 600; text-align: right; }
+
+    .tradeoff-note {
+      background: var(--bg-surface);
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      color: var(--ink-primary);
+      margin: auto 0 1.1rem;
+      border-left: 3px solid var(--accent-gold);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 0.78rem 1.2rem;
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 180ms var(--ease-out);
+    }
+    .btn-primary:hover { background: var(--accent-crimson-hover); }
+
+    /* =====================================================================
+       PIEZA 2: GALERÍA VISUAL FILTRABLE (REAL EXAMPLES)
+       ===================================================================== */
+    .gallery-section {
+      background: var(--bg-surface);
+    }
+
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .gallery-card {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card.hidden { display: none; }
+
+    .gallery-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-deep-2);
+    }
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 400ms var(--ease-out);
+    }
+    .gallery-card:hover .gallery-media img { transform: scale(1.03); }
+
+    .gallery-caption {
+      padding: 1rem 1.15rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+    .gallery-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-crimson);
+    }
+    .gallery-caption h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--bg-deep);
+      font-weight: 600;
+    }
+    .gallery-caption p {
+      margin: 0 0 0.6rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+    .vibe-link {
+      margin-top: auto;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--bg-deep);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+    .vibe-link:hover { color: var(--accent-crimson); }
+
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--bg-deep);
+      color: #FFFFFF;
+      padding: 0.85rem 1.2rem;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 220ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .compare-grid, .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="proto-banner">
+    <div>
+      <span class="proto-badge">VISTA PREVIA PRIVADA</span>
+      <span>Prototipo solo para revisión de Sofía (oculto de Google y sin afectar la página actual)</span>
+    </div>
+    <div class="seg-control" role="group" aria-label="Language">
+      <button type="button" id="btnEn" aria-pressed="true">EN</button>
+      <button type="button" id="btnEs" aria-pressed="false">ES</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PIEZA 1: COMPARADOR INTERACTIVO (CENOTE vs PLAYA vs VILLA)
+       ===================================================================== -->
+  <section class="comparator-section">
+    <div class="container">
+      <span class="eyebrow" data-en="Akumal Ceremony Trade-Offs" data-es="Comparador Real en Akumal">Akumal Ceremony Trade-Offs</span>
+      <h1 data-en="Cenote vs. Beach vs. Private Villa: choose your setting" data-es="Cenote vs. Playa vs. Villa Privada: elige tu escenario">Cenote vs. Beach vs. Private Villa: choose your setting</h1>
+      <p data-en="Every setting in Akumal has real lighting, weather, and guest-count trade-offs. Pick what matters most to highlight Sofía's recommendation." data-es="Cada escenario en Akumal tiene compromisos reales de luz, clima y capacidad. Elige qué priorizas para resaltar la recomendación de Sofía.">Every setting in Akumal has real lighting, weather, and guest-count trade-offs. Pick what matters most to highlight Sofía's recommendation.</p>
+
+      <div class="priority-bar" role="group" aria-label="Filter by top priority">
+        <span class="priority-label" data-en="What matters most to you?" data-es="¿Qué es más importante para ti?">What matters most to you?</span>
+        <button type="button" class="pill-btn" data-priority="mystical" aria-pressed="true" data-en="Mystical / Intimate" data-es="Místico e íntimo">Mystical / Intimate</button>
+        <button type="button" class="pill-btn" data-priority="rain" aria-pressed="false" data-en="Zero rain stress" data-es="Cero estrés por lluvia">Zero rain stress</button>
+        <button type="button" class="pill-btn" data-priority="sunset" aria-pressed="false" data-en="Caribbean sunset" data-es="Atardecer en el mar">Caribbean sunset</button>
+        <button type="button" class="pill-btn" data-priority="guests" aria-pressed="false" data-en="Family / Mobility friendly" data-es="Fácil acceso / Familias">Family / Mobility friendly</button>
+      </div>
+
+      <div class="compare-grid">
+        <!-- Card 1: Cenote -->
+        <article class="setting-card recommended" data-setting="cenote">
+          <div class="setting-img">
+            <img src="assets/images/hero-cenote.webp" alt="Candlelit Mayan ceremony in an Akumal cenote" />
+            <span class="rec-tag" data-en="Best match for you" data-es="Mejor opción para ti">Best match for you</span>
+          </div>
+          <div class="setting-body">
+            <h3 data-en="Jungle Cenote" data-es="Cenote en la Selva">Jungle Cenote</h3>
+            <p class="setting-best" data-en="Best for elopements, surprise proposals & deeply sacred rituals." data-es="Ideal para elopements, pedidas sorpresa y rituales profundos.">Best for elopements, surprise proposals &amp; deeply sacred rituals.</p>
+            <ul class="tradeoff-list">
+              <li><span data-en="Ideal group size" data-es="Invitados ideales">Ideal group size</span><span>2 – 35</span></li>
+              <li><span data-en="Privacy" data-es="Privacidad">Privacy</span><span data-en="High (private slots)" data-es="Alta (horario privado)">High (private slots)</span></li>
+              <li><span data-en="Best lighting" data-es="Mejor luz">Best lighting</span><span data-en="Midday sunbeams or candlelit" data-es="Rayos mediodía o velas">Midday sunbeams or candlelit</span></li>
+              <li><span data-en="Rain resilience" data-es="Ante lluvia">Rain resilience</span><span data-en="Good in cavern cenotes" data-es="Buena en cenote caverna">Good in cavern cenotes</span></li>
+              <li><span data-en="Footwear / Access" data-es="Acceso / Calzado">Footwear / Access</span><span data-en="Stone steps (flat shoes)" data-es="Escalones (calzado cómodo)">Stone steps (flat shoes)</span></li>
+            </ul>
+            <div class="tradeoff-note" data-en="Trade-off: Unmatched acoustics and sacred atmosphere, but requires entry permit & comfortable shoes." data-es="Compromiso: Acústica y misticismo insuperables, pero requiere permiso de entrada y calzado cómodo.">Trade-off: Unmatched acoustics and sacred atmosphere, but requires entry permit &amp; comfortable shoes.</div>
+            <button type="button" class="btn-primary js-proto-cta" data-choice="Cenote Ceremony" data-en="Check dates for a Cenote ceremony" data-es="Consultar fechas en Cenote">Check dates for a Cenote ceremony</button>
+          </div>
+        </article>
+
+        <!-- Card 2: Beach -->
+        <article class="setting-card" data-setting="beach">
+          <div class="setting-img">
+            <img src="assets/images/yoga-sunrise.webp" alt="Akumal Bay Caribbean beach" />
+            <span class="rec-tag" data-en="Best match for you" data-es="Mejor opción para ti">Best match for you</span>
+          </div>
+          <div class="setting-body">
+            <h3 data-en="Caribbean Beach" data-es="Playa del Caribe">Caribbean Beach</h3>
+            <p class="setting-best" data-en="Best for classic oceanfront vows and barefoot golden-hour photos." data-es="Ideal para votos clásicos frente al mar y fotos al atardecer.">Best for classic oceanfront vows and barefoot golden-hour photos.</p>
+            <ul class="tradeoff-list">
+              <li><span data-en="Ideal group size" data-es="Invitados ideales">Ideal group size</span><span>2 – 80+</span></li>
+              <li><span data-en="Privacy" data-es="Privacidad">Privacy</span><span data-en="Medium (public shoreline)" data-es="Media (zona federal)">Medium (public shoreline)</span></li>
+              <li><span data-en="Best lighting" data-es="Mejor luz">Best lighting</span><span data-en="Sunrise or 1h before sunset" data-es="Amanecer o 1h antes de ocaso">Sunrise or 1h before sunset</span></li>
+              <li><span data-en="Rain resilience" data-es="Ante lluvia">Rain resilience</span><span data-en="Needs backup terrace" data-es="Requiere plan B techado">Needs backup terrace</span></li>
+              <li><span data-en="Footwear / Access" data-es="Acceso / Calzado">Footwear / Access</span><span data-en="Barefoot on soft sand" data-es="Descalzos en arena">Barefoot on soft sand</span></li>
+            </ul>
+            <div class="tradeoff-note" data-en="Trade-off: Iconic turquoise backdrop and ocean breeze, but wind can affect audio & candles without shields." data-es="Compromiso: Fondo turquesa icónico, pero el viento exige micrófono protegido y plan B techado.">Trade-off: Iconic turquoise backdrop and ocean breeze, but wind can affect audio &amp; candles without shields.</div>
+            <button type="button" class="btn-primary js-proto-cta" data-choice="Beach Ceremony" data-en="Check dates for a Beach ceremony" data-es="Consultar fechas en Playa">Check dates for a Beach ceremony</button>
+          </div>
+        </article>
+
+        <!-- Card 3: Private Villa -->
+        <article class="setting-card" data-setting="villa">
+          <div class="setting-img">
+            <img src="assets/images/yoga-villa.webp" alt="Oceanfront private villa terrace in Akumal" />
+            <span class="rec-tag" data-en="Best match for you" data-es="Mejor opción para ti">Best match for you</span>
+          </div>
+          <div class="setting-body">
+            <h3 data-en="Private Akumal Villa" data-es="Villa Privada en Akumal">Private Akumal Villa</h3>
+            <p class="setting-best" data-en="Best for multi-generational families, zero travel & total privacy." data-es="Ideal para familias, cero traslados y privacidad total.">Best for multi-generational families, zero travel &amp; total privacy.</p>
+            <ul class="tradeoff-list">
+              <li><span data-en="Ideal group size" data-es="Invitados ideales">Ideal group size</span><span>2 – 40</span></li>
+              <li><span data-en="Privacy" data-es="Privacidad">Privacy</span><span data-en="100% private" data-es="100% privada">100% private</span></li>
+              <li><span data-en="Best lighting" data-es="Mejor luz">Best lighting</span><span data-en="Golden hour ocean terrace" data-es="Terraza frente al mar">Golden hour ocean terrace</span></li>
+              <li><span data-en="Rain resilience" data-es="Ante lluvia">Rain resilience</span><span data-en="Instant covered terrace" data-es="Terraza techada al instante">Instant covered terrace</span></li>
+              <li><span data-en="Footwear / Access" data-es="Acceso / Calzado">Footwear / Access</span><span data-en="Effortless for all ages" data-es="Cómodo para todas las edades">Effortless for all ages</span></li>
+            </ul>
+            <div class="tradeoff-note" data-en="Trade-off: Zero vendor fees or transport stress — pair your ceremony with morning in-villa yoga for guests." data-es="Compromiso: Cero estrés de traslados ni clima; puedes combinar la ceremonia con yoga privado al día siguiente.">Trade-off: Zero vendor fees or transport stress — pair your ceremony with morning in-villa yoga for guests.</div>
+            <button type="button" class="btn-primary js-proto-cta" data-choice="Private Villa Ceremony" data-en="Check dates for a Villa ceremony" data-es="Consultar fechas en Villa">Check dates for a Villa ceremony</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PIEZA 2: GALERÍA VISUAL FILTRABLE (REAL AKUMAL EXAMPLES)
+       ===================================================================== -->
+  <section class="gallery-section">
+    <div class="container">
+      <span class="eyebrow" data-en="Real Akumal Archive — Zero Stock Photos" data-es="Archivo Real en Akumal — Cero Stock">Real Akumal Archive — Zero Stock Photos</span>
+      <h2 data-en="Explore real Mayan altars, cenotes & villa yoga setups" data-es="Explora altares mayas, cenotes y sesiones de yoga reales">Explore real Mayan altars, cenotes &amp; villa yoga setups</h2>
+      <p data-en="Filter by vibe to see how Sofía crafts each sacred altar and private practice in Akumal — then click any look to request a similar setup." data-es="Filtra por escenario para ver cómo Sofía arma cada altar sagrado y práctica privada en Akumal, y elige la vibra que quieres para tu fecha.">Filter by vibe to see how Sofía crafts each sacred altar and private practice in Akumal — then click any look to request a similar setup.</p>
+
+      <div class="gallery-filters" role="group" aria-label="Filter visual gallery">
+        <button type="button" class="pill-btn js-filter" data-filter="all" aria-pressed="true" data-en="All real moments (6)" data-es="Todos (6)">All real moments (6)</button>
+        <button type="button" class="pill-btn js-filter" data-filter="altar" aria-pressed="false" data-en="Mayan Altars" data-es="Altares Mayas">Mayan Altars</button>
+        <button type="button" class="pill-btn js-filter" data-filter="cenote" aria-pressed="false" data-en="Cenote Ceremonies" data-es="Ceremonias en Cenote">Cenote Ceremonies</button>
+        <button type="button" class="pill-btn js-filter" data-filter="yoga" aria-pressed="false" data-en="In-Villa Yoga" data-es="Yoga en Villa">In-Villa Yoga</button>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card" data-cat="altar">
+          <div class="gallery-media"><img src="assets/images/altar-mayan.webp" alt="Handcrafted floral mandala altar with marigolds and copal" /></div>
+          <div class="gallery-caption">
+            <span class="gallery-tag" data-en="Mayan Altar" data-es="Altar Maya">Mayan Altar</span>
+            <h4 data-en="Marigold & crimson mandala altar" data-es="Altar mandala de cempasúchil y flores rojas">Marigold &amp; crimson mandala altar</h4>
+            <p data-en="Four-direction floral compass with copal incense, candles, and cacao offerings." data-es="Mandala de cuatro rumbos con incienso de copal, velas y ofrenda sagrada.">Four-direction floral compass with copal incense, candles, and cacao offerings.</p>
+            <button type="button" class="vibe-link js-proto-cta" data-choice="Marigold Mandala Altar" data-en="I want this vibe →" data-es="Quiero esta vibra →">I want this vibe →</button>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="cenote">
+          <div class="gallery-media"><img src="assets/images/hero-cenote.webp" alt="Candlelit cenote wedding ceremony" /></div>
+          <div class="gallery-caption">
+            <span class="gallery-tag" data-en="Cenote Ceremony" data-es="Ceremonia en Cenote">Cenote Ceremony</span>
+            <h4 data-en="Candlelit jungle cenote blessing" data-es="Bendición en cenote a la luz de las velas">Candlelit jungle cenote blessing</h4>
+            <p data-en="Intimate cavern acoustics, floating candlelight, and bilingual EN/ES vows." data-es="Acústica íntima en caverna, velas y votos bilingües EN/ES.">Intimate cavern acoustics, floating candlelight, and bilingual EN/ES vows.</p>
+            <button type="button" class="vibe-link js-proto-cta" data-choice="Candlelit Cenote Ceremony" data-en="I want this vibe →" data-es="Quiero esta vibra →">I want this vibe →</button>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="yoga">
+          <div class="gallery-media"><img src="assets/images/yoga-palapa.webp" alt="Oceanfront palapa yoga deck in Akumal" /></div>
+          <div class="gallery-caption">
+            <span class="gallery-tag" data-en="In-Villa Yoga" data-es="Yoga en Villa">In-Villa Yoga</span>
+            <h4 data-en="Oceanfront palapa morning practice" data-es="Práctica matutina en palapa frente al mar">Oceanfront palapa morning practice</h4>
+            <p data-en="Mats, blocks, and straps set up directly at your Akumal Bay palapa." data-es="Tapetes, bloques y cinturones listos en la palapa de tu villa en Akumal.">Mats, blocks, and straps set up directly at your Akumal Bay palapa.</p>
+            <button type="button" class="vibe-link js-proto-cta" data-choice="Palapa Private Yoga" data-en="I want this vibe →" data-es="Quiero esta vibra →">I want this vibe →</button>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="yoga">
+          <div class="gallery-media"><img src="assets/images/yoga-villa.webp" alt="Private terrace yoga in Akumal villa" /></div>
+          <div class="gallery-caption">
+            <span class="gallery-tag" data-en="In-Villa Yoga" data-es="Yoga en Villa">In-Villa Yoga</span>
+            <h4 data-en="Private family & couple villa terrace" data-es="Terraza privada para parejas y familias">Private family &amp; couple villa terrace</h4>
+            <p data-en="Adapted live for mixed levels (2–12 guests) without leaving your rented home." data-es="Adaptado en vivo para distintos niveles (2 a 12 personas) sin salir de tu casa.">Adapted live for mixed levels (2–12 guests) without leaving your rented home.</p>
+            <button type="button" class="vibe-link js-proto-cta" data-choice="Villa Terrace Yoga" data-en="I want this vibe →" data-es="Quiero esta vibra →">I want this vibe →</button>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="yoga">
+          <div class="gallery-media"><img src="assets/images/yoga-sunrise.webp" alt="Sunrise beach yoga along Akumal Bay" /></div>
+          <div class="gallery-caption">
+            <span class="gallery-tag" data-en="Beach & Sunrise" data-es="Playa y Amanecer">Beach &amp; Sunrise</span>
+            <h4 data-en="Barefoot sunrise session on Akumal Bay" data-es="Sesión al amanecer en Bahía de Akumal">Barefoot sunrise session on Akumal Bay</h4>
+            <p data-en="Calm morning waters, gentle breathwork, and grounding oceanfront flow." data-es="Mar en calma, respiración consciente y práctica frente al Caribe.">Calm morning waters, gentle breathwork, and grounding oceanfront flow.</p>
+            <button type="button" class="vibe-link js-proto-cta" data-choice="Sunrise Beach Yoga" data-en="I want this vibe →" data-es="Quiero esta vibra →">I want this vibe →</button>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-cat="cenote altar">
+          <div class="gallery-media"><img src="assets/images/sofia-portrait.webp" alt="Sofía wearing ceremonial crimson headband and woven huipil" /></div>
+          <div class="gallery-caption">
+            <span class="gallery-tag" data-en="Ceremonial Guide" data-es="Guía Ceremonial">Ceremonial Guide</span>
+            <h4 data-en="Traditional woven huipil & crimson ribbon" data-es="Huipil tradicional y cinta carmesí">Traditional woven huipil &amp; crimson ribbon</h4>
+            <p data-en="Authentic presence honored by Akumal couples and Riviera Maya planners." data-es="Presencia auténtica reconocida por parejas y wedding planners en Riviera Maya.">Authentic presence honored by Akumal couples and Riviera Maya planners.</p>
+            <button type="button" class="vibe-link js-proto-cta" data-choice="Mayan Wedding with Sofía" data-en="I want this vibe →" data-es="Quiero esta vibra →">I want this vibe →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const priorityMap = {
+      mystical: 'cenote',
+      rain: 'villa',
+      sunset: 'beach',
+      guests: 'villa'
+    };
+
+    // Priority switcher highlights best setting card
+    document.querySelectorAll('[data-priority]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-priority]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const target = priorityMap[btn.dataset.priority];
+        document.querySelectorAll('.setting-card').forEach(card => {
+          card.classList.toggle('recommended', card.dataset.setting === target);
+        });
+      });
+    });
+
+    // Visual gallery category filter
+    document.querySelectorAll('.js-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.js-filter').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.gallery-card').forEach(card => {
+          const cats = (card.dataset.cat || '').split(' ');
+          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
+      });
+    });
+
+    // Bilingual toggle EN / ES
+    let lang = 'en';
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btnEn').setAttribute('aria-pressed', String(l === 'en'));
+      document.getElementById('btnEs').setAttribute('aria-pressed', String(l === 'es'));
+      document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + l);
+      });
+    }
+    document.getElementById('btnEn').addEventListener('click', () => setLang('en'));
+    document.getElementById('btnEs').addEventListener('click', () => setLang('es'));
+
+    // Prototype CTA feedback
+    const toast = document.getElementById('toast');
+    let timer;
+    document.querySelectorAll('.js-proto-cta').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const choice = btn.dataset.choice;
+        toast.textContent = lang === 'en'
+          ? `Prototype action: prefill #b2cForm with "${choice}"`
+          : `Acción del prototipo: prellenar #b2cForm con "${choice}"`;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 2800);
+      });
+    });
+  </script>
+</body>
+</html>

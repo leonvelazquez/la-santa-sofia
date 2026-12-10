@@ -2,6 +2,7 @@
 User-agent: *
 Allow: /
 Disallow: /design-system.html
+Disallow: /preview-ahrefs-upgrade.html
 
 # Explicitly welcome AI search and answer engines
 User-agent: GPTBot
