@@ -1584,220 +1584,180 @@
       color: var(--ink-primary);
     }
 
-    /* Joy / Bliss Quote Banner */
+    /* Joy / Bliss Editorial Statement */
     .bliss-quote-banner {
       background: var(--bg-deep);
       color: var(--ink-on-dark);
-      padding: clamp(2.5rem, 5vw, 3.75rem) 0;
+      padding: clamp(3rem, 6vw, 4.75rem) 0;
       border-bottom: 1px solid var(--hairline-dark);
     }
 
     .bliss-quote-inner {
-      max-width: 860px;
+      max-width: 820px;
       margin: 0 auto;
       text-align: center;
     }
 
-    .bliss-quote-kicker {
-      display: inline-block;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      margin-bottom: 0.9rem;
-    }
-
     .bliss-quote-text {
-      margin: 0 0 0.75rem;
+      margin: 0 0 0.85rem;
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-size: clamp(2rem, 3.8vw, 3.15rem);
       font-weight: 500;
       font-style: italic;
-      line-height: 1.2;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       color: var(--ink-on-dark);
     }
 
     .bliss-quote-author {
       display: block;
-      font-family: var(--font-body);
+      font-style: normal;
       font-size: var(--text-sm);
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: var(--accent-gold);
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
     }
 
     .bliss-quote-sub {
       margin: 0 auto;
-      max-width: 64ch;
+      max-width: 58ch;
       font-size: var(--text-body);
       color: var(--ink-on-dark-muted);
       line-height: 1.65;
     }
 
-    /* 3-Location Visual Comparison */
+    /* Interactive 3-Location Editorial Stage & Comparison Table */
     .location-compare-block {
-      margin: 0 0 clamp(3rem, 6vw, 4.5rem);
-      padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+      margin: 0 0 clamp(3.25rem, 6vw, 5rem);
+      padding-bottom: clamp(2.75rem, 5vw, 4rem);
       border-bottom: 1px solid var(--hairline);
     }
 
-    .location-compare-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.35rem;
-      margin-top: 1.5rem;
-    }
-
-    .location-compare-card {
+    .location-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      padding: 0.25rem;
       background: var(--bg-surface);
       border: 1px solid var(--hairline);
       border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      margin: 1.5rem 0 1.75rem;
     }
 
-    .location-compare-card.is-rain-safe {
-      border-color: rgba(212, 154, 42, 0.45);
+    .location-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 0.6rem 1.15rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
     }
 
-    .location-compare-media {
-      position: relative;
-      aspect-ratio: 4 / 3;
+    .location-tab[aria-selected="true"] {
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+    }
+
+    .location-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+    }
+
+    .location-stage-media {
+      aspect-ratio: 16 / 10;
       overflow: hidden;
+      border-radius: var(--radius);
       background: var(--bg-deep-2);
     }
 
-    .location-compare-media img {
+    .location-stage-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 420ms var(--ease-out);
+      transition: opacity 220ms var(--ease-out);
     }
 
-    .location-compare-card:hover .location-compare-media img {
-      transform: scale(1.03);
-    }
-
-    .location-compare-badge {
-      position: absolute;
-      top: 0.85rem;
-      left: 0.85rem;
-      background: rgba(16, 47, 48, 0.88);
-      color: var(--ink-on-dark);
-      padding: 0.3rem 0.65rem;
-      border-radius: var(--radius);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      backdrop-filter: blur(4px);
-    }
-
-    .location-compare-badge.gold {
-      background: var(--accent-gold);
-      color: var(--bg-deep-2);
-    }
-
-    .location-compare-body {
-      padding: 1.4rem 1.4rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-      gap: 1.15rem;
-    }
-
-    .location-compare-body h3 {
-      margin: 0 0 0.55rem;
+    .location-stage-copy h3 {
+      margin: 0 0 0.75rem;
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: var(--text-heading);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       color: var(--ink-primary);
     }
 
-    .location-compare-body p {
-      margin: 0;
+    .location-stage-copy p {
+      margin: 0 0 1.35rem;
+      max-width: 52ch;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .location-compare-table-wrap {
+      margin-top: 2.25rem;
+      overflow-x: auto;
+    }
+
+    .location-compare-table {
+      width: 100%;
+      border-collapse: collapse;
       font-size: var(--text-sm);
-      color: var(--ink-secondary);
-      line-height: 1.6;
+      text-align: left;
     }
 
-    .location-compare-specs {
-      list-style: none;
-      margin: 0.9rem 0 0;
-      padding: 0.85rem 0 0;
-      border-top: 1px solid var(--hairline);
-      display: grid;
-      gap: 0.45rem;
-      font-size: 0.875rem;
+    .location-compare-table th,
+    .location-compare-table td {
+      padding: 0.85rem 1rem 0.85rem 0;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
     }
 
-    .location-compare-specs li {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
+    .location-compare-table thead th {
+      font-weight: 600;
       color: var(--ink-primary);
+      border-bottom: 1px solid rgba(22, 63, 64, 0.28);
     }
 
-    .location-compare-specs li span:first-child {
+    .location-compare-table tbody th {
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      padding-right: 1.5rem;
+    }
+
+    .location-compare-table td {
       color: var(--ink-secondary);
-      flex-shrink: 0;
-    }
-
-    .location-compare-specs li span:last-child {
-      text-align: right;
-      font-weight: 500;
     }
 
     .location-all-include {
-      margin-top: 1.35rem;
-      padding: 1.15rem 1.4rem;
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-left: 3px solid var(--accent-gold);
-      border-radius: var(--radius);
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 1.5rem;
+      align-items: baseline;
+      gap: 0.5rem 1.75rem;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
     }
 
     .location-all-include strong {
-      font-size: var(--text-sm);
       color: var(--ink-primary);
     }
 
-    .location-all-include-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-      font-size: var(--text-sm);
-      color: var(--ink-secondary);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .location-all-include-list li::before {
-      content: "✓ ";
-      color: var(--bg-deep);
-      font-weight: 700;
-    }
-
-    /* LGBT+ Weddings & Ceremonies + 100% Pet Friendly */
+    /* LGBT+ Weddings & Pet Friendly Editorial Gallery (No Card Cages) */
     .lgbt-spotlight {
-      margin: clamp(2.5rem, 5vw, 4rem) 0;
-      padding: clamp(2rem, 4vw, 3rem);
-      background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
+      margin: clamp(3rem, 6vw, 4.5rem) 0;
+      padding: clamp(2.5rem, 5vw, 3.75rem) 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
     }
 
     .lgbt-header {
@@ -1806,29 +1766,20 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 1.25rem 2rem;
-      margin-bottom: 1.75rem;
+      margin-bottom: 2rem;
     }
 
     .lgbt-header-copy {
-      max-width: 64ch;
-    }
-
-    .lgbt-kicker {
-      display: inline-block;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-crimson);
-      margin-bottom: 0.5rem;
+      max-width: 60ch;
     }
 
     .lgbt-header h2 {
-      margin: 0 0 0.6rem;
+      margin: 0 0 0.65rem;
       font-family: var(--font-display);
       font-size: var(--text-heading);
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
     }
 
     .lgbt-header p {
@@ -1837,67 +1788,73 @@
       color: var(--ink-secondary);
     }
 
-    .lgbt-mosaic {
+    .lgbt-editorial-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
     }
 
-    .lgbt-card {
+    .lgbt-photo {
       margin: 0;
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
-      overflow: hidden;
       display: flex;
       flex-direction: column;
+      gap: 0.6rem;
     }
 
-    .lgbt-card-media {
-      aspect-ratio: 4 / 3;
+    .lgbt-photo.is-lead {
+      grid-row: span 2;
+    }
+
+    .lgbt-photo-frame {
       overflow: hidden;
+      border-radius: var(--radius);
       background: var(--bg-deep-2);
+      aspect-ratio: 4 / 3;
+      height: 100%;
     }
 
-    .lgbt-card-media img {
+    .lgbt-photo.is-lead .lgbt-photo-frame {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .lgbt-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 35%;
     }
 
-    .lgbt-card-media img.crop-top-strip {
+    .lgbt-photo-frame img.crop-top-strip {
       object-position: center 82%;
     }
 
-    .lgbt-card figcaption {
-      padding: 0.85rem 1rem;
-      font-size: 0.875rem;
+    .lgbt-photo figcaption {
+      font-size: var(--text-sm);
       color: var(--ink-secondary);
       line-height: 1.45;
     }
 
-    .lgbt-card figcaption strong {
-      display: block;
+    .lgbt-photo figcaption strong {
       color: var(--ink-primary);
-      font-size: 0.9375rem;
-      margin-bottom: 0.2rem;
+      font-weight: 600;
     }
 
     .pet-friendly-banner {
-      margin-top: 1.5rem;
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
-      overflow: hidden;
+      margin-top: clamp(2.5rem, 5vw, 3.5rem);
+      padding-top: clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--hairline);
       display: grid;
-      grid-template-columns: 1.05fr 1.25fr;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
       align-items: center;
     }
 
     .pet-friendly-media {
-      height: 100%;
-      min-height: 240px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: var(--radius);
       background: var(--bg-deep-2);
     }
 
@@ -1908,52 +1865,45 @@
       object-position: center 65%;
     }
 
-    .pet-friendly-copy {
-      padding: clamp(1.4rem, 3vw, 2.2rem);
-    }
-
     .pet-friendly-copy h3 {
-      margin: 0 0 0.55rem;
+      margin: 0 0 0.65rem;
       font-family: var(--font-display);
-      font-size: 1.75rem;
+      font-size: var(--text-heading);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
     }
 
     .pet-friendly-copy p {
-      margin: 0 0 1rem;
-      font-size: var(--text-sm);
+      margin: 0 0 1.1rem;
+      max-width: 54ch;
+      font-size: var(--text-body);
       color: var(--ink-secondary);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .ceremony-highlights-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .ceremony-highlight-box {
-      background: #FFFFFF;
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius);
-      padding: 1.15rem 1.25rem;
+      gap: 2rem;
+      margin-top: clamp(2.25rem, 4vw, 3rem);
+      padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
+      border-top: 1px solid var(--hairline);
     }
 
     .ceremony-highlight-box h3 {
-      margin: 0 0 0.35rem;
-      font-family: var(--font-display);
-      font-size: 1.35rem;
+      margin: 0 0 0.45rem;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
       font-weight: 600;
       color: var(--ink-primary);
     }
 
     .ceremony-highlight-box p {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: var(--text-sm);
       color: var(--ink-secondary);
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
     @media (max-width: 960px) {
@@ -1965,8 +1915,8 @@
       .b2c-grid,
       .assurance-strip,
       .venues-grid,
-      .location-compare-grid,
-      .lgbt-mosaic,
+      .location-stage,
+      .lgbt-editorial-grid,
       .pet-friendly-banner,
       .ceremony-highlights-strip,
       .ceremonial-center-banner,
@@ -1974,6 +1924,12 @@
       .womens-retreat-spotlight,
       .specialties-grid {
         grid-template-columns: 1fr;
+      }
+      .lgbt-photo.is-lead {
+        grid-row: auto;
+      }
+      .lgbt-photo.is-lead .lgbt-photo-frame {
+        aspect-ratio: 4 / 3;
       }
       .experience-row.reverse .exp-media { order: 0; }
       .experience-row.reverse .exp-copy { order: 1; }
@@ -2077,10 +2033,9 @@
     <!-- Santa Sofía Bliss Quote & Joyful Philosophy -->
     <section class="bliss-quote-banner" aria-label="Philosophy of Celebration and Bliss">
       <div class="container bliss-quote-inner">
-        <span class="bliss-quote-kicker" data-i18n="bliss.kicker">Relaxed · Natural · Heartfelt Celebration</span>
         <blockquote class="bliss-quote-text" data-i18n="bliss.quote">“The most honest and natural expression of our soul is BLISS!”</blockquote>
         <cite class="bliss-quote-author" data-i18n="bliss.author">~ Santa Sofía</cite>
-        <p class="bliss-quote-sub" data-i18n="bliss.sub">Spirituality doesn't have to be stiff, serious, or complicated. Living your Ceremony is simple, natural, and filled with genuine joy—celebrated at your own rhythm, surrounded by the people (and pets) you love.</p>
+        <p class="bliss-quote-sub" data-i18n="bliss.sub">Spirituality doesn't have to be stiff, serious, or complicated. Living your Ceremony is simple, natural, and filled with genuine joy, celebrated at your own rhythm and surrounded by the people and pets you love.</p>
       </div>
     </section>
 
@@ -2129,89 +2084,66 @@
           </div>
         </article>
 
-        <!-- 3-Way Location Type Comparison -->
+        <!-- Interactive 3-Location Editorial Stage & Comparison -->
         <div class="location-compare-block" id="location-comparison">
-          <div class="section-intro" style="margin-bottom: 1.25rem;">
+          <div class="section-intro" style="margin-bottom: 0.75rem;">
             <h2 data-i18n="loc.heading">Compare the 3 Ceremony Location Settings</h2>
-            <p data-i18n="loc.intro">Every couple has a different natural element that calls to their heart. Compare our three signature ceremony environments—each offering complete privacy and an effortless, joyful experience.</p>
+            <p data-i18n="loc.intro">Every couple connects with a different natural element. Switch between our three ceremony environments below or compare them side by side.</p>
           </div>
 
-          <div class="location-compare-grid">
-            <!-- 1. Jungle Cenote -->
-            <article class="location-compare-card">
-              <div>
-                <div class="location-compare-media">
-                  <img src="assets/images/location-jungle-cenote.jpg" alt="Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía" loading="lazy" />
-                  <span class="location-compare-badge" data-i18n="loc.c1Badge">01 · Open-Air Sanctuary</span>
-                </div>
-                <div class="location-compare-body">
-                  <div>
-                    <h3 data-i18n="loc.c1Title">Jungle Cenote</h3>
-                    <p data-i18n="loc.c1Desc">Magical open-air nature, luminous atmosphere, crystal-clear freshwater, copal incense aromas, and morning birdsong—a sanctuary of peace where all 4 elements coexist in harmonious balance. Like a fairy tale!</p>
-                    <ul class="location-compare-specs">
-                      <li><span data-i18n="loc.specSetting">Setting</span><span data-i18n="loc.c1Setting">Open-air jungle &amp; freshwater</span></li>
-                      <li><span data-i18n="loc.specVibe">Atmosphere</span><span data-i18n="loc.c1Vibe">Luminous, birdsong, 4 elements</span></li>
-                      <li><span data-i18n="loc.specRain">Rain plan</span><span data-i18n="loc.c1Rain">Flexible schedule / relocation</span></li>
-                    </ul>
-                  </div>
-                  <button type="button" class="btn-deep js-select-service" data-service="Jungle Cenote Ceremony" data-i18n="loc.c1Cta">Inquire for Jungle Cenote</button>
-                </div>
-              </div>
-            </article>
+          <div class="location-tabs" role="tablist" aria-label="Ceremony location settings">
+            <button type="button" class="location-tab" role="tab" id="locTabCenote" data-loc="cenote" aria-selected="true" data-i18n="loc.c1Title">Jungle Cenote</button>
+            <button type="button" class="location-tab" role="tab" id="locTabBeach" data-loc="beach" aria-selected="false" data-i18n="loc.c2Title">Caribbean Beach</button>
+            <button type="button" class="location-tab" role="tab" id="locTabCave" data-loc="cave" aria-selected="false" data-i18n="loc.c3Title">Natural Cathedral</button>
+          </div>
 
-            <!-- 2. Caribbean Beach -->
-            <article class="location-compare-card">
-              <div>
-                <div class="location-compare-media">
-                  <img src="assets/images/location-caribbean-beach.jpg" alt="Santa Sofía leading a barefoot Caribbean Beach wedding ceremony with ceremonial drum and ocean waves" loading="lazy" />
-                  <span class="location-compare-badge" data-i18n="loc.c2Badge">02 · Sunset &amp; Sea</span>
-                </div>
-                <div class="location-compare-body">
-                  <div>
-                    <h3 data-i18n="loc.c2Title">Caribbean Beach</h3>
-                    <p data-i18n="loc.c2Desc">At sunset with barefoot feet on soft white sand, the ocean breeze caressing your face, and the rhythm of Caribbean waves—feeling and expressing your love freely in pure contact with nature!</p>
-                    <ul class="location-compare-specs">
-                      <li><span data-i18n="loc.specSetting">Setting</span><span data-i18n="loc.c2Setting">Soft white sand &amp; turquoise sea</span></li>
-                      <li><span data-i18n="loc.specVibe">Atmosphere</span><span data-i18n="loc.c2Vibe">Ocean breeze, sunset, barefoot</span></li>
-                      <li><span data-i18n="loc.specRain">Rain plan</span><span data-i18n="loc.c2Rain">Covered terrace backup</span></li>
-                    </ul>
-                  </div>
-                  <button type="button" class="btn-deep js-select-service" data-service="Caribbean Beach Ceremony" data-i18n="loc.c2Cta">Inquire for Caribbean Beach</button>
-                </div>
-              </div>
-            </article>
+          <div class="location-stage" role="tabpanel" id="locationStage">
+            <div class="location-stage-media">
+              <img id="locStageImg" src="assets/images/location-jungle-cenote.jpg" alt="Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía" loading="lazy" />
+            </div>
+            <div class="location-stage-copy">
+              <h3 id="locStageTitle" data-i18n="loc.c1Title">Jungle Cenote</h3>
+              <p id="locStageDesc" data-i18n="loc.c1Desc">Magical open-air nature, luminous atmosphere, crystal-clear freshwater, copal incense aromas, and morning birdsong. A sanctuary of peace where all 4 elements coexist in harmonious balance. Like a fairy tale!</p>
+              <button type="button" class="btn-primary js-select-service" id="locStageCta" data-service="Jungle Cenote Ceremony" data-i18n="loc.c1Cta">Inquire for Jungle Cenote</button>
+            </div>
+          </div>
 
-            <!-- 3. Natural Cathedral -->
-            <article class="location-compare-card is-rain-safe">
-              <div>
-                <div class="location-compare-media">
-                  <img src="assets/images/location-natural-cathedral.jpg" alt="Candlelit Natural Cathedral subterranean cave wedding ceremony with stalactites and sacred underground river" loading="lazy" />
-                  <span class="location-compare-badge gold" data-i18n="loc.c3Badge">03 · Zero Rain Stress</span>
-                </div>
-                <div class="location-compare-body">
-                  <div>
-                    <h3 data-i18n="loc.c3Title">Natural Cathedral</h3>
-                    <p data-i18n="loc.c3Desc">Subterranean cave with ancient stalactite and stalagmite formations and sacred crystal-clear waters from underground rivers flowing like veins inside the earth. Zero Rain Stress inside the womb of Mother Earth—incomparable silence and peace.</p>
-                    <ul class="location-compare-specs">
-                      <li><span data-i18n="loc.specSetting">Setting</span><span data-i18n="loc.c3Setting">Ancient cave &amp; underground river</span></li>
-                      <li><span data-i18n="loc.specVibe">Atmosphere</span><span data-i18n="loc.c3Vibe">Candlelit stillness &amp; sacred peace</span></li>
-                      <li><span data-i18n="loc.specRain">Rain plan</span><span data-i18n="loc.c3Rain">Zero Rain Stress · 100% sheltered</span></li>
-                    </ul>
-                  </div>
-                  <button type="button" class="btn-primary js-select-service" data-service="Natural Cathedral Cave Ceremony" data-i18n="loc.c3Cta">Inquire for Natural Cathedral</button>
-                </div>
-              </div>
-            </article>
+          <div class="location-compare-table-wrap">
+            <table class="location-compare-table" aria-label="Comparison of ceremony location settings">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th data-i18n="loc.c1Title">Jungle Cenote</th>
+                  <th data-i18n="loc.c2Title">Caribbean Beach</th>
+                  <th data-i18n="loc.c3Title">Natural Cathedral</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="loc.specSetting">Setting</th>
+                  <td data-i18n="loc.c1Setting">Open-air jungle &amp; freshwater</td>
+                  <td data-i18n="loc.c2Setting">Soft white sand &amp; turquoise sea</td>
+                  <td data-i18n="loc.c3Setting">Ancient cave &amp; underground river</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="loc.specVibe">Atmosphere</th>
+                  <td data-i18n="loc.c1Vibe">Luminous, birdsong, 4 elements</td>
+                  <td data-i18n="loc.c2Vibe">Ocean breeze, sunset, barefoot</td>
+                  <td data-i18n="loc.c3Vibe">Candlelit stillness &amp; sacred peace</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="loc.specRain">Rain plan</th>
+                  <td data-i18n="loc.c1Rain">Flexible schedule or relocation</td>
+                  <td data-i18n="loc.c2Rain">Covered terrace backup</td>
+                  <td data-i18n="loc.c3Rain">Zero Rain Stress (100% sheltered)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
           <div class="location-all-include">
             <strong data-i18n="loc.notesTitle">Included at all 3 location types:</strong>
-            <ul class="location-all-include-list">
-              <li data-i18n="loc.note1">Private Parking</li>
-              <li data-i18n="loc.note2">Restrooms</li>
-              <li data-i18n="loc.note3">On-Site Host</li>
-              <li data-i18n="loc.note4">100% Privacy — the entire venue is exclusively yours</li>
-            </ul>
+            <span data-i18n="loc.allNotes">Parking · Restrooms · On-site host · Complete privacy (the entire space is exclusively yours)</span>
           </div>
         </div>
 
@@ -2274,50 +2206,49 @@
         <div class="lgbt-spotlight" id="lgbt-weddings">
           <div class="lgbt-header">
             <div class="lgbt-header-copy">
-              <span class="lgbt-kicker" data-i18n="lgbt.kicker">Love in All Forms · Celebration &amp; Bliss</span>
               <h2 data-i18n="lgbt.heading">LGBT+ Weddings &amp; Ceremonies</h2>
-              <p data-i18n="lgbt.intro">Every couple deserves to celebrate their union with complete freedom, joy, and authenticity. Sofía welcomes and honors all love stories—crafting heartfelt, relaxed ceremonies where laughter, tears of joy, and celebration flow naturally.</p>
+              <p data-i18n="lgbt.intro">Every couple deserves to celebrate their union with complete freedom, joy, and authenticity. Sofía welcomes and honors all love stories, crafting heartfelt, relaxed ceremonies where laughter and celebration flow naturally.</p>
             </div>
             <button type="button" class="btn-primary js-select-service" data-service="LGBT+ Wedding / Symbolic Ceremony" data-i18n="lgbt.cta">Plan your LGBT+ Ceremony</button>
           </div>
 
-          <div class="lgbt-mosaic">
-            <figure class="lgbt-card">
-              <div class="lgbt-card-media">
+          <div class="lgbt-editorial-grid">
+            <figure class="lgbt-photo is-lead">
+              <div class="lgbt-photo-frame">
                 <img src="assets/images/lgbt-brides-sofia-joy.jpg" alt="Two brides laughing joyfully with Santa Sofía on the beach at sunset" loading="lazy" />
               </div>
               <figcaption>
-                <strong data-i18n="lgbt.p1Title">Pure joy &amp; natural connection</strong>
+                <strong data-i18n="lgbt.p1Title">Pure joy &amp; natural connection.</strong>
                 <span data-i18n="lgbt.p1Desc">Relaxed, heartfelt ceremonies filled with laughter and genuine celebration.</span>
               </figcaption>
             </figure>
 
-            <figure class="lgbt-card">
-              <div class="lgbt-card-media">
+            <figure class="lgbt-photo">
+              <div class="lgbt-photo-frame">
                 <img src="assets/images/lgbt-rainbow-blessing.jpg" alt="Couple silhouette under a real rainbow on the Caribbean beach with Santa Sofía raising copal incense" loading="lazy" />
               </div>
               <figcaption>
-                <strong data-i18n="lgbt.p2Title">Rainbow blessing by the sea</strong>
+                <strong data-i18n="lgbt.p2Title">Rainbow blessing by the sea.</strong>
                 <span data-i18n="lgbt.p2Desc">Copal smoke, ocean horizon, and nature celebrating alongside you.</span>
               </figcaption>
             </figure>
 
-            <figure class="lgbt-card">
-              <div class="lgbt-card-media">
+            <figure class="lgbt-photo">
+              <div class="lgbt-photo-frame">
                 <img src="assets/images/lgbt-grooms-ocean.jpg" alt="Two grooms holding hands in the shallow Caribbean waters at golden hour" loading="lazy" />
               </div>
               <figcaption>
-                <strong data-i18n="lgbt.p3Title">Intimate golden-hour vows</strong>
+                <strong data-i18n="lgbt.p3Title">Intimate golden-hour vows.</strong>
                 <span data-i18n="lgbt.p3Desc">Standing barefoot in the warm Caribbean sea at sunset.</span>
               </figcaption>
             </figure>
 
-            <figure class="lgbt-card">
-              <div class="lgbt-card-media">
+            <figure class="lgbt-photo" style="grid-column: span 2;">
+              <div class="lgbt-photo-frame" style="aspect-ratio: 16 / 9;">
                 <img src="assets/images/lgbt-petals-celebration.jpg" class="crop-top-strip" alt="Newlywed couple running barefoot on the beach as guests shower them with marigold petals" loading="lazy" />
               </div>
               <figcaption>
-                <strong data-i18n="lgbt.p4Title">Marigold petal celebration</strong>
+                <strong data-i18n="lgbt.p4Title">Marigold petal celebration.</strong>
                 <span data-i18n="lgbt.p4Desc">Family and friends showering you in blessings as you step into your new chapter.</span>
               </figcaption>
             </figure>
@@ -2329,10 +2260,9 @@
               <img src="assets/images/pet-friendly-xola.jpg" alt="Xola the dog leaping joyfully on the beach as ring-bearer during a wedding ceremony" loading="lazy" />
             </div>
             <div class="pet-friendly-copy">
-              <span class="lgbt-kicker" data-i18n="pet.kicker">100% Pet Friendly 💍</span>
-              <h3 data-i18n="pet.title">Your furry family members are part of the Ritual</h3>
-              <p data-i18n="pet.desc">We gladly integrate your beloved pets into your wedding ritual! In this celebration, their sweet dog “Xola” was the official ring-bearer—bringing pure joy, laughter, and unforgettable memories to the beach.</p>
-              <a href="https://www.facebook.com/EpiphanyCeremonies/" target="_blank" rel="noopener noreferrer" class="editorial-ext-link" data-i18n="pet.fbLink">See more real celebrations on Epiphany Ceremonies Facebook →</a>
+              <h3 data-i18n="pet.title">100% Pet Friendly 💍</h3>
+              <p data-i18n="pet.desc">We gladly integrate your beloved pets into your wedding ritual! In this celebration, their sweet dog “Xola” was the official ring-bearer, bringing pure joy, laughter, and unforgettable memories to the beach.</p>
+              <a href="https://www.facebook.com/EpiphanyCeremonies/" target="_blank" rel="noopener noreferrer" class="editorial-ext-link" data-i18n="pet.fbLink">See more celebrations on Epiphany Ceremonies Facebook →</a>
             </div>
           </div>
 
@@ -2340,15 +2270,15 @@
           <div class="ceremony-highlights-strip">
             <div class="ceremony-highlight-box">
               <h3 data-i18n="simple.h1Title">Tailored 30–45 min Ritual</h3>
-              <p data-i18n="simple.h1Desc">We customize every Symbolic Ceremony &amp; Ritual to your wishes—seamlessly integrating personal vows, the exchange of rings, and the participation of family, friends, and pets.</p>
+              <p data-i18n="simple.h1Desc">We customize every Symbolic Ceremony &amp; Ritual to your wishes, integrating personal vows, the exchange of rings, and the participation of family, friends, and pets.</p>
             </div>
             <div class="ceremony-highlight-box">
               <h3 data-i18n="simple.h2Title">Meet Sofía on a Videocall</h3>
-              <p data-i18n="simple.h2Desc">Living this experience is simple! Feel free to request a Videocall with Santa Sofía to meet her, ask questions, and feel completely comfortable and happy expressing your intention.</p>
+              <p data-i18n="simple.h2Desc">Living this experience is simple! Request a Videocall with Santa Sofía to meet her, ask questions, and feel completely comfortable expressing your intention.</p>
             </div>
             <div class="ceremony-highlight-box">
-              <h3 data-i18n="simple.h3Title">🇪🇸 🇺🇸 🇮🇹 🇧🇷 Live Translation</h3>
-              <p data-i18n="simple.h3Desc">We can translate the ceremony simultaneously into English, Portuguese, or Italian (alongside Spanish) if needed, so all participants enjoy this unforgettable experience together.</p>
+              <h3 data-i18n="simple.h3Title">🇪🇸 🇺🇸 🇮🇹 🇧🇷 Simultaneous translation</h3>
+              <p data-i18n="simple.h3Desc">We can translate the ceremony simultaneously into English, Portuguese, or Italian alongside Spanish so all participants enjoy this unforgettable experience together.</p>
             </div>
           </div>
         </div>
@@ -3059,6 +2989,7 @@
         'loc.c3Rain': 'Zero Rain Stress · 100% sheltered',
         'loc.c3Cta': 'Inquire for Natural Cathedral',
         'loc.notesTitle': 'Included at all 3 location types:',
+        'loc.allNotes': 'Parking · Restrooms · On-site host · Complete privacy (the entire space is exclusively yours)',
         'loc.note1': 'Private Parking',
         'loc.note2': 'Restrooms',
         'loc.note3': 'On-Site Host',
@@ -3076,7 +3007,7 @@
         'lgbt.p4Title': 'Marigold petal celebration',
         'lgbt.p4Desc': 'Family and friends showering you in blessings as you step into your new chapter.',
         'pet.kicker': '100% Pet Friendly 💍',
-        'pet.title': 'Your furry family members are part of the Ritual',
+        'pet.title': '100% Pet Friendly 💍',
         'pet.desc': 'We gladly integrate your beloved pets into your wedding ritual! In this celebration, their sweet dog “Xola” was the official ring-bearer—bringing pure joy, laughter, and unforgettable memories to the beach.',
         'pet.fbLink': 'See more real celebrations on Epiphany Ceremonies Facebook →',
         'simple.h1Title': 'Tailored 30–45 min Ritual',
@@ -3327,6 +3258,7 @@
         'loc.c3Rain': 'Zero Rain Stress · 100% bajo techo natural',
         'loc.c3Cta': 'Cotizar en Natural Cathedral',
         'loc.notesTitle': 'Todas las locaciones cuentan con:',
+        'loc.allNotes': 'Estacionamiento · Servicios sanitarios · Anfitrión · Privacidad total (el lugar será completamente para ustedes)',
         'loc.note1': 'Estacionamiento',
         'loc.note2': 'Servicios Sanitarios',
         'loc.note3': 'Anfitrión',
@@ -3344,7 +3276,7 @@
         'lgbt.p4Title': 'Lluvia de pétalos y bendiciones',
         'lgbt.p4Desc': 'Familia y amigos celebrando su unión con pétalos dorados de cempasúchil.',
         'pet.kicker': '100% Pet Friendly 💍',
-        'pet.title': 'Sus mascotas (perrijos) también son parte del Ritual',
+        'pet.title': '100% Pet Friendly 💍',
         'pet.desc': 'Podemos integrar con mucho gusto la participación de sus mascotas durante su ritual de bodas. En esta foto, fue su perra “Xola” quien llevó los anillos 💍—llenando la playa de ternura, risas y recuerdos inolvidables.',
         'pet.fbLink': 'Ver más fotos en Facebook: Epiphany Ceremonies →',
         'simple.h1Title': 'Ritual a la medida de 30–45 min',
@@ -3432,6 +3364,56 @@
 
     document.getElementById('langEn').addEventListener('click', () => { setLanguage('en'); trackEvent('language_switch', { language: 'en' }); });
     document.getElementById('langEs').addEventListener('click', () => { setLanguage('es'); trackEvent('language_switch', { language: 'es' }); });
+
+    // Interactive 3-Location Stage Switcher
+    const locationStageData = {
+      cenote: {
+        img: 'assets/images/location-jungle-cenote.jpg',
+        alt: 'Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía',
+        titleKey: 'loc.c1Title',
+        descKey: 'loc.c1Desc',
+        ctaKey: 'loc.c1Cta',
+        service: 'Jungle Cenote Ceremony'
+      },
+      beach: {
+        img: 'assets/images/location-caribbean-beach.jpg',
+        alt: 'Santa Sofía leading a barefoot Caribbean Beach wedding ceremony with ceremonial drum and ocean waves',
+        titleKey: 'loc.c2Title',
+        descKey: 'loc.c2Desc',
+        ctaKey: 'loc.c2Cta',
+        service: 'Caribbean Beach Ceremony'
+      },
+      cave: {
+        img: 'assets/images/location-natural-cathedral.jpg',
+        alt: 'Candlelit Natural Cathedral subterranean cave wedding ceremony with stalactites and sacred underground river',
+        titleKey: 'loc.c3Title',
+        descKey: 'loc.c3Desc',
+        ctaKey: 'loc.c3Cta',
+        service: 'Natural Cathedral Cave Ceremony'
+      }
+    };
+
+    document.querySelectorAll('.location-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-loc');
+        const cfg = locationStageData[key];
+        if (!cfg) return;
+        document.querySelectorAll('.location-tab').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        const img = document.getElementById('locStageImg');
+        const title = document.getElementById('locStageTitle');
+        const desc = document.getElementById('locStageDesc');
+        const cta = document.getElementById('locStageCta');
+        img.src = cfg.img;
+        img.alt = cfg.alt;
+        title.setAttribute('data-i18n', cfg.titleKey);
+        desc.setAttribute('data-i18n', cfg.descKey);
+        cta.setAttribute('data-i18n', cfg.ctaKey);
+        cta.setAttribute('data-service', cfg.service);
+        title.textContent = copy[currentLang][cfg.titleKey];
+        desc.textContent = copy[currentLang][cfg.descKey];
+        cta.textContent = copy[currentLang][cfg.ctaKey];
+      });
+    });
 
     // Initialize language from URL param (?lang=es) or localStorage
     (function initLang() {
