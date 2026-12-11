@@ -61,9 +61,10 @@
         "alternateName": ["Santa Sofía", "Sofía"],
         "jobTitle": "Mayan & Symbolic Wedding Officiant and Tantra Yoga Instructor",
         "worksFor": { "@id": "https://lasantasofia.com/#business" },
-        "knowsLanguage": ["en", "es"],
+        "knowsLanguage": ["en", "es", "pt", "it"],
         "sameAs": [
           "https://instagram.com/la.santa.sofia",
+          "https://www.facebook.com/EpiphanyCeremonies/",
           "https://delsolphotography.com/cenote-wedding-blessing-rituals/"
         ]
       },
@@ -90,6 +91,7 @@
         "founder": { "@id": "https://lasantasofia.com/#sofia" },
         "sameAs": [
           "https://instagram.com/la.santa.sofia",
+          "https://www.facebook.com/EpiphanyCeremonies/",
           "https://delsolphotography.com/cenote-wedding-blessing-rituals/"
         ],
         "address": {
@@ -111,7 +113,7 @@
           { "@type": "Place", "name": "Puerto Aventuras, Quintana Roo, Mexico" },
           { "@type": "Place", "name": "Tulum, Quintana Roo, Mexico" }
         ],
-        "availableLanguage": ["English", "Spanish"],
+        "availableLanguage": ["English", "Spanish", "Portuguese", "Italian"],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Ceremonies, Retreats & Yoga en Akumal",
@@ -1582,6 +1584,378 @@
       color: var(--ink-primary);
     }
 
+    /* Joy / Bliss Quote Banner */
+    .bliss-quote-banner {
+      background: var(--bg-deep);
+      color: var(--ink-on-dark);
+      padding: clamp(2.5rem, 5vw, 3.75rem) 0;
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .bliss-quote-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .bliss-quote-kicker {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .bliss-quote-text {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.2;
+      color: var(--ink-on-dark);
+    }
+
+    .bliss-quote-author {
+      display: block;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.15rem;
+    }
+
+    .bliss-quote-sub {
+      margin: 0 auto;
+      max-width: 64ch;
+      font-size: var(--text-body);
+      color: var(--ink-on-dark-muted);
+      line-height: 1.65;
+    }
+
+    /* 3-Location Visual Comparison */
+    .location-compare-block {
+      margin: 0 0 clamp(3rem, 6vw, 4.5rem);
+      padding-bottom: clamp(2.5rem, 5vw, 3.75rem);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .location-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+      margin-top: 1.5rem;
+    }
+
+    .location-compare-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .location-compare-card.is-rain-safe {
+      border-color: rgba(212, 154, 42, 0.45);
+    }
+
+    .location-compare-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-deep-2);
+    }
+
+    .location-compare-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 420ms var(--ease-out);
+    }
+
+    .location-compare-card:hover .location-compare-media img {
+      transform: scale(1.03);
+    }
+
+    .location-compare-badge {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      background: rgba(16, 47, 48, 0.88);
+      color: var(--ink-on-dark);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .location-compare-badge.gold {
+      background: var(--accent-gold);
+      color: var(--bg-deep-2);
+    }
+
+    .location-compare-body {
+      padding: 1.4rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 1.15rem;
+    }
+
+    .location-compare-body h3 {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .location-compare-body p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .location-compare-specs {
+      list-style: none;
+      margin: 0.9rem 0 0;
+      padding: 0.85rem 0 0;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+    }
+
+    .location-compare-specs li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--ink-primary);
+    }
+
+    .location-compare-specs li span:first-child {
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .location-compare-specs li span:last-child {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .location-all-include {
+      margin-top: 1.35rem;
+      padding: 1.15rem 1.4rem;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .location-all-include strong {
+      font-size: var(--text-sm);
+      color: var(--ink-primary);
+    }
+
+    .location-all-include-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .location-all-include-list li::before {
+      content: "✓ ";
+      color: var(--bg-deep);
+      font-weight: 700;
+    }
+
+    /* LGBT+ Weddings & Ceremonies + 100% Pet Friendly */
+    .lgbt-spotlight {
+      margin: clamp(2.5rem, 5vw, 4rem) 0;
+      padding: clamp(2rem, 4vw, 3rem);
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+    }
+
+    .lgbt-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .lgbt-header-copy {
+      max-width: 64ch;
+    }
+
+    .lgbt-kicker {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-crimson);
+      margin-bottom: 0.5rem;
+    }
+
+    .lgbt-header h2 {
+      margin: 0 0 0.6rem;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+
+    .lgbt-header p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-secondary);
+    }
+
+    .lgbt-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .lgbt-card {
+      margin: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lgbt-card-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-deep-2);
+    }
+
+    .lgbt-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+
+    .lgbt-card-media img.crop-top-strip {
+      object-position: center 82%;
+    }
+
+    .lgbt-card figcaption {
+      padding: 0.85rem 1rem;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    .lgbt-card figcaption strong {
+      display: block;
+      color: var(--ink-primary);
+      font-size: 0.9375rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .pet-friendly-banner {
+      margin-top: 1.5rem;
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      align-items: center;
+    }
+
+    .pet-friendly-media {
+      height: 100%;
+      min-height: 240px;
+      background: var(--bg-deep-2);
+    }
+
+    .pet-friendly-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 65%;
+    }
+
+    .pet-friendly-copy {
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+    }
+
+    .pet-friendly-copy h3 {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .pet-friendly-copy p {
+      margin: 0 0 1rem;
+      font-size: var(--text-sm);
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .ceremony-highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .ceremony-highlight-box {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .ceremony-highlight-box h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .ceremony-highlight-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
     @media (max-width: 960px) {
       .nav-links { display: none; }
       .experience-row,
@@ -1591,6 +1965,10 @@
       .b2c-grid,
       .assurance-strip,
       .venues-grid,
+      .location-compare-grid,
+      .lgbt-mosaic,
+      .pet-friendly-banner,
+      .ceremony-highlights-strip,
       .ceremonial-center-banner,
       .yoga-ways-grid,
       .womens-retreat-spotlight,
@@ -1696,6 +2074,16 @@
       </div>
     </div>
 
+    <!-- Santa Sofía Bliss Quote & Joyful Philosophy -->
+    <section class="bliss-quote-banner" aria-label="Philosophy of Celebration and Bliss">
+      <div class="container bliss-quote-inner">
+        <span class="bliss-quote-kicker" data-i18n="bliss.kicker">Relaxed · Natural · Heartfelt Celebration</span>
+        <blockquote class="bliss-quote-text" data-i18n="bliss.quote">“The most honest and natural expression of our soul is BLISS!”</blockquote>
+        <cite class="bliss-quote-author" data-i18n="bliss.author">~ Santa Sofía</cite>
+        <p class="bliss-quote-sub" data-i18n="bliss.sub">Spirituality doesn't have to be stiff, serious, or complicated. Living your Ceremony is simple, natural, and filled with genuine joy—celebrated at your own rhythm, surrounded by the people (and pets) you love.</p>
+      </div>
+    </section>
+
     <!-- B2C Experiences -->
     <section id="ceremonies">
       <div class="container">
@@ -1711,13 +2099,13 @@
           </div>
           <div class="exp-copy">
             <h2 data-i18n="exp1.title">Mayan &amp; Symbolic Weddings</h2>
-            <p data-i18n="exp1.desc">Intimate destination Weddings, vow renewals, and ancestral Mayan Blessings officiated in English, Spanish, or both—hosted at our cenote and ceremonial center in Akumal Bay or at your venue in Akumal, Puerto Aventuras, or Tulum. Includes custom floral mandala altar, copal incense, Sacred ceremonial elements, and seamless coordination with your photographer.</p>
+            <p data-i18n="exp1.desc">Intimate destination Weddings, vow renewals, and ancestral Mayan Blessings tailored to your preferences—integrating vows, ring exchange, and the joyful participation of family, friends, and pets. Simultaneous translation available into English, Portuguese, or Italian (🇪🇸🇺🇸🇮🇹🇧🇷) so every guest shares in the moment. Feel free to ask for a Videocall with Santa Sofía to meet her and ask any questions!</p>
             <ul class="exp-meta">
               <li><span data-i18n="meta.duration">Duration</span><span>30–45 min</span></li>
-              <li><span data-i18n="meta.languages">Languages</span><span data-i18n="meta.bilingual">English &amp; Spanish</span></li>
-              <li><span data-i18n="meta.locations">Settings</span><span data-i18n="exp1.loc">Our Akumal Cenote &amp; Ceremonial Center, Caves &amp; Akumal–Tulum Villas</span></li>
-              <li><span data-i18n="meta.weather">Weather policy</span><span data-i18n="exp1.weather">Flexible rain relocation · Zero penalty fees</span></li>
-              <li><span data-i18n="meta.quote">Investment</span><span data-i18n="exp1.quote">Altar included · Venue fee separate · Quote in 24h</span></li>
+              <li><span data-i18n="meta.languages">Languages</span><span data-i18n="meta.bilingual">🇪🇸🇺🇸🇮🇹🇧🇷 Spanish, English, Portuguese &amp; Italian</span></li>
+              <li><span data-i18n="meta.locations">Settings</span><span data-i18n="exp1.loc">Jungle Cenote, Caribbean Beach, Natural Cathedral &amp; Villas</span></li>
+              <li><span data-i18n="meta.weather">Weather policy</span><span data-i18n="exp1.weather">Zero Rain Stress cave option &amp; flexible rain relocation</span></li>
+              <li><span data-i18n="meta.quote">Investment</span><span data-i18n="exp1.quote">Altar included · Venue fee separate · Videocall &amp; quote in 24h</span></li>
             </ul>
             <button type="button" class="btn-primary js-select-service" data-service="Mayan / Symbolic Wedding" data-i18n="exp1.cta">Inquire for a Wedding Ceremony</button>
           </div>
@@ -1726,7 +2114,7 @@
         <!-- Experience 2: Surprise Proposals -->
         <article class="experience-row reverse">
           <div class="exp-media">
-            <img src="assets/images/hero-cenote.webp" alt="Surprise marriage proposal blessing in a candlelit Akumal cenote" loading="lazy" />
+            <img src="assets/images/lgbt-cenote-proposal.jpg" alt="Joyful surprise marriage proposal toast in a lush Akumal jungle cenote officiated by Santa Sofía" loading="lazy" />
           </div>
           <div class="exp-copy">
             <h2 data-i18n="exp2.title">Surprise cenote &amp; beach proposals</h2>
@@ -1740,6 +2128,92 @@
             <button type="button" class="btn-primary js-select-service" data-service="Surprise Marriage Proposal" data-i18n="exp2.cta">Plan a surprise proposal</button>
           </div>
         </article>
+
+        <!-- 3-Way Location Type Comparison -->
+        <div class="location-compare-block" id="location-comparison">
+          <div class="section-intro" style="margin-bottom: 1.25rem;">
+            <h2 data-i18n="loc.heading">Compare the 3 Ceremony Location Settings</h2>
+            <p data-i18n="loc.intro">Every couple has a different natural element that calls to their heart. Compare our three signature ceremony environments—each offering complete privacy and an effortless, joyful experience.</p>
+          </div>
+
+          <div class="location-compare-grid">
+            <!-- 1. Jungle Cenote -->
+            <article class="location-compare-card">
+              <div>
+                <div class="location-compare-media">
+                  <img src="assets/images/location-jungle-cenote.jpg" alt="Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía" loading="lazy" />
+                  <span class="location-compare-badge" data-i18n="loc.c1Badge">01 · Open-Air Sanctuary</span>
+                </div>
+                <div class="location-compare-body">
+                  <div>
+                    <h3 data-i18n="loc.c1Title">Jungle Cenote</h3>
+                    <p data-i18n="loc.c1Desc">Magical open-air nature, luminous atmosphere, crystal-clear freshwater, copal incense aromas, and morning birdsong—a sanctuary of peace where all 4 elements coexist in harmonious balance. Like a fairy tale!</p>
+                    <ul class="location-compare-specs">
+                      <li><span data-i18n="loc.specSetting">Setting</span><span data-i18n="loc.c1Setting">Open-air jungle &amp; freshwater</span></li>
+                      <li><span data-i18n="loc.specVibe">Atmosphere</span><span data-i18n="loc.c1Vibe">Luminous, birdsong, 4 elements</span></li>
+                      <li><span data-i18n="loc.specRain">Rain plan</span><span data-i18n="loc.c1Rain">Flexible schedule / relocation</span></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn-deep js-select-service" data-service="Jungle Cenote Ceremony" data-i18n="loc.c1Cta">Inquire for Jungle Cenote</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Caribbean Beach -->
+            <article class="location-compare-card">
+              <div>
+                <div class="location-compare-media">
+                  <img src="assets/images/location-caribbean-beach.jpg" alt="Santa Sofía leading a barefoot Caribbean Beach wedding ceremony with ceremonial drum and ocean waves" loading="lazy" />
+                  <span class="location-compare-badge" data-i18n="loc.c2Badge">02 · Sunset &amp; Sea</span>
+                </div>
+                <div class="location-compare-body">
+                  <div>
+                    <h3 data-i18n="loc.c2Title">Caribbean Beach</h3>
+                    <p data-i18n="loc.c2Desc">At sunset with barefoot feet on soft white sand, the ocean breeze caressing your face, and the rhythm of Caribbean waves—feeling and expressing your love freely in pure contact with nature!</p>
+                    <ul class="location-compare-specs">
+                      <li><span data-i18n="loc.specSetting">Setting</span><span data-i18n="loc.c2Setting">Soft white sand &amp; turquoise sea</span></li>
+                      <li><span data-i18n="loc.specVibe">Atmosphere</span><span data-i18n="loc.c2Vibe">Ocean breeze, sunset, barefoot</span></li>
+                      <li><span data-i18n="loc.specRain">Rain plan</span><span data-i18n="loc.c2Rain">Covered terrace backup</span></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn-deep js-select-service" data-service="Caribbean Beach Ceremony" data-i18n="loc.c2Cta">Inquire for Caribbean Beach</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Natural Cathedral -->
+            <article class="location-compare-card is-rain-safe">
+              <div>
+                <div class="location-compare-media">
+                  <img src="assets/images/location-natural-cathedral.jpg" alt="Candlelit Natural Cathedral subterranean cave wedding ceremony with stalactites and sacred underground river" loading="lazy" />
+                  <span class="location-compare-badge gold" data-i18n="loc.c3Badge">03 · Zero Rain Stress</span>
+                </div>
+                <div class="location-compare-body">
+                  <div>
+                    <h3 data-i18n="loc.c3Title">Natural Cathedral</h3>
+                    <p data-i18n="loc.c3Desc">Subterranean cave with ancient stalactite and stalagmite formations and sacred crystal-clear waters from underground rivers flowing like veins inside the earth. Zero Rain Stress inside the womb of Mother Earth—incomparable silence and peace.</p>
+                    <ul class="location-compare-specs">
+                      <li><span data-i18n="loc.specSetting">Setting</span><span data-i18n="loc.c3Setting">Ancient cave &amp; underground river</span></li>
+                      <li><span data-i18n="loc.specVibe">Atmosphere</span><span data-i18n="loc.c3Vibe">Candlelit stillness &amp; sacred peace</span></li>
+                      <li><span data-i18n="loc.specRain">Rain plan</span><span data-i18n="loc.c3Rain">Zero Rain Stress · 100% sheltered</span></li>
+                    </ul>
+                  </div>
+                  <button type="button" class="btn-primary js-select-service" data-service="Natural Cathedral Cave Ceremony" data-i18n="loc.c3Cta">Inquire for Natural Cathedral</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="location-all-include">
+            <strong data-i18n="loc.notesTitle">Included at all 3 location types:</strong>
+            <ul class="location-all-include-list">
+              <li data-i18n="loc.note1">Private Parking</li>
+              <li data-i18n="loc.note2">Restrooms</li>
+              <li data-i18n="loc.note3">On-Site Host</li>
+              <li data-i18n="loc.note4">100% Privacy — the entire venue is exclusively yours</li>
+            </ul>
+          </div>
+        </div>
 
         <!-- Prioritized Ceremony Venues & Santa Sofía Ceremonial Center -->
         <div class="venues-block" id="venues">
@@ -1793,6 +2267,89 @@
                 <a href="https://www.facebook.com/share/r/1TFfRDnwVT/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="editorial-ext-link" data-i18n="venues.v4Link">Preview an open-air jungle cenote →</a>
               </div>
             </article>
+          </div>
+        </div>
+
+        <!-- LGBT+ Weddings & Ceremonies + 100% Pet Friendly -->
+        <div class="lgbt-spotlight" id="lgbt-weddings">
+          <div class="lgbt-header">
+            <div class="lgbt-header-copy">
+              <span class="lgbt-kicker" data-i18n="lgbt.kicker">Love in All Forms · Celebration &amp; Bliss</span>
+              <h2 data-i18n="lgbt.heading">LGBT+ Weddings &amp; Ceremonies</h2>
+              <p data-i18n="lgbt.intro">Every couple deserves to celebrate their union with complete freedom, joy, and authenticity. Sofía welcomes and honors all love stories—crafting heartfelt, relaxed ceremonies where laughter, tears of joy, and celebration flow naturally.</p>
+            </div>
+            <button type="button" class="btn-primary js-select-service" data-service="LGBT+ Wedding / Symbolic Ceremony" data-i18n="lgbt.cta">Plan your LGBT+ Ceremony</button>
+          </div>
+
+          <div class="lgbt-mosaic">
+            <figure class="lgbt-card">
+              <div class="lgbt-card-media">
+                <img src="assets/images/lgbt-brides-sofia-joy.jpg" alt="Two brides laughing joyfully with Santa Sofía on the beach at sunset" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong data-i18n="lgbt.p1Title">Pure joy &amp; natural connection</strong>
+                <span data-i18n="lgbt.p1Desc">Relaxed, heartfelt ceremonies filled with laughter and genuine celebration.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lgbt-card">
+              <div class="lgbt-card-media">
+                <img src="assets/images/lgbt-rainbow-blessing.jpg" alt="Couple silhouette under a real rainbow on the Caribbean beach with Santa Sofía raising copal incense" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong data-i18n="lgbt.p2Title">Rainbow blessing by the sea</strong>
+                <span data-i18n="lgbt.p2Desc">Copal smoke, ocean horizon, and nature celebrating alongside you.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lgbt-card">
+              <div class="lgbt-card-media">
+                <img src="assets/images/lgbt-grooms-ocean.jpg" alt="Two grooms holding hands in the shallow Caribbean waters at golden hour" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong data-i18n="lgbt.p3Title">Intimate golden-hour vows</strong>
+                <span data-i18n="lgbt.p3Desc">Standing barefoot in the warm Caribbean sea at sunset.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="lgbt-card">
+              <div class="lgbt-card-media">
+                <img src="assets/images/lgbt-petals-celebration.jpg" class="crop-top-strip" alt="Newlywed couple running barefoot on the beach as guests shower them with marigold petals" loading="lazy" />
+              </div>
+              <figcaption>
+                <strong data-i18n="lgbt.p4Title">Marigold petal celebration</strong>
+                <span data-i18n="lgbt.p4Desc">Family and friends showering you in blessings as you step into your new chapter.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- 100% Pet Friendly Feature -->
+          <div class="pet-friendly-banner">
+            <div class="pet-friendly-media">
+              <img src="assets/images/pet-friendly-xola.jpg" alt="Xola the dog leaping joyfully on the beach as ring-bearer during a wedding ceremony" loading="lazy" />
+            </div>
+            <div class="pet-friendly-copy">
+              <span class="lgbt-kicker" data-i18n="pet.kicker">100% Pet Friendly 💍</span>
+              <h3 data-i18n="pet.title">Your furry family members are part of the Ritual</h3>
+              <p data-i18n="pet.desc">We gladly integrate your beloved pets into your wedding ritual! In this celebration, their sweet dog “Xola” was the official ring-bearer—bringing pure joy, laughter, and unforgettable memories to the beach.</p>
+              <a href="https://www.facebook.com/EpiphanyCeremonies/" target="_blank" rel="noopener noreferrer" class="editorial-ext-link" data-i18n="pet.fbLink">See more real celebrations on Epiphany Ceremonies Facebook →</a>
+            </div>
+          </div>
+
+          <!-- Simplicity, Videocall & Simultaneous Translation -->
+          <div class="ceremony-highlights-strip">
+            <div class="ceremony-highlight-box">
+              <h3 data-i18n="simple.h1Title">Tailored 30–45 min Ritual</h3>
+              <p data-i18n="simple.h1Desc">We customize every Symbolic Ceremony &amp; Ritual to your wishes—seamlessly integrating personal vows, the exchange of rings, and the participation of family, friends, and pets.</p>
+            </div>
+            <div class="ceremony-highlight-box">
+              <h3 data-i18n="simple.h2Title">Meet Sofía on a Videocall</h3>
+              <p data-i18n="simple.h2Desc">Living this experience is simple! Feel free to request a Videocall with Santa Sofía to meet her, ask questions, and feel completely comfortable and happy expressing your intention.</p>
+            </div>
+            <div class="ceremony-highlight-box">
+              <h3 data-i18n="simple.h3Title">🇪🇸 🇺🇸 🇮🇹 🇧🇷 Live Translation</h3>
+              <p data-i18n="simple.h3Desc">We can translate the ceremony simultaneously into English, Portuguese, or Italian (alongside Spanish) if needed, so all participants enjoy this unforgettable experience together.</p>
+            </div>
           </div>
         </div>
 
@@ -1974,8 +2531,8 @@
             <p data-i18n="assure.quoteDesc">No hidden extras. Ceremony quotes cover the full floral mandala altar, copal, candles, Sacred ceremonial elements, and personalized script (venue fee separate); Akumal Yoga rates are published upfront with mats &amp; props included.</p>
           </div>
           <div class="assurance-item">
-            <h3 data-i18n="assure.bilingualTitle">Truly bilingual EN/ES flow</h3>
-            <p data-i18n="assure.bilingualDesc">Whether your guests speak English, Spanish, or both, Sofía weaves both languages naturally so every family member feels deeply present.</p>
+            <h3 data-i18n="assure.bilingualTitle">🇪🇸🇺🇸🇮🇹🇧🇷 Simultaneous translation</h3>
+            <p data-i18n="assure.bilingualDesc">Whether your guests speak Spanish, English, Portuguese, or Italian, Sofía weaves or translates the ceremony live so every family member and friend feels deeply present.</p>
           </div>
         </div>
       </div>
@@ -2107,8 +2664,8 @@
             <p data-i18n="faq.a4">Private 60 or 90-minute Yoga Sessions are available year-round in Akumal with mats and props included: $65 USD per Class for 1–2 participants, $25 USD per person for 3–10 participants, and $20 USD per person for groups over 10 yogis. Kids under 12 practice free. Sofía tailors Sessions for Women's Retreats, vacations, birthdays, bachelorettes, families, couples pre-wedding, and Wedding group ice-breakers.</p>
           </details>
           <details class="faq-item">
-            <summary data-i18n="faq.q5">Can our Ceremony be officiated in English, Spanish, or both?</summary>
-            <p data-i18n="faq.a5">Yes. Sofía officiates fluently in English, Spanish, or a naturally woven bilingual EN/ES flow so international couples and family members from both languages feel fully included.</p>
+            <summary data-i18n="faq.q5">Can our Ceremony be translated into English, Portuguese, or Italian?</summary>
+            <p data-i18n="faq.a5">Yes! In addition to Spanish, we can translate the ceremony simultaneously into English, Portuguese, or Italian if necessary, so all international guests and family members enjoy this unforgettable experience together.</p>
           </details>
           <details class="faq-item">
             <summary data-i18n="faq.q6">When is the next Yoga en Akumal Retreat, and how do planner or Retreat partnerships work?</summary>
@@ -2140,6 +2697,10 @@
               <label for="b2cService" data-i18n="b2c.fService">Experience</label>
               <select id="b2cService" name="experience">
                 <option value="Mayan / Symbolic Wedding" data-i18n="b2c.opt1">Mayan / Symbolic Wedding</option>
+                <option value="LGBT+ Wedding / Symbolic Ceremony" data-i18n="b2c.opt7">LGBT+ Wedding / Symbolic Ceremony</option>
+                <option value="Jungle Cenote Ceremony" data-i18n="b2c.opt8">Jungle Cenote Ceremony</option>
+                <option value="Caribbean Beach Ceremony" data-i18n="b2c.opt9">Caribbean Beach Ceremony</option>
+                <option value="Natural Cathedral Cave Ceremony" data-i18n="b2c.opt10">Natural Cathedral Cave Ceremony (Zero Rain Stress)</option>
                 <option value="Ceremony at Santa Sofía Ceremonial Center (Akumal Bay)" data-i18n="b2c.opt4">Ceremony at Santa Sofía Ceremonial Center (Akumal Bay)</option>
                 <option value="Surprise Marriage Proposal" data-i18n="b2c.opt2">Surprise Marriage Proposal</option>
                 <option value="Private Yoga Session (Akumal)" data-i18n="b2c.opt3">Private Yoga Session (Akumal)</option>
@@ -2174,6 +2735,7 @@
           <a href="#partners" data-i18n="nav.partners">Planners &amp; Retreats</a>
           <a href="mailto:sofia@lasantasofia.com">sofia@lasantasofia.com</a>
           <a href="https://instagram.com/la.santa.sofia" target="_blank" rel="noopener">@la.santa.sofia</a>
+          <a href="https://www.facebook.com/EpiphanyCeremonies/" target="_blank" rel="noopener">Epiphany Ceremonies (#epiphanyceremonies)</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -2300,13 +2862,17 @@
         'path.label': 'Choose your pathway to explore services and availability',
         'path.b2c': 'Couples & Villa Guests',
         'path.b2b': 'Planners, Retreats & Villas',
+        'bliss.kicker': 'Relaxed · Natural · Heartfelt Celebration',
+        'bliss.quote': '“The most honest and natural expression of our soul is BLISS!”',
+        'bliss.author': '~ Santa Sofía',
+        'bliss.sub': "Spirituality doesn't have to be stiff, serious, or complicated. Living your Ceremony is simple, natural, and filled with genuine joy—celebrated at your own rhythm, surrounded by the people (and pets) you love.",
         'exp.heading': 'Experiences crafted for presence',
         'exp.intro': 'Every Ceremony and Yoga Session is prepared personally by Sofía. Select an experience below to prefill your date inquiry directly.',
         'exp1.title': 'Mayan & Symbolic Weddings',
-        'exp1.desc': "Intimate destination Weddings, vow renewals, and ancestral Mayan Blessings officiated in English, Spanish, or both—hosted at our cenote and ceremonial center in Akumal Bay or at your venue in Akumal, Puerto Aventuras, or Tulum. Includes custom floral mandala altar, copal incense, Sacred ceremonial elements, and seamless coordination with your photographer.",
-        'exp1.loc': 'Our Akumal Cenote & Ceremonial Center, Caves & Akumal–Tulum Villas',
-        'exp1.weather': 'Flexible rain relocation · Zero penalty fees',
-        'exp1.quote': 'Altar included · Venue fee separate · Quote in 24h',
+        'exp1.desc': 'Intimate destination Weddings, vow renewals, and ancestral Mayan Blessings tailored to your preferences—integrating vows, ring exchange, and the joyful participation of family, friends, and pets. Simultaneous translation available into English, Portuguese, or Italian (🇪🇸🇺🇸🇮🇹🇧🇷) so every guest shares in the moment. Feel free to ask for a Videocall with Santa Sofía to meet her and ask any questions!',
+        'exp1.loc': 'Jungle Cenote, Caribbean Beach, Natural Cathedral & Villas',
+        'exp1.weather': 'Zero Rain Stress cave option & flexible rain relocation',
+        'exp1.quote': 'Altar included · Venue fee separate · Videocall & quote in 24h',
         'exp1.cta': 'Inquire for a Wedding Ceremony',
         'exp2.title': 'Surprise cenote & beach proposals',
         'exp2.desc': 'Turn a private proposal into an unforgettable Blessing Ritual. Sofía coordinates discreetly with local photographers and styling teams so the altar, candles, and timing unfold effortlessly when you arrive.',
@@ -2384,7 +2950,7 @@
         'spec.s6Desc': 'A fun, gentle, all-abilities Session designed to break the ice so both families and Wedding guests connect, harmonize, and set a joyful collective intention before the Wedding day.',
         'meta.duration': 'Duration',
         'meta.languages': 'Languages',
-        'meta.bilingual': 'English & Spanish',
+        'meta.bilingual': '🇪🇸🇺🇸🇮🇹🇧🇷 Spanish, English, Portuguese & Italian',
         'meta.locations': 'Settings',
         'meta.weather': 'Weather policy',
         'meta.quote': 'Investment',
@@ -2406,8 +2972,8 @@
         'assure.weatherDesc': 'If tropical weather shifts on your day, we seamlessly relocate to your covered villa terrace or adjust the Ceremony schedule with zero penalty fees.',
         'assure.quoteTitle': 'Transparent inclusions, custom quote in 24h',
         'assure.quoteDesc': 'No hidden extras. Ceremony quotes cover the full floral mandala altar, copal, candles, Sacred ceremonial elements, and personalized script (venue fee separate); Akumal Yoga rates are published upfront with mats & props included.',
-        'assure.bilingualTitle': 'Truly bilingual EN/ES flow',
-        'assure.bilingualDesc': 'Whether your guests speak English, Spanish, or both, Sofía weaves both languages naturally so every family member feels deeply present.',
+        'assure.bilingualTitle': '🇪🇸🇺🇸🇮🇹🇧🇷 Simultaneous translation',
+        'assure.bilingualDesc': 'Whether your guests speak Spanish, English, Portuguese, or Italian, Sofía weaves or translates the ceremony live so every family member and friend feels deeply present.',
         'about.heading': 'Led by Sofía, Akumal luminary and ceremonial guide',
         'about.p1': 'Based in Akumal Bay—serving Akumal, Puerto Aventuras, and Tulum—Sofía has sustained the iconic Yoga en Akumal sanctuary for 18 years (a 30+ year community landmark) and welcomes couples to her own Santa Sofía® Ceremonial Center with cenote and beach inside Hotel Las Casitas Akumal.',
         'about.p2': "To protect the intimacy and quality of every gathering, Sofía accepts a limited number of Ceremonies, Women's Retreats, and private Yoga Sessions each week.",
@@ -2462,6 +3028,63 @@
         'b2c.opt3': 'Private Yoga Session (Akumal)',
         'b2c.opt5': "Women's Retreat — Yoga & Ceremonies",
         'b2c.opt6': 'Yoga en Akumal Retreat (Feb 6–10, 2027)',
+        'b2c.opt7': 'LGBT+ Wedding / Symbolic Ceremony',
+        'b2c.opt8': 'Jungle Cenote Ceremony',
+        'b2c.opt9': 'Caribbean Beach Ceremony',
+        'b2c.opt10': 'Natural Cathedral Cave Ceremony (Zero Rain Stress)',
+        'loc.heading': 'Compare the 3 Ceremony Location Settings',
+        'loc.intro': 'Every couple has a different natural element that calls to their heart. Compare our three signature ceremony environments—each offering complete privacy and an effortless, joyful experience.',
+        'loc.specSetting': 'Setting',
+        'loc.specVibe': 'Atmosphere',
+        'loc.specRain': 'Rain plan',
+        'loc.c1Badge': '01 · Open-Air Sanctuary',
+        'loc.c1Title': 'Jungle Cenote',
+        'loc.c1Desc': 'Magical open-air nature, luminous atmosphere, crystal-clear freshwater, copal incense aromas, and morning birdsong—a sanctuary of peace where all 4 elements coexist in harmonious balance. Like a fairy tale!',
+        'loc.c1Setting': 'Open-air jungle & freshwater',
+        'loc.c1Vibe': 'Luminous, birdsong, 4 elements',
+        'loc.c1Rain': 'Flexible schedule / relocation',
+        'loc.c1Cta': 'Inquire for Jungle Cenote',
+        'loc.c2Badge': '02 · Sunset & Sea',
+        'loc.c2Title': 'Caribbean Beach',
+        'loc.c2Desc': 'At sunset with barefoot feet on soft white sand, the ocean breeze caressing your face, and the rhythm of Caribbean waves—feeling and expressing your love freely in pure contact with nature!',
+        'loc.c2Setting': 'Soft white sand & turquoise sea',
+        'loc.c2Vibe': 'Ocean breeze, sunset, barefoot',
+        'loc.c2Rain': 'Covered terrace backup',
+        'loc.c2Cta': 'Inquire for Caribbean Beach',
+        'loc.c3Badge': '03 · Zero Rain Stress',
+        'loc.c3Title': 'Natural Cathedral',
+        'loc.c3Desc': 'Subterranean cave with ancient stalactite and stalagmite formations and sacred crystal-clear waters from underground rivers flowing like veins inside the earth. Zero Rain Stress inside the womb of Mother Earth—incomparable silence and peace.',
+        'loc.c3Setting': 'Ancient cave & underground river',
+        'loc.c3Vibe': 'Candlelit stillness & sacred peace',
+        'loc.c3Rain': 'Zero Rain Stress · 100% sheltered',
+        'loc.c3Cta': 'Inquire for Natural Cathedral',
+        'loc.notesTitle': 'Included at all 3 location types:',
+        'loc.note1': 'Private Parking',
+        'loc.note2': 'Restrooms',
+        'loc.note3': 'On-Site Host',
+        'loc.note4': '100% Privacy — the entire venue is exclusively yours',
+        'lgbt.kicker': 'Love in All Forms · Celebration & Bliss',
+        'lgbt.heading': 'LGBT+ Weddings & Ceremonies',
+        'lgbt.intro': 'Every couple deserves to celebrate their union with complete freedom, joy, and authenticity. Sofía welcomes and honors all love stories—crafting heartfelt, relaxed ceremonies where laughter, tears of joy, and celebration flow naturally.',
+        'lgbt.cta': 'Plan your LGBT+ Ceremony',
+        'lgbt.p1Title': 'Pure joy & natural connection',
+        'lgbt.p1Desc': 'Relaxed, heartfelt ceremonies filled with laughter and genuine celebration.',
+        'lgbt.p2Title': 'Rainbow blessing by the sea',
+        'lgbt.p2Desc': 'Copal smoke, ocean horizon, and nature celebrating alongside you.',
+        'lgbt.p3Title': 'Intimate golden-hour vows',
+        'lgbt.p3Desc': 'Standing barefoot in the warm Caribbean sea at sunset.',
+        'lgbt.p4Title': 'Marigold petal celebration',
+        'lgbt.p4Desc': 'Family and friends showering you in blessings as you step into your new chapter.',
+        'pet.kicker': '100% Pet Friendly 💍',
+        'pet.title': 'Your furry family members are part of the Ritual',
+        'pet.desc': 'We gladly integrate your beloved pets into your wedding ritual! In this celebration, their sweet dog “Xola” was the official ring-bearer—bringing pure joy, laughter, and unforgettable memories to the beach.',
+        'pet.fbLink': 'See more real celebrations on Epiphany Ceremonies Facebook →',
+        'simple.h1Title': 'Tailored 30–45 min Ritual',
+        'simple.h1Desc': 'We customize every Symbolic Ceremony & Ritual to your wishes—seamlessly integrating personal vows, the exchange of rings, and the participation of family, friends, and pets.',
+        'simple.h2Title': 'Meet Sofía on a Videocall',
+        'simple.h2Desc': 'Living this experience is simple! Feel free to request a Videocall with Santa Sofía to meet her, ask questions, and feel completely comfortable and happy expressing your intention.',
+        'simple.h3Title': '🇪🇸 🇺🇸 🇮🇹 🇧🇷 Live Translation',
+        'simple.h3Desc': 'We can translate the ceremony simultaneously into English, Portuguese, or Italian (alongside Spanish) if needed, so all participants enjoy this unforgettable experience together.',
         'b2c.fDate': 'Estimated date',
         'b2c.fContact': 'Your name & email (or WhatsApp)',
         'b2c.pContact': 'Sarah & Daniel · sarah@email.com',
@@ -2489,8 +3112,8 @@
         'faq.a3': 'Drop-in Tantra Yoga Classes run exclusively during winter season (November, December, January, February & March) every Monday, Wednesday, and Friday at 8:00 AM at Yoga en Akumal, inside Hotel Las Casitas Akumal. No reservations are needed — cost is $20 USD or $350 MXN per Class, with mats, blocks, and props included.',
         'faq.q4': 'How much do private Yoga Sessions in Akumal cost, and who are they for?',
         'faq.a4': "Private 60 or 90-minute Yoga Sessions are available year-round in Akumal with mats and props included: $65 USD per Class for 1–2 participants, $25 USD per person for 3–10 participants, and $20 USD per person for groups over 10 yogis. Kids under 12 practice free. Sofía tailors Sessions for Women's Retreats, vacations, birthdays, bachelorettes, families, couples pre-wedding, and Wedding group ice-breakers.",
-        'faq.q5': 'Can our Ceremony be officiated in English, Spanish, or both?',
-        'faq.a5': 'Yes. Sofía officiates fluently in English, Spanish, or a naturally woven bilingual EN/ES flow so international couples and family members from both languages feel fully included.',
+        'faq.q5': 'Can our Ceremony be translated into English, Portuguese, or Italian?',
+        'faq.a5': 'Yes! In addition to Spanish, we can translate the ceremony simultaneously into English, Portuguese, or Italian if necessary, so all international guests and family members enjoy this unforgettable experience together.',
         'faq.q6': 'When is the next Yoga en Akumal Retreat, and how do planner or Retreat partnerships work?',
         'faq.a6': "The next signature Yoga en Akumal Retreat with Santa Sofía takes place February 6–10, 2027 in Akumal (limited spaces — contact Sofía for the full program, pricing, and lodging options). Wedding planners, Women's Retreat hosts, and villa managers also enjoy preferred partner rates, priority date holds, and a clean 1-page printable dossier."
       },
@@ -2507,13 +3130,17 @@
         'path.label': 'Elige tu ruta para explorar servicios y disponibilidad',
         'path.b2c': 'Parejas y Huéspedes',
         'path.b2b': 'Planners, Retiros y Villas',
+        'bliss.kicker': 'Relajado · Natural · Celebración desde el Alma',
+        'bliss.quote': '“¡La más honesta y natural expresión de nuestra alma es el GOZO!”',
+        'bliss.author': '~ Santa Sofía',
+        'bliss.sub': 'La espiritualidad no tiene por qué ser algo serio o aburrido. Vivir tu Ceremonia es muy sencillo, relajado y natural—una celebración llena de alegría, a tu ritmo y rodeados de quienes más aman (¡incluyendo sus mascotas!).',
         'exp.heading': 'Experiencias creadas para estar presente',
         'exp.intro': 'Cada Ceremonia y Sesión de Yoga es preparada personalmente por Sofía. Elige una experiencia para prellenar tu consulta de fecha.',
         'exp1.title': 'Bodas Mayas y Simbólicas',
-        'exp1.desc': 'Bodas destino íntimas, renovación de votos y Bendiciones Mayas ancestrales oficiadas en inglés, español o bilingüe—en nuestro cenote y centro ceremonial en Bahía de Akumal o en tu locación en Akumal, Puerto Aventuras o Tulum. Incluye altar floral en mandala, copal, elementos ceremoniales Sagrados y coordinación con tu fotógrafo.',
-        'exp1.loc': 'Nuestro Cenote y Centro Ceremonial en Akumal, Cueva y Villas Akumal–Tulum',
-        'exp1.weather': 'Traslado flexible por lluvia · Sin penalizaciones',
-        'exp1.quote': 'Altar incluido · Renta de venue aparte · Cotización en 24 h',
+        'exp1.desc': 'Bodas destino íntimas, renovación de votos y Bendiciones Mayas diseñadas a la medida según sus preferencias—integrando votos, intercambio de anillos y la participación alegre de familia, amigos y mascotas. Traducción simultánea disponible al inglés, portugués o italiano (🇪🇸🇺🇸🇮🇹🇧🇷) para que todos vivan juntos este momento inolvidable. ¡Pide una videollamada con Santa Sofía para conocerla y resolver tus dudas!',
+        'exp1.loc': 'Jungle Cenote, Playa del Caribe, Catedral Natural y Villas',
+        'exp1.weather': 'Opción en cueva Zero Rain Stress y traslado flexible',
+        'exp1.quote': 'Altar incluido · Renta de venue aparte · Videollamada y cotización en 24 h',
         'exp1.cta': 'Cotizar Ceremonia de Boda',
         'exp2.title': 'Pedidas de mano sorpresa en cenote o playa',
         'exp2.desc': 'Convierte una propuesta privada en un Ritual inolvidable. Sofía coordina con discreción junto a fotógrafos y decoradores locales para que el altar, las velas y el momento estén listos al llegar.',
@@ -2591,7 +3218,7 @@
         'spec.s6Desc': 'Sesión divertida y suave para que ambas familias e invitados se conozcan antes de la Boda. No es físicamente demandante, así que todos pueden participar y crear una intención colectiva de amor.',
         'meta.duration': 'Duración',
         'meta.languages': 'Idiomas',
-        'meta.bilingual': 'Inglés y Español',
+        'meta.bilingual': '🇪🇸🇺🇸🇮🇹🇧🇷 Español, Inglés, Portugués e Italiano',
         'meta.locations': 'Locaciones',
         'meta.weather': 'Política de clima',
         'meta.quote': 'Inversión',
@@ -2613,8 +3240,8 @@
         'assure.weatherDesc': 'Si el clima cambia el día de tu evento, trasladamos sin complicaciones el altar a la terraza techada de tu villa o ajustamos el horario sin cargos ni penalizaciones.',
         'assure.quoteTitle': 'Transparencia total, cotización en 24 h',
         'assure.quoteDesc': 'Sin cargos ocultos. Cada cotización de Ceremonia incluye altar floral en mandala, copal, velas, elementos ceremoniales Sagrados y guion personalizado (renta de venue aparte); las tarifas de Yoga en Akumal son públicas con tapetes y props incluidos.',
-        'assure.bilingualTitle': 'Fluidez bilingüe real EN/ES',
-        'assure.bilingualDesc': 'Ya sea que tus invitados hablen inglés, español o ambos, Sofía entrelaza los dos idiomas con naturalidad para que toda la familia se sienta presente.',
+        'assure.bilingualTitle': '🇪🇸🇺🇸🇮🇹🇧🇷 Traducción simultánea en vivo',
+        'assure.bilingualDesc': 'Ya sea que tus invitados hablen español, inglés, portugués o italiano, Sofía traduce la ceremonia simultáneamente para que todos disfruten juntos esta experiencia inolvidable.',
         'about.heading': 'Guiado por Sofía, referente cultural y ceremonial en Akumal',
         'about.p1': 'Con base en la bahía de Akumal—enfocada en Akumal, Puerto Aventuras y Tulum—Sofía ha sostenido durante 18 años el emblemático centro Yoga en Akumal (con más de 30 años de historia) y recibe a parejas en su propio Centro Ceremonial de Santa Sofía® con cenote y playa dentro del Hotel Las Casitas Akumal.',
         'about.p2': 'Para cuidar la intimidad y calidad de cada encuentro, Sofía acepta un número limitado de Ceremonias, Retiros para mujeres y Sesiones privadas cada semana.',
@@ -2669,6 +3296,63 @@
         'b2c.opt3': 'Sesión de Yoga Privada (Akumal)',
         'b2c.opt5': 'Retiro para Mujeres — Yoga y Ceremonias',
         'b2c.opt6': 'Retiro Yoga en Akumal (6–10 Feb 2027)',
+        'b2c.opt7': 'Boda LGBT+ / Ceremonia Simbólica',
+        'b2c.opt8': 'Ceremonia en Jungle Cenote',
+        'b2c.opt9': 'Ceremonia en Playa del Caribe (Caribbean Beach)',
+        'b2c.opt10': 'Ceremonia en Catedral Natural (Cueva · Zero Rain Stress)',
+        'loc.heading': 'Comparativo de las 3 Opciones de Locación',
+        'loc.intro': 'Cada pareja conecta con un elemento distinto de la naturaleza. Compara nuestros tres escenarios ceremoniales—todos con privacidad absoluta y una experiencia sencilla llena de gozo.',
+        'loc.specSetting': 'Escenario',
+        'loc.specVibe': 'Ambiente',
+        'loc.specRain': 'Plan de lluvia',
+        'loc.c1Badge': '01 · Santuario al Aire Libre',
+        'loc.c1Title': 'Jungle Cenote',
+        'loc.c1Desc': 'Naturaleza mágica, al aire libre, ambiente luminoso, aguas dulces cristalinas, aromas de copal, canto de aves—Santuario de paz en donde los 4 elementos conviven en armonioso equilibrio. ¡Como un cuento de hadas!',
+        'loc.c1Setting': 'Selva al aire libre y agua dulce',
+        'loc.c1Vibe': 'Luminoso, canto de aves, 4 elementos',
+        'loc.c1Rain': 'Ajuste de horario / traslado flexible',
+        'loc.c1Cta': 'Cotizar en Jungle Cenote',
+        'loc.c2Badge': '02 · Atardecer y Mar',
+        'loc.c2Title': 'Caribbean Beach',
+        'loc.c2Desc': 'Al atardecer con los pies descalzos sobre la suave arena blanca, con la brisa del mar acariciando su cara y el sonido de las olas del mar—sintiendo y expresando su amor libremente en contacto con la naturaleza.',
+        'loc.c2Setting': 'Arena blanca y mar turquesa',
+        'loc.c2Vibe': 'Brisa marina, atardecer, pies descalzos',
+        'loc.c2Rain': 'Respaldo en terraza techada',
+        'loc.c2Cta': 'Cotizar en Caribbean Beach',
+        'loc.c3Badge': '03 · Zero Rain Stress',
+        'loc.c3Title': 'Natural Cathedral',
+        'loc.c3Desc': 'Cueva con formaciones milenarias, estalactitas y estalagmitas, aguas sagradas cristalinas provenientes de los ríos subterráneos que corren como venas dentro de la tierra. Zero Rain Stress dentro del vientre de la Madre Tierra, en silencio y paz incomparable.',
+        'loc.c3Setting': 'Cueva milenaria y río subterráneo',
+        'loc.c3Vibe': 'Velas, silencio y paz sagrada',
+        'loc.c3Rain': 'Zero Rain Stress · 100% bajo techo natural',
+        'loc.c3Cta': 'Cotizar en Natural Cathedral',
+        'loc.notesTitle': 'Todas las locaciones cuentan con:',
+        'loc.note1': 'Estacionamiento',
+        'loc.note2': 'Servicios Sanitarios',
+        'loc.note3': 'Anfitrión',
+        'loc.note4': 'Privacidad total — el lugar será completamente para ustedes',
+        'lgbt.kicker': 'Amor en Todas sus Formas · Celebración y Gozo',
+        'lgbt.heading': 'LGBT+ Weddings & Ceremonies',
+        'lgbt.intro': 'Cada pareja merece celebrar su unión con total libertad, alegría y autenticidad. Sofía recibe y honra todas las historias de amor, guiando ceremonias relajadas y naturales donde la risa, la emoción y el gozo fluyen libremente.',
+        'lgbt.cta': 'Planear tu Ceremonia LGBT+',
+        'lgbt.p1Title': 'Alegría pura y conexión natural',
+        'lgbt.p1Desc': 'Ceremonias relajadas y auténticas, llenas de risas y celebración genuina.',
+        'lgbt.p2Title': 'Bendición bajo el arcoíris frente al mar',
+        'lgbt.p2Desc': 'Aroma de copal, horizonte turquesa y la naturaleza celebrando con ustedes.',
+        'lgbt.p3Title': 'Votos íntimos al atardecer',
+        'lgbt.p3Desc': 'Con los pies descalzos dentro del mar Caribe en la hora dorada.',
+        'lgbt.p4Title': 'Lluvia de pétalos y bendiciones',
+        'lgbt.p4Desc': 'Familia y amigos celebrando su unión con pétalos dorados de cempasúchil.',
+        'pet.kicker': '100% Pet Friendly 💍',
+        'pet.title': 'Sus mascotas (perrijos) también son parte del Ritual',
+        'pet.desc': 'Podemos integrar con mucho gusto la participación de sus mascotas durante su ritual de bodas. En esta foto, fue su perra “Xola” quien llevó los anillos 💍—llenando la playa de ternura, risas y recuerdos inolvidables.',
+        'pet.fbLink': 'Ver más fotos en Facebook: Epiphany Ceremonies →',
+        'simple.h1Title': 'Ritual a la medida de 30–45 min',
+        'simple.h1Desc': 'Adaptamos todas las Ceremonias Simbólicas y Rituales a sus gustos y peticiones especiales—integrando votos, intercambio de anillos y la participación de familia, amigos y mascotas.',
+        'simple.h2Title': 'Videollamada con Santa Sofía',
+        'simple.h2Desc': '¡Es muy sencillo vivir esta experiencia! Pide una videollamada con Santa Sofía para conocerla y hacer preguntas; lo más importante es que se sientan felices y cómodos expresando su intención.',
+        'simple.h3Title': '🇪🇸 🇺🇸 🇮🇹 🇧🇷 Traducción Simultánea',
+        'simple.h3Desc': 'Podemos traducir la ceremonia simultáneamente al inglés, portugués o italiano (además del español) si es necesario, para que todos los invitados disfruten juntos esta experiencia.',
         'b2c.fDate': 'Fecha estimada',
         'b2c.fContact': 'Tu nombre y correo (o WhatsApp)',
         'b2c.pContact': 'Ana y Carlos · ana@correo.com',
@@ -2696,8 +3380,8 @@
         'faq.a3': 'Las Clases abiertas de Tantra Yoga se imparten exclusivamente en temporada de invierno (noviembre, diciembre, enero, febrero y marzo) todos los lunes, miércoles y viernes a las 8:00 AM en Yoga en Akumal, dentro del Hotel Las Casitas Akumal. No requieren reservación y el costo es de $20 USD o $350 MXN por Clase, con tapetes, bloques y props incluidos.',
         'faq.q4': '¿Cuánto cuestan las Sesiones privadas de Yoga en Akumal y para quién son?',
         'faq.a4': 'Las Sesiones privadas de 60 o 90 minutos están disponibles todo el año en Akumal con tapetes y props incluidos: $65 USD por Clase para 1–2 participantes, $25 USD por persona para 3–10 participantes y $20 USD por persona para más de 10 yoguis. Niños menores de 12 años no pagan. Se diseñan para Retiros de mujeres, vacaciones, cumpleaños, despedidas de soltera, familias, parejas pre-boda y grupos de Boda.',
-        'faq.q5': '¿Pueden oficiar nuestra Ceremonia en inglés, español o bilingüe?',
-        'faq.a5': 'Sí. Sofía oficia con total fluidez en inglés, español o en un formato bilingüe EN/ES entrelazado de forma natural para que parejas internacionales y familiares de ambos idiomas se sientan plenamente incluidos.',
+        'faq.q5': '¿Pueden traducir nuestra Ceremonia al inglés, portugués o italiano?',
+        'faq.a5': '¡Sí! Además del español, podemos traducir la ceremonia simultáneamente al inglés, portugués o italiano si es necesario, para que todos los participantes disfruten juntos esta experiencia inolvidable.',
         'faq.q6': '¿Cuándo es el próximo Retiro de Yoga en Akumal y cómo funcionan las alianzas?',
         'faq.a6': 'El próximo Retiro Yoga en Akumal con Santa Sofía se celebrará del 6 al 10 de febrero de 2027 (cupo limitado; contacta a Sofía para conocer programa, costo y hospedaje). Los Wedding planners, organizadores de Retiros y administradores de villas cuentan además con tarifas preferentes de aliado, bloqueo prioritario y dossier imprimible de 1 página.'
       }
