@@ -83,10 +83,76 @@ out = out
   .replace(/(href)="(favicon[^"]+|apple-touch-icon\.png)"/g, '$1="../$2"')
   .replace(/'assets\/images\//g, "'../assets/images/");
 
-// 4. Update language toggle aria-pressed defaults
+// 4. Update language toggle aria-current defaults
 out = out
-  .replace(/(id="langEn"[^>]*aria-pressed=")true(")/, '$1false$2')
-  .replace(/(id="langEs"[^>]*aria-pressed=")false(")/, '$1true$2');
+  .replace('<a id="langEn" href="/" hreflang="en" aria-current="page">EN</a>', '<a id="langEn" href="/" hreflang="en">EN</a>')
+  .replace('<a id="langEs" href="/es/" hreflang="es">ES</a>', '<a id="langEs" href="/es/" hreflang="es" aria-current="page">ES</a>');
+
+// 4b. Faithful Spanish translation of the 6 FAQPage JSON-LD entries (no rewriting)
+const esFaqMainEntity = [
+  {
+    '@type': 'Question',
+    name: '¿Dónde puede realizarse nuestra Ceremonia Maya o Simbólica, y la renta del lugar está incluida?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'La renta del lugar se paga por separado de los honorarios de Ceremonia de Sofía. Tienes cuatro opciones centradas en Akumal: (1) rentar el Centro Ceremonial de Santa Sofía en Bahía de Akumal (con cenote y playa caribeña además de vistas a los icónicos cañones); (2) Sofía se traslada a tu villa, playa, hotel o cenote elegido en Akumal, Puerto Aventuras y Tulum; (3) reservar una cueva natural tipo catedral directamente a través de Sofía; o (4) pedirle a Sofía que recomiende cenotes de selva a cielo abierto seleccionados cerca de Akumal.'
+    }
+  },
+  {
+    '@type': 'Question',
+    name: '¿Cuánto dura una Ceremonia y qué pasa si llueve?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'Las Ceremonias de Boda Maya y Simbólica duran de 30 a 45 minutos e incluyen un altar artesanal de mandala floral, incienso de copal, velas, elementos ceremoniales sagrados, guion bilingüe personalizado y coordinación con el fotógrafo. Con nuestra garantía flexible ante el clima, si la lluvia cambia tu día reubicamos sin problemas el altar a tu terraza techada o ajustamos el horario sin cargos por penalización.'
+    }
+  },
+  {
+    '@type': 'Question',
+    name: '¿Cómo funcionan las Clases de Yoga Abiertas (Drop-In) en Yoga en Akumal?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'Las clases abiertas de Tantra Yoga se imparten exclusivamente durante la temporada de invierno (noviembre, diciembre, enero, febrero y marzo) todos los lunes, miércoles y viernes a las 8:00 AM en Yoga en Akumal, dentro de Hotel Las Casitas Akumal. No se requiere reservación: el costo es de $20 USD o $350 MXN por clase, con tapetes, bloques y accesorios incluidos.'
+    }
+  },
+  {
+    '@type': 'Question',
+    name: '¿Cuánto cuestan las Sesiones Privadas de Yoga en Akumal y para quién son?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'Las Sesiones Privadas de Yoga de 60 o 90 minutos están disponibles todo el año en Akumal con tapetes y accesorios incluidos: $65 USD por clase para 1–2 participantes, $25 USD por persona para 3–10 participantes y $20 USD por persona para grupos de más de 10 yoguis. Los niños menores de 12 años practican gratis. Sofía adapta las sesiones para Retiros de Mujeres, vacaciones, cumpleaños, despedidas de soltera, familias, parejas pre-boda y grupos de boda.'
+    }
+  },
+  {
+    '@type': 'Question',
+    name: '¿Nuestra Ceremonia puede oficiarse en inglés, español o ambos idiomas?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'Sí. Sofía oficia con fluidez en inglés, español o en un formato bilingüe EN/ES tejido de manera natural para que parejas internacionales y familiares de ambos idiomas se sientan completamente incluidos.'
+    }
+  },
+  {
+    '@type': 'Question',
+    name: '¿Cuándo es el próximo Retiro de Yoga en Akumal y cómo funcionan las alianzas para planners o Retiros?',
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: 'El próximo Retiro anual de Yoga en Akumal con Santa Sofía se realiza del 6 al 10 de febrero de 2027 en Akumal (espacios limitados: contacta a Sofía para conocer el programa completo, precios y opciones de hospedaje). Wedding planners, anfitriones de Retiros de Mujeres y administradores de villas también cuentan con tarifas preferenciales de aliado, bloqueos prioritarios de fecha y un dossier imprimible de 1 página.'
+    }
+  }
+];
+
+out = out.replace(
+  /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
+  (full, openTag, jsonText, closeTag) => {
+    const graph = JSON.parse(jsonText);
+    const faqNode = (graph['@graph'] || []).find((n) => n['@type'] === 'FAQPage');
+    if (faqNode) {
+      faqNode['@id'] = 'https://lasantasofia.com/es/#faq';
+      faqNode.inLanguage = 'es';
+      faqNode.mainEntity = esFaqMainEntity;
+    }
+    return `${openTag}\n${JSON.stringify(graph, null, 2)}\n  ${closeTag}`;
+  }
+);
 
 // 5. Pre-render [data-i18n-placeholder]
 out = out.replace(

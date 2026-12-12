@@ -43,195 +43,252 @@
 
   <!-- Structured Data Graph (SEO / AEO / GEO) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://lasantasofia.com/#website",
-        "url": "https://lasantasofia.com/",
-        "name": "Santa Sofía",
-        "inLanguage": ["en", "es"],
-        "publisher": { "@id": "https://lasantasofia.com/#business" }
-      },
-      {
-        "@type": "Person",
-        "@id": "https://lasantasofia.com/#sofia",
-        "name": "Sofía Velázquez Islas",
-        "alternateName": ["Santa Sofía", "Sofía"],
-        "jobTitle": "Mayan & Symbolic Wedding Officiant and Tantra Yoga Instructor",
-        "worksFor": { "@id": "https://lasantasofia.com/#business" },
-        "knowsLanguage": ["en", "es", "pt", "it"],
-        "sameAs": [
-          "https://instagram.com/la.santa.sofia",
-          "https://www.facebook.com/EpiphanyCeremonies/",
-          "https://delsolphotography.com/cenote-wedding-blessing-rituals/"
-        ]
-      },
-      {
-        "@type": ["LocalBusiness", "ProfessionalService"],
-        "@id": "https://lasantasofia.com/#business",
-        "name": "Santa Sofía",
-        "alternateName": ["Epiphany Ceremonies", "Yoga en Akumal", "Centro Ceremonial de Santa Sofía"],
-        "url": "https://lasantasofia.com/",
-        "image": "https://lasantasofia.com/assets/images/og-preview.jpg",
-        "logo": "https://lasantasofia.com/assets/brand/logo-emblem.svg",
-        "description": "Bilingual (English & Spanish) Sacred Mayan and Symbolic Wedding Ceremonies at Santa Sofía Ceremonial Center (Cenote + Beach in Akumal Bay), serving Akumal, Puerto Aventuras, and Tulum, Women's Retreats, and Yoga en Akumal (30+ year Tantra Yoga sanctuary).",
-        "email": "sofia@lasantasofia.com",
-        "telephone": "+52-984-876-2652",
-        "openingHours": "Mo-Su 09:00-19:00",
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "09:00",
-            "closes": "19:00"
-          }
-        ],
-        "founder": { "@id": "https://lasantasofia.com/#sofia" },
-        "sameAs": [
-          "https://instagram.com/la.santa.sofia",
-          "https://www.facebook.com/EpiphanyCeremonies/",
-          "https://delsolphotography.com/cenote-wedding-blessing-rituals/"
-        ],
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Carr. Cancún - Tulum KM 104, Bahía de Akumal (Hotel Las Casitas Akumal)",
-          "addressLocality": "Akumal",
-          "addressRegion": "Q.R.",
-          "postalCode": "77776",
-          "addressCountry": "MX"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 20.3961,
-          "longitude": -87.3143
-        },
-        "areaServed": [
-          { "@type": "Place", "name": "Akumal, Quintana Roo, Mexico" },
-          { "@type": "Place", "name": "Akumal Bay" },
-          { "@type": "Place", "name": "Puerto Aventuras, Quintana Roo, Mexico" },
-          { "@type": "Place", "name": "Tulum, Quintana Roo, Mexico" }
-        ],
-        "availableLanguage": ["English", "Spanish", "Portuguese", "Italian"],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Ceremonies, Retreats & Yoga en Akumal",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Mayan & Symbolic Wedding Ceremonies",
-                "serviceType": "Wedding Officiant & Mayan Ceremony",
-                "description": "30–45 minute bilingual (EN/ES) intimate destination Weddings, vow renewals, and ancestral Mayan Blessings hosted at Santa Sofía Ceremonial Center (Cenote + Beach in Akumal Bay), in a natural cave cathedral, at curated open-air jungle cenotes near Akumal, or at your venue across Akumal, Puerto Aventuras, and Tulum. Venue rental fees are separate from Sofía's Ceremony fee."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Surprise Cenote & Beach Proposals",
-                "serviceType": "Marriage Proposal Blessing Ritual",
-                "description": "20–30 minute private proposal Ritual with discreet pre-arrival coordination alongside local photographers and stylists, including floral altar and candlelight."
-              }
-            },
-            {
-              "@type": "Offer",
-              "price": "20",
-              "priceCurrency": "USD",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Yoga en Akumal Winter Drop-In Tantra Yoga Classes",
-                "serviceType": "Drop-In Yoga Class",
-                "description": "Seasonal winter drop-in Tantra Yoga Classes every Monday, Wednesday & Friday at 8:00 AM (November through March) at Yoga en Akumal inside Hotel Las Casitas Akumal. No reservations required. $20 USD or $350 MXN per Class with mats, blocks & props included."
-              }
-            },
-            {
-              "@type": "Offer",
-              "price": "65",
-              "priceCurrency": "USD",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Private Yoga Sessions & Women's Retreats in Akumal",
-                "serviceType": "Private Mobile Yoga Instruction & Retreat Facilitation",
-                "description": "Year-round 60 or 90-minute private Yoga Sessions brought directly to villas and homes in Akumal: $65 USD/class (1–2 participants), $25 USD/person (3–10 participants), $20 USD/person (10+ yogis). Kids under 12 practice free. Tailored for Women's Retreats (Yoga + Ceremonies), Vacations, Birthdays, Bachelorettes, Families, Couples Pre-Wedding & Wedding Group Ice-Breakers."
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Yoga en Akumal Annual Retreat (February 6–10, 2027)",
-                "serviceType": "Yoga Retreat",
-                "description": "Annual signature Yoga en Akumal Retreat with Santa Sofía in Akumal, February 6–10, 2027. Limited spaces available."
-              }
-            }
-          ]
-        },
-        "review": {
-          "@type": "Review",
-          "author": { "@type": "Person", "name": "Tilda Doscher" },
-          "reviewBody": "Just returned from 6 weeks in Akumal. Yoga with Sophia was an absolute highlight of my stay. She came to the home in Akumal that I had rented and taught a small group of 2–4 people. Sophia seamlessly adapted the Class to the various levels of Yoga background in the students. Her life-wisdom, Yoga instruction, and her beautiful voice... Yoga en Akumal is a timeless treasure.",
-          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" }
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://lasantasofia.com/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Where can our Mayan or Symbolic Ceremony take place, and is the venue fee included?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Venue rental fees are paid separately from Sofía's Ceremony fee. You have four options centered around Akumal: (1) rent Santa Sofía's Ceremonial Center in Akumal Bay (featuring both a cenote and Caribbean beach plus iconic cannon views); (2) Sofía travels to your chosen villa, beach, hotel, or cenote across Akumal, Puerto Aventuras, and Tulum; (3) book a natural cathedral-like cave directly through Sofía; or (4) ask Sofía to recommend curated open-air jungle cenotes near Akumal."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How long does a Ceremony take, and what happens if it rains?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Mayan and Symbolic Wedding Ceremonies last 30 to 45 minutes and include a handcrafted floral mandala altar, copal incense, candles, Sacred ceremonial elements, personalized bilingual script, and photographer coordination. With our weather-flexible guarantee, if rain shifts your day we seamlessly relocate the altar to your covered terrace or adjust timing with zero penalty fees."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do Drop-In Yoga Classes at Yoga en Akumal work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Drop-in Tantra Yoga Classes run exclusively during winter season (November, December, January, February & March) every Monday, Wednesday, and Friday at 8:00 AM at Yoga en Akumal, inside Hotel Las Casitas Akumal. No reservations are needed — cost is $20 USD or $350 MXN per Class, with mats, blocks, and props included."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How much do private Yoga Sessions in Akumal cost, and who are they for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Private 60 or 90-minute Yoga Sessions are available year-round in Akumal with mats and props included: $65 USD per Class for 1–2 participants, $25 USD per person for 3–10 participants, and $20 USD per person for groups over 10 yogis. Kids under 12 practice free. Sofía tailors Sessions for Women's Retreats, vacations, birthdays, bachelorettes, families, couples pre-wedding, and Wedding group ice-breakers."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can our Ceremony be officiated in English, Spanish, or both?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Sofía officiates fluently in English, Spanish, or a naturally woven bilingual EN/ES flow so international couples and family members from both languages feel fully included."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "When is the next Yoga en Akumal Retreat, and how do planner or Retreat partnerships work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The next signature Yoga en Akumal Retreat with Santa Sofía takes place February 6–10, 2027 in Akumal (limited spaces — contact Sofía for the full program, pricing, and lodging options). Wedding planners, Women's Retreat hosts, and villa managers also enjoy preferred partner rates, priority date holds, and a clean 1-page printable dossier."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://lasantasofia.com/#website",
+      "url": "https://lasantasofia.com/",
+      "name": "Santa Sofía",
+      "inLanguage": [
+        "en",
+        "es"
+      ],
+      "publisher": {
+        "@id": "https://lasantasofia.com/#business"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://lasantasofia.com/#sofia",
+      "name": "Sofía Velázquez Islas",
+      "alternateName": [
+        "Santa Sofía",
+        "Sofía"
+      ],
+      "jobTitle": "Mayan & Symbolic Wedding Officiant and Tantra Yoga Instructor",
+      "worksFor": {
+        "@id": "https://lasantasofia.com/#business"
+      },
+      "knowsLanguage": [
+        "en",
+        "es",
+        "pt",
+        "it"
+      ],
+      "sameAs": [
+        "https://instagram.com/la.santa.sofia",
+        "https://www.facebook.com/EpiphanyCeremonies/",
+        "https://delsolphotography.com/cenote-wedding-blessing-rituals/"
+      ]
+    },
+    {
+      "@type": [
+        "LocalBusiness",
+        "ProfessionalService"
+      ],
+      "@id": "https://lasantasofia.com/#business",
+      "name": "Santa Sofía",
+      "alternateName": [
+        "Epiphany Ceremonies",
+        "Yoga en Akumal",
+        "Centro Ceremonial de Santa Sofía"
+      ],
+      "url": "https://lasantasofia.com/",
+      "image": "https://lasantasofia.com/assets/images/og-preview.jpg",
+      "logo": "https://lasantasofia.com/assets/brand/logo-emblem.svg",
+      "description": "Bilingual (English & Spanish) Sacred Mayan and Symbolic Wedding Ceremonies at Santa Sofía Ceremonial Center (Cenote + Beach in Akumal Bay), serving Akumal, Puerto Aventuras, and Tulum, Women's Retreats, and Yoga en Akumal (30+ year Tantra Yoga sanctuary).",
+      "email": "sofia@lasantasofia.com",
+      "telephone": "+52-984-876-2652",
+      "openingHours": "Mo-Su 09:00-19:00",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "19:00"
+        }
+      ],
+      "founder": {
+        "@id": "https://lasantasofia.com/#sofia"
+      },
+      "sameAs": [
+        "https://instagram.com/la.santa.sofia",
+        "https://www.facebook.com/EpiphanyCeremonies/",
+        "https://delsolphotography.com/cenote-wedding-blessing-rituals/"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Carr. Cancún - Tulum KM 104, Bahía de Akumal (Hotel Las Casitas Akumal)",
+        "addressLocality": "Akumal",
+        "addressRegion": "Q.R.",
+        "postalCode": "77776",
+        "addressCountry": "MX"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 20.3961,
+        "longitude": -87.3143
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Akumal, Quintana Roo, Mexico"
+        },
+        {
+          "@type": "Place",
+          "name": "Akumal Bay"
+        },
+        {
+          "@type": "Place",
+          "name": "Puerto Aventuras, Quintana Roo, Mexico"
+        },
+        {
+          "@type": "Place",
+          "name": "Tulum, Quintana Roo, Mexico"
+        }
+      ],
+      "availableLanguage": [
+        "English",
+        "Spanish",
+        "Portuguese",
+        "Italian"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Ceremonies, Retreats & Yoga en Akumal",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mayan & Symbolic Wedding Ceremonies",
+              "serviceType": "Wedding Officiant & Mayan Ceremony",
+              "description": "30–45 minute bilingual (EN/ES) intimate destination Weddings, vow renewals, and ancestral Mayan Blessings hosted at Santa Sofía Ceremonial Center (Cenote + Beach in Akumal Bay), in a natural cave cathedral, at curated open-air jungle cenotes near Akumal, or at your venue across Akumal, Puerto Aventuras, and Tulum. Venue rental fees are separate from Sofía's Ceremony fee."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Surprise Cenote & Beach Proposals",
+              "serviceType": "Marriage Proposal Blessing Ritual",
+              "description": "20–30 minute private proposal Ritual with discreet pre-arrival coordination alongside local photographers and stylists, including floral altar and candlelight."
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "20",
+            "priceCurrency": "USD",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yoga en Akumal Winter Drop-In Tantra Yoga Classes",
+              "serviceType": "Drop-In Yoga Class",
+              "description": "Seasonal winter drop-in Tantra Yoga Classes every Monday, Wednesday & Friday at 8:00 AM (November through March) at Yoga en Akumal inside Hotel Las Casitas Akumal. No reservations required. $20 USD or $350 MXN per Class with mats, blocks & props included."
+            }
+          },
+          {
+            "@type": "Offer",
+            "price": "65",
+            "priceCurrency": "USD",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Private Yoga Sessions & Women's Retreats in Akumal",
+              "serviceType": "Private Mobile Yoga Instruction & Retreat Facilitation",
+              "description": "Year-round 60 or 90-minute private Yoga Sessions brought directly to villas and homes in Akumal: $65 USD/class (1–2 participants), $25 USD/person (3–10 participants), $20 USD/person (10+ yogis). Kids under 12 practice free. Tailored for Women's Retreats (Yoga + Ceremonies), Vacations, Birthdays, Bachelorettes, Families, Couples Pre-Wedding & Wedding Group Ice-Breakers."
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Yoga en Akumal Annual Retreat (February 6–10, 2027)",
+              "serviceType": "Yoga Retreat",
+              "description": "Annual signature Yoga en Akumal Retreat with Santa Sofía in Akumal, February 6–10, 2027. Limited spaces available."
+            }
+          }
+        ]
+      },
+      "review": {
+        "@type": "Review",
+        "author": {
+          "@type": "Person",
+          "name": "Tilda Doscher"
+        },
+        "reviewBody": "Just returned from 6 weeks in Akumal. Yoga with Sophia was an absolute highlight of my stay. She came to the home in Akumal that I had rented and taught a small group of 2–4 people. Sophia seamlessly adapted the Class to the various levels of Yoga background in the students. Her life-wisdom, Yoga instruction, and her beautiful voice... Yoga en Akumal is a timeless treasure.",
+        "reviewRating": {
+          "@type": "Rating",
+          "ratingValue": "5",
+          "bestRating": "5"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://lasantasofia.com/es/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Dónde puede realizarse nuestra Ceremonia Maya o Simbólica, y la renta del lugar está incluida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La renta del lugar se paga por separado de los honorarios de Ceremonia de Sofía. Tienes cuatro opciones centradas en Akumal: (1) rentar el Centro Ceremonial de Santa Sofía en Bahía de Akumal (con cenote y playa caribeña además de vistas a los icónicos cañones); (2) Sofía se traslada a tu villa, playa, hotel o cenote elegido en Akumal, Puerto Aventuras y Tulum; (3) reservar una cueva natural tipo catedral directamente a través de Sofía; o (4) pedirle a Sofía que recomiende cenotes de selva a cielo abierto seleccionados cerca de Akumal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto dura una Ceremonia y qué pasa si llueve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las Ceremonias de Boda Maya y Simbólica duran de 30 a 45 minutos e incluyen un altar artesanal de mandala floral, incienso de copal, velas, elementos ceremoniales sagrados, guion bilingüe personalizado y coordinación con el fotógrafo. Con nuestra garantía flexible ante el clima, si la lluvia cambia tu día reubicamos sin problemas el altar a tu terraza techada o ajustamos el horario sin cargos por penalización."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo funcionan las Clases de Yoga Abiertas (Drop-In) en Yoga en Akumal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las clases abiertas de Tantra Yoga se imparten exclusivamente durante la temporada de invierno (noviembre, diciembre, enero, febrero y marzo) todos los lunes, miércoles y viernes a las 8:00 AM en Yoga en Akumal, dentro de Hotel Las Casitas Akumal. No se requiere reservación: el costo es de $20 USD o $350 MXN por clase, con tapetes, bloques y accesorios incluidos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuestan las Sesiones Privadas de Yoga en Akumal y para quién son?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las Sesiones Privadas de Yoga de 60 o 90 minutos están disponibles todo el año en Akumal con tapetes y accesorios incluidos: $65 USD por clase para 1–2 participantes, $25 USD por persona para 3–10 participantes y $20 USD por persona para grupos de más de 10 yoguis. Los niños menores de 12 años practican gratis. Sofía adapta las sesiones para Retiros de Mujeres, vacaciones, cumpleaños, despedidas de soltera, familias, parejas pre-boda y grupos de boda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Nuestra Ceremonia puede oficiarse en inglés, español o ambos idiomas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Sofía oficia con fluidez en inglés, español o en un formato bilingüe EN/ES tejido de manera natural para que parejas internacionales y familiares de ambos idiomas se sientan completamente incluidos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuándo es el próximo Retiro de Yoga en Akumal y cómo funcionan las alianzas para planners o Retiros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El próximo Retiro anual de Yoga en Akumal con Santa Sofía se realiza del 6 al 10 de febrero de 2027 en Akumal (espacios limitados: contacta a Sofía para conocer el programa completo, precios y opciones de hospedaje). Wedding planners, anfitriones de Retiros de Mujeres y administradores de villas también cuentan con tarifas preferenciales de aliado, bloqueos prioritarios de fecha y un dossier imprimible de 1 página."
+          }
+        }
+      ],
+      "inLanguage": "es"
+    }
+  ]
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -391,6 +448,7 @@
       font-size: var(--text-sm);
     }
 
+    .seg-control a,
     .seg-control button {
       appearance: none;
       border: 0;
@@ -399,15 +457,21 @@
       padding: 0.35rem 0.65rem;
       font-size: 0.875rem;
       font-weight: 500;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
       cursor: pointer;
       transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
     }
 
+    .seg-control a[aria-current="page"],
     .seg-control button[aria-pressed="true"] {
       background: var(--ink-on-dark);
       color: var(--bg-deep);
     }
 
+    .site-header.scrolled .seg-control a[aria-current="page"],
     .site-header.scrolled .seg-control button[aria-pressed="true"] {
       background: var(--bg-deep);
       color: var(--ink-on-dark);
@@ -1997,8 +2061,8 @@
 
       <div class="header-controls">
         <div class="seg-control" role="group" aria-label="Language selector">
-          <button type="button" id="langEn" aria-pressed="false">EN</button>
-          <button type="button" id="langEs" aria-pressed="true">ES</button>
+          <a id="langEn" href="/" hreflang="en">EN</a>
+          <a id="langEs" href="/es/" hreflang="es" aria-current="page">ES</a>
         </div>
         <a href="#inquire" class="btn-primary header-cta" data-i18n="nav.cta">Consultar fechas</a>
       </div>
@@ -3326,8 +3390,16 @@
       currentLang = lang;
       document.documentElement.lang = lang;
       document.title = copy[lang]['meta.title'];
-      document.getElementById('langEn').setAttribute('aria-pressed', String(lang === 'en'));
-      document.getElementById('langEs').setAttribute('aria-pressed', String(lang === 'es'));
+      const langEnEl = document.getElementById('langEn');
+      const langEsEl = document.getElementById('langEs');
+      if (langEnEl) {
+        if (lang === 'en') langEnEl.setAttribute('aria-current', 'page');
+        else langEnEl.removeAttribute('aria-current');
+      }
+      if (langEsEl) {
+        if (lang === 'es') langEsEl.setAttribute('aria-current', 'page');
+        else langEsEl.removeAttribute('aria-current');
+      }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -3362,8 +3434,42 @@
       }
     }
 
-    document.getElementById('langEn').addEventListener('click', () => { setLanguage('en'); trackEvent('language_switch', { language: 'en' }); });
-    document.getElementById('langEs').addEventListener('click', () => { setLanguage('es'); trackEvent('language_switch', { language: 'es' }); });
+    function buildLangUrl(targetLang) {
+      const basePath = targetLang === 'es' ? '/es/' : '/';
+      const params = new URLSearchParams(window.location.search);
+      params.delete('lang');
+      const qs = params.toString();
+      const hash = window.location.hash || '';
+      return basePath + (qs ? '?' + qs : '') + hash;
+    }
+
+    function syncLangLinks() {
+      const langEnEl = document.getElementById('langEn');
+      const langEsEl = document.getElementById('langEs');
+      if (langEnEl) langEnEl.setAttribute('href', buildLangUrl('en'));
+      if (langEsEl) langEsEl.setAttribute('href', buildLangUrl('es'));
+    }
+
+    function handleLangSwitch(e, targetLang) {
+      const targetUrl = buildLangUrl(targetLang);
+      const isEsPath = window.location.pathname.startsWith('/es');
+      const alreadyOnTarget = (targetLang === 'es' && isEsPath) || (targetLang === 'en' && !isEsPath);
+      trackEvent('language_switch', { language: targetLang });
+      try { localStorage.setItem('lss_lang', targetLang); } catch (_) {}
+      if (alreadyOnTarget) {
+        e.preventDefault();
+        setLanguage(targetLang, true);
+        return;
+      }
+      // Allow real navigation to / or /es/ while preserving ?utm_* and #hash
+      e.preventDefault();
+      window.location.href = targetUrl;
+    }
+
+    document.getElementById('langEn').addEventListener('click', (e) => handleLangSwitch(e, 'en'));
+    document.getElementById('langEs').addEventListener('click', (e) => handleLangSwitch(e, 'es'));
+    window.addEventListener('hashchange', syncLangLinks);
+    syncLangLinks();
 
     // Interactive 3-Location Stage Switcher
     const locationStageData = {
@@ -3427,10 +3533,7 @@
         setLanguage('es', false);
         return;
       }
-      try {
-        const saved = localStorage.getItem('lss_lang');
-        if (saved === 'es' || saved === 'en') setLanguage(saved, false);
-      } catch (_) {}
+      setLanguage('en', false);
     })();
 
     // Header scroll separation

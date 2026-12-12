@@ -391,6 +391,7 @@
       font-size: var(--text-sm);
     }
 
+    .seg-control a,
     .seg-control button {
       appearance: none;
       border: 0;
@@ -399,15 +400,21 @@
       padding: 0.35rem 0.65rem;
       font-size: 0.875rem;
       font-weight: 500;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
       cursor: pointer;
       transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
     }
 
+    .seg-control a[aria-current="page"],
     .seg-control button[aria-pressed="true"] {
       background: var(--ink-on-dark);
       color: var(--bg-deep);
     }
 
+    .site-header.scrolled .seg-control a[aria-current="page"],
     .site-header.scrolled .seg-control button[aria-pressed="true"] {
       background: var(--bg-deep);
       color: var(--ink-on-dark);
@@ -1997,8 +2004,8 @@
 
       <div class="header-controls">
         <div class="seg-control" role="group" aria-label="Language selector">
-          <button type="button" id="langEn" aria-pressed="true">EN</button>
-          <button type="button" id="langEs" aria-pressed="false">ES</button>
+          <a id="langEn" href="/" hreflang="en" aria-current="page">EN</a>
+          <a id="langEs" href="/es/" hreflang="es">ES</a>
         </div>
         <a href="#inquire" class="btn-primary header-cta" data-i18n="nav.cta">Check availability</a>
       </div>
@@ -3326,8 +3333,16 @@
       currentLang = lang;
       document.documentElement.lang = lang;
       document.title = copy[lang]['meta.title'];
-      document.getElementById('langEn').setAttribute('aria-pressed', String(lang === 'en'));
-      document.getElementById('langEs').setAttribute('aria-pressed', String(lang === 'es'));
+      const langEnEl = document.getElementById('langEn');
+      const langEsEl = document.getElementById('langEs');
+      if (langEnEl) {
+        if (lang === 'en') langEnEl.setAttribute('aria-current', 'page');
+        else langEnEl.removeAttribute('aria-current');
+      }
+      if (langEsEl) {
+        if (lang === 'es') langEsEl.setAttribute('aria-current', 'page');
+        else langEsEl.removeAttribute('aria-current');
+      }
 
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
@@ -3362,8 +3377,42 @@
       }
     }
 
-    document.getElementById('langEn').addEventListener('click', () => { setLanguage('en'); trackEvent('language_switch', { language: 'en' }); });
-    document.getElementById('langEs').addEventListener('click', () => { setLanguage('es'); trackEvent('language_switch', { language: 'es' }); });
+    function buildLangUrl(targetLang) {
+      const basePath = targetLang === 'es' ? '/es/' : '/';
+      const params = new URLSearchParams(window.location.search);
+      params.delete('lang');
+      const qs = params.toString();
+      const hash = window.location.hash || '';
+      return basePath + (qs ? '?' + qs : '') + hash;
+    }
+
+    function syncLangLinks() {
+      const langEnEl = document.getElementById('langEn');
+      const langEsEl = document.getElementById('langEs');
+      if (langEnEl) langEnEl.setAttribute('href', buildLangUrl('en'));
+      if (langEsEl) langEsEl.setAttribute('href', buildLangUrl('es'));
+    }
+
+    function handleLangSwitch(e, targetLang) {
+      const targetUrl = buildLangUrl(targetLang);
+      const isEsPath = window.location.pathname.startsWith('/es');
+      const alreadyOnTarget = (targetLang === 'es' && isEsPath) || (targetLang === 'en' && !isEsPath);
+      trackEvent('language_switch', { language: targetLang });
+      try { localStorage.setItem('lss_lang', targetLang); } catch (_) {}
+      if (alreadyOnTarget) {
+        e.preventDefault();
+        setLanguage(targetLang, true);
+        return;
+      }
+      // Allow real navigation to / or /es/ while preserving ?utm_* and #hash
+      e.preventDefault();
+      window.location.href = targetUrl;
+    }
+
+    document.getElementById('langEn').addEventListener('click', (e) => handleLangSwitch(e, 'en'));
+    document.getElementById('langEs').addEventListener('click', (e) => handleLangSwitch(e, 'es'));
+    window.addEventListener('hashchange', syncLangLinks);
+    syncLangLinks();
 
     // Interactive 3-Location Stage Switcher
     const locationStageData = {
@@ -3427,10 +3476,7 @@
         setLanguage('es', false);
         return;
       }
-      try {
-        const saved = localStorage.getItem('lss_lang');
-        if (saved === 'es' || saved === 'en') setLanguage(saved, false);
-      } catch (_) {}
+      setLanguage('en', false);
     })();
 
     // Header scroll separation
