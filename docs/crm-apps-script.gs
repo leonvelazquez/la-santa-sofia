@@ -19,8 +19,10 @@ const CONFIG = {
   TIMEZONE: 'America/Cancun',
   NOTIFY_TO: 'santasofiayoga@gmail.com',
   NOTIFY_CC: 'leonvelazquez@gmail.com', // Deja '' si no quieres copia
+  PUBLIC_EMAIL: 'sofia@lasantasofia.com',
+  WHATSAPP_URL: 'https://wa.me/529848762652',
   SPREADSHEET_ID: '10L7QMYafRtJWZtArSDG4yytJdOfN2QvopTQReQ4sAsI',
-  BRAND_NAME: 'La Santa Sofía'
+  BRAND_NAME: 'Santa Sofía®'
 };
 
 /**
@@ -105,7 +107,7 @@ function doPost(e) {
     sheet.getRange(nextRow, 1, 1, rowValues.length).setValues([rowValues]);
 
     // 2. Enviar correo de notificación a Sofía (santasofiayoga@gmail.com)
-    sendLeadEmail_({
+    const leadData = {
       fecha: fecha,
       tipo: tipo,
       nombre: nombre,
@@ -116,9 +118,21 @@ function doPost(e) {
       notas: notas,
       lang: lang,
       replyToEmail: replyToEmail
-    });
+    };
+    sendLeadEmail_(leadData);
 
-    return jsonResponse_({ ok: true, leadType: tipo, savedAt: fecha });
+    // 3. Enviar acuse de recibo inmediato al prospecto (si dejó correo electrónico)
+    let autoReplySent = false;
+    if (replyToEmail) {
+      try {
+        sendProspectAutoReply_(leadData);
+        autoReplySent = true;
+      } catch (autoErr) {
+        Logger.log('Auto-reply error: ' + String(autoErr));
+      }
+    }
+
+    return jsonResponse_({ ok: true, leadType: tipo, savedAt: fecha, autoReplySent: autoReplySent });
   } catch (err) {
     return jsonResponse_({ ok: false, error: String(err) });
   }
@@ -281,6 +295,95 @@ function sendLeadEmail_(lead) {
   }
 
   MailApp.sendEmail(mailOptions);
+}
+
+/**
+ * Envía acuse de recibo automático inmediato al prospecto (en voz de Sofía, EN/ES).
+ * Confirma recepción y compromiso de respuesta personal en menos de 24 horas.
+ */
+function sendProspectAutoReply_(lead) {
+  if (!lead.replyToEmail) return;
+  const isEs = String(lead.lang || '').toUpperCase() === 'ES';
+  const greetingName = lead.nombre && lead.nombre !== 'Prospecto Web' ? lead.nombre : '';
+
+  const subject = isEs
+    ? 'Recibí tu solicitud — Santa Sofía® (Akumal)'
+    : 'I received your inquiry — Santa Sofía® (Akumal)';
+
+  const waMsg = isEs
+    ? 'Hola Sofía, acabo de enviar mi consulta en lasantasofia.com para ' + lead.servicio + (lead.fechaEstimada ? ' (' + lead.fechaEstimada + ')' : '') + '.'
+    : 'Hello Sofía, I just sent my inquiry on lasantasofia.com for ' + lead.servicio + (lead.fechaEstimada ? ' (' + lead.fechaEstimada + ')' : '') + '.';
+  const waLink = CONFIG.WHATSAPP_URL + '?text=' + encodeURIComponent(waMsg);
+
+  const plainBody = isEs
+    ? [
+        'Hola' + (greetingName ? ' ' + greetingName : '') + ',',
+        '',
+        'Gracias por escribirme. Ya recibí tu solicitud para ' + lead.servicio + (lead.fechaEstimada ? ' (fecha estimada: ' + lead.fechaEstimada + ')' : '') + '.',
+        '',
+        'Voy a revisar personalmente la disponibilidad para tu fecha y te responderé en menos de 24 horas con los detalles y tu cotización a medida.',
+        '',
+        'Si tu fecha es urgente o prefieres conversar ahora mismo, puedes escribirme directo por WhatsApp:',
+        waLink,
+        '',
+        'Con cariño,',
+        'Sofía',
+        'Santa Sofía® · Akumal, Riviera Maya',
+        'https://lasantasofia.com/es/'
+      ].join('\n')
+    : [
+        'Hello' + (greetingName ? ' ' + greetingName : '') + ',',
+        '',
+        'Thank you for reaching out. I have received your inquiry for ' + lead.servicio + (lead.fechaEstimada ? ' (estimated date: ' + lead.fechaEstimada + ')' : '') + '.',
+        '',
+        'I will personally check availability for your date and reply within 24 hours with full details and a tailored quote.',
+        '',
+        'If your date is urgent or you prefer to chat right away, feel free to message me directly on WhatsApp:',
+        waLink,
+        '',
+        'Warmly,',
+        'Sofía',
+        'Santa Sofía® · Akumal, Riviera Maya',
+        'https://lasantasofia.com/'
+      ].join('\n');
+
+  const htmlBody =
+    '<div style="font-family: -apple-system, BlinkMacSystemFont, sans-serif; color: #142222; max-width: 560px; line-height: 1.6;">' +
+    '  <div style="background: #163F40; color: #F7F5F0; padding: 20px 24px; border-radius: 6px 6px 0 0;">' +
+    '    <div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85;">Santa Sofía® · Akumal</div>' +
+    '    <h2 style="margin: 6px 0 0; font-size: 20px; font-weight: 500;">' + escapeHtml_(isEs ? 'Recibí tu consulta' : 'Your inquiry is in my inbox') + '</h2>' +
+    '  </div>' +
+    '  <div style="border: 1px solid #E2DDD3; border-top: 0; padding: 22px 24px; background: #FFFFFF; border-radius: 0 0 6px 6px;">' +
+    '    <p style="margin: 0 0 14px;">' + escapeHtml_(isEs ? ('Hola' + (greetingName ? ' ' + greetingName : '') + ',') : ('Hello' + (greetingName ? ' ' + greetingName : '') + ',')) + '</p>' +
+    '    <p style="margin: 0 0 14px;">' +
+      (isEs
+        ? 'Gracias por escribirme. Ya recibí tu solicitud para <strong>' + escapeHtml_(lead.servicio) + '</strong>' + (lead.fechaEstimada ? ' (fecha estimada: <strong>' + escapeHtml_(lead.fechaEstimada) + '</strong>)' : '') + '.'
+        : 'Thank you for reaching out. I have received your inquiry for <strong>' + escapeHtml_(lead.servicio) + '</strong>' + (lead.fechaEstimada ? ' (estimated date: <strong>' + escapeHtml_(lead.fechaEstimada) + '</strong>)' : '') + '.') +
+    '    </p>' +
+    '    <p style="margin: 0 0 18px;">' +
+      escapeHtml_(isEs
+        ? 'Revisaré personalmente la disponibilidad y te responderé en menos de 24 horas con todos los detalles y una cotización a medida.'
+        : 'I will personally check availability and reply within 24 hours with full details and a tailored quote.') +
+    '    </p>' +
+    '    <div style="margin: 20px 0;">' +
+    '      <a href="' + waLink + '" style="display: inline-block; background: #B52B25; color: #FFFFFF; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600; font-size: 14px;">' +
+      escapeHtml_(isEs ? 'Escribir a Sofía por WhatsApp →' : 'Message Sofía on WhatsApp →') +
+    '      </a>' +
+    '    </div>' +
+    '    <p style="margin: 18px 0 0; font-size: 14px; color: #435555;">' +
+      (isEs ? 'Con cariño,<br><strong>Sofía</strong><br>Santa Sofía® · Akumal, Riviera Maya' : 'Warmly,<br><strong>Sofía</strong><br>Santa Sofía® · Akumal, Riviera Maya') +
+    '    </p>' +
+    '  </div>' +
+    '</div>';
+
+  MailApp.sendEmail({
+    to: lead.replyToEmail,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody,
+    name: 'Sofía · Santa Sofía®',
+    replyTo: CONFIG.PUBLIC_EMAIL
+  });
 }
 
 function rowHtml_(label, value) {
