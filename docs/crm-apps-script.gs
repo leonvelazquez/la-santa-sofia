@@ -12,6 +12,14 @@
  *    - Quién tiene acceso: Cualquier persona
  * 4. Autoriza permisos y copia la URL de la aplicación web (termina en /exec).
  * 5. Pega esa URL en SITE_CONFIG.crmWebhookUrl dentro de index.html.
+ *
+ * Configurar acuse automático desde sofia@lasantasofia.com (Resend, $0/mes):
+ * 1. Crea cuenta gratis en https://resend.com y verifica el dominio lasantasofia.com (DNS).
+ * 2. Crea una API Key en Resend (solo permiso "Sending access").
+ * 3. En Apps Script -> Configuración del proyecto (engrane) -> Propiedades de la secuencia de comandos:
+ *    - Propiedad: RESEND_API_KEY
+ *    - Valor: re_xxxxxxxxxxxx
+ * 4. Guarda y publica una nueva versión en Implementar -> Administrar implementaciones.
  */
 
 const CONFIG = {
@@ -20,6 +28,7 @@ const CONFIG = {
   NOTIFY_TO: 'santasofiayoga@gmail.com',
   NOTIFY_CC: 'leonvelazquez@gmail.com', // Deja '' si no quieres copia
   PUBLIC_EMAIL: 'sofia@lasantasofia.com',
+  RESEND_FROM: 'Sofía · Santa Sofía® <sofia@lasantasofia.com>',
   WHATSAPP_URL: 'https://wa.me/529848762652',
   SPREADSHEET_ID: '10L7QMYafRtJWZtArSDG4yytJdOfN2QvopTQReQ4sAsI',
   BRAND_NAME: 'Santa Sofía®'
@@ -121,12 +130,11 @@ function doPost(e) {
     };
     sendLeadEmail_(leadData);
 
-    // 3. Enviar acuse de recibo inmediato al prospecto (si dejó correo electrónico)
+    // 3. Enviar acuse de recibo inmediato al prospecto vía Resend (sofia@lasantasofia.com)
     let autoReplySent = false;
     if (replyToEmail) {
       try {
-        sendProspectAutoReply_(leadData);
-        autoReplySent = true;
+        autoReplySent = sendProspectAutoReply_(leadData);
       } catch (autoErr) {
         Logger.log('Auto-reply error: ' + String(autoErr));
       }
@@ -298,11 +306,18 @@ function sendLeadEmail_(lead) {
 }
 
 /**
- * Envía acuse de recibo automático inmediato al prospecto (en voz de Sofía, EN/ES).
- * Confirma recepción y compromiso de respuesta personal en menos de 24 horas.
+ * Envía acuse de recibo automático inmediato al prospecto (en voz de Sofía, EN/ES)
+ * usando la API de Resend desde sofia@lasantasofia.com (requiere RESEND_API_KEY en Script Properties).
+ * No usa MailApp como respaldo para evitar exponer un correo Gmail personal como remitente.
  */
 function sendProspectAutoReply_(lead) {
-  if (!lead.replyToEmail) return;
+  if (!lead.replyToEmail) return false;
+  const apiKey = PropertiesService.getScriptProperties().getProperty('RESEND_API_KEY');
+  if (!apiKey) {
+    Logger.log('Auto-reply omitido: falta configurar RESEND_API_KEY en Propiedades de la secuencia de comandos.');
+    return false;
+  }
+
   const isEs = String(lead.lang || '').toUpperCase() === 'ES';
   const greetingName = lead.nombre && lead.nombre !== 'Prospecto Web' ? lead.nombre : '';
 
@@ -376,14 +391,29 @@ function sendProspectAutoReply_(lead) {
     '  </div>' +
     '</div>';
 
-  MailApp.sendEmail({
-    to: lead.replyToEmail,
-    subject: subject,
-    body: plainBody,
-    htmlBody: htmlBody,
-    name: 'Sofía · Santa Sofía®',
-    replyTo: CONFIG.PUBLIC_EMAIL
+  const response = UrlFetchApp.fetch('https://api.resend.com/emails', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: {
+      Authorization: 'Bearer ' + apiKey
+    },
+    payload: JSON.stringify({
+      from: CONFIG.RESEND_FROM,
+      to: [lead.replyToEmail],
+      reply_to: CONFIG.PUBLIC_EMAIL,
+      subject: subject,
+      html: htmlBody,
+      text: plainBody
+    }),
+    muteHttpExceptions: true
   });
+
+  const code = response.getResponseCode();
+  if (code >= 200 && code < 300) {
+    return true;
+  }
+  Logger.log('Resend error (' + code + '): ' + response.getContentText());
+  return false;
 }
 
 function rowHtml_(label, value) {
