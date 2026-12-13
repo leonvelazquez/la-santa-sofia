@@ -83,10 +83,18 @@ out = out
   .replace(/(href)="(favicon[^"]+|apple-touch-icon\.png)"/g, '$1="../$2"')
   .replace(/'assets\/images\//g, "'../assets/images/");
 
-// 4. Update language toggle aria-current defaults
+// 4. Update language toggle aria-current defaults & pre-render Spanish WhatsApp hrefs
 out = out
   .replace('<a id="langEn" href="/" hreflang="en" aria-current="page">EN</a>', '<a id="langEn" href="/" hreflang="en">EN</a>')
-  .replace('<a id="langEs" href="/es/" hreflang="es">ES</a>', '<a id="langEs" href="/es/" hreflang="es" aria-current="page">ES</a>');
+  .replace('<a id="langEs" href="/es/" hreflang="es">ES</a>', '<a id="langEs" href="/es/" hreflang="es" aria-current="page">ES</a>')
+  .replaceAll(
+    'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal.',
+    'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20en%20Akumal.'
+  )
+  .replace(
+    'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20am%20a%20wedding%20planner%20%2F%20retreat%20host%20%2F%20villa%20manager%20interested%20in%20partnering.',
+    'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20soy%20wedding%20planner%20%2F%20administrador%20de%20villa%20y%20me%20gustar%C3%ADa%20conocer%20tarifas%20de%20aliado.'
+  );
 
 // 4b. Faithful Spanish translation of the 6 FAQPage JSON-LD entries (no rewriting)
 const esFaqMainEntity = [

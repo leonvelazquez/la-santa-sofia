@@ -2680,7 +2680,7 @@
             <li><span data-i18n="b2c.addressLabel">Dirección:</span> <strong data-i18n="b2c.addressValue">Bahía de Akumal, Riviera Maya · Carr. Cancún - Tulum KM 104, 77776 Akumal, Quintana Roo, México</strong></li>
             <li><span data-i18n="b2c.hoursLabel">Horario de atención:</span> <strong data-i18n="b2c.hoursValue">Todos los días, 9:00 AM – 7:00 PM (hora de Akumal)</strong></li>
             <li><span data-i18n="b2c.emailLabel">Correo:</span> <a href="mailto:sofia@lasantasofia.com">sofia@lasantasofia.com</a></li>
-            <li><span data-i18n="b2c.waLabel">WhatsApp directo:</span> <a href="https://wa.me/529848762652" data-wa-loc="contact_section" target="_blank" rel="noopener">+52 984 876 2652</a></li>
+            <li><span data-i18n="b2c.waLabel">WhatsApp directo:</span> <a id="contactWaLink" href="https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20en%20Akumal." data-wa-loc="contact_section" target="_blank" rel="noopener">+52 984 876 2652</a></li>
           </ul>
         </div>
 
@@ -2741,7 +2741,7 @@
 
   <!-- Mobile Sticky Bar -->
   <div class="mobile-sticky" aria-label="Quick contact actions">
-    <a id="mobileWaLink" data-wa-loc="mobile_sticky" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal." target="_blank" rel="noopener" class="btn-primary" data-i18n="mobile.wa">WhatsApp Sofía</a>
+    <a id="mobileWaLink" data-wa-loc="mobile_sticky" href="https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20me%20gustar%C3%ADa%20consultar%20disponibilidad%20en%20Akumal." target="_blank" rel="noopener" class="btn-primary" data-i18n="mobile.wa">WhatsApp Sofía</a>
     <a href="#inquire" class="btn-deep" data-i18n="mobile.quote">Ver fechas</a>
   </div>
 
@@ -2762,7 +2762,7 @@
       <p data-i18n-html="dossier.p2"><strong>Tarifas privadas en Akumal (todo el año, 60 o 90 min, tapetes y props incluidos):</strong> 1–2 personas: $65 USD/clase · 3–10 personas: $25 USD/persona · 10+ yoguis: $20 USD/persona · Niños menores de 12 años gratis. <strong>Especialidades:</strong> Retiros para Mujeres (Yoga + Ceremonias en su villa frente al mar), Vacaciones, Cumpleaños, Despedidas de soltera, Yoga Familiar, Pre-Boda Parejas y Grupos. <strong>Drop-in invierno (Nov–Mar):</strong> Lun/Mié/Vie 8:00 AM en Hotel Las Casitas Akumal ($20 USD / $350 MXN). <strong>Horario:</strong> 9:00 AM – 7:00 PM.</p>
       <div class="no-print" style="display:flex; gap:1rem; margin-top:1.75rem; flex-wrap:wrap;">
         <button type="button" class="btn-primary" id="printDossierBtn" onclick="window.print()" data-i18n="dossier.print">Imprimir o guardar en PDF</button>
-        <a id="dossierWaLink" data-wa-loc="dossier_modal" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20am%20a%20wedding%20planner%20%2F%20retreat%20host%20%2F%20villa%20manager%20interested%20in%20partnering." target="_blank" rel="noopener" class="btn-deep" data-i18n="dossier.wa">Escribir a Sofía por WhatsApp</a>
+        <a id="dossierWaLink" data-wa-loc="dossier_modal" href="https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20soy%20wedding%20planner%20%2F%20administrador%20de%20villa%20y%20me%20gustar%C3%ADa%20conocer%20tarifas%20de%20aliado." target="_blank" rel="noopener" class="btn-deep" data-i18n="dossier.wa">Escribir a Sofía por WhatsApp</a>
       </div>
     </div>
   </div>
@@ -3414,12 +3414,16 @@
         if (copy[lang][key]) el.setAttribute('placeholder', copy[lang][key]);
       });
 
+      const waAvailTxt = lang === 'en'
+        ? 'Hello Sofía, I would like to check availability in Akumal.'
+        : 'Hola Sofía, me gustaría consultar disponibilidad en Akumal.';
+      const contactWa = document.getElementById('contactWaLink');
+      if (contactWa) {
+        contactWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waAvailTxt)}`;
+      }
       const mobileWa = document.getElementById('mobileWaLink');
       if (mobileWa) {
-        const txt = lang === 'en'
-          ? 'Hello Sofía, I would like to check availability in Akumal.'
-          : 'Hola Sofía, me gustaría consultar disponibilidad en Akumal.';
-        mobileWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+        mobileWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waAvailTxt)}`;
       }
       const dossierWa = document.getElementById('dossierWaLink');
       if (dossierWa) {

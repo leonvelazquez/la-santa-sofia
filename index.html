@@ -2623,7 +2623,7 @@
             <li><span data-i18n="b2c.addressLabel">Address:</span> <strong data-i18n="b2c.addressValue">Akumal Bay, Riviera Maya · Carr. Cancún - Tulum KM 104, 77776 Akumal, Quintana Roo, México</strong></li>
             <li><span data-i18n="b2c.hoursLabel">Hours:</span> <strong data-i18n="b2c.hoursValue">Daily, 9:00 AM – 7:00 PM (Akumal time)</strong></li>
             <li><span data-i18n="b2c.emailLabel">Email:</span> <a href="mailto:sofia@lasantasofia.com">sofia@lasantasofia.com</a></li>
-            <li><span data-i18n="b2c.waLabel">Direct WhatsApp:</span> <a href="https://wa.me/529848762652" data-wa-loc="contact_section" target="_blank" rel="noopener">+52 984 876 2652</a></li>
+            <li><span data-i18n="b2c.waLabel">Direct WhatsApp:</span> <a id="contactWaLink" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal." data-wa-loc="contact_section" target="_blank" rel="noopener">+52 984 876 2652</a></li>
           </ul>
         </div>
 
@@ -3357,12 +3357,16 @@
         if (copy[lang][key]) el.setAttribute('placeholder', copy[lang][key]);
       });
 
+      const waAvailTxt = lang === 'en'
+        ? 'Hello Sofía, I would like to check availability in Akumal.'
+        : 'Hola Sofía, me gustaría consultar disponibilidad en Akumal.';
+      const contactWa = document.getElementById('contactWaLink');
+      if (contactWa) {
+        contactWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waAvailTxt)}`;
+      }
       const mobileWa = document.getElementById('mobileWaLink');
       if (mobileWa) {
-        const txt = lang === 'en'
-          ? 'Hello Sofía, I would like to check availability in Akumal.'
-          : 'Hola Sofía, me gustaría consultar disponibilidad en Akumal.';
-        mobileWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+        mobileWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waAvailTxt)}`;
       }
       const dossierWa = document.getElementById('dossierWaLink');
       if (dossierWa) {

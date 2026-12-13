@@ -86,7 +86,10 @@ function doPost(e) {
       throw new Error('No se encontró la pestaña: ' + CONFIG.SHEET_NAME);
     }
 
-    sheet.appendRow([
+    // Escribir en la primera fila realmente vacía de la columna A
+    // (evita que sheet.appendRow salte a la fila 1001 por el ARRAYFORMULA en L1)
+    const nextRow = getNextEmptyRowInColA_(sheet);
+    const rowValues = [
       fecha,              // A: Fecha
       tipo,               // B: Tipo (B2C / B2B)
       nombre,             // C: Nombre
@@ -98,7 +101,8 @@ function doPost(e) {
       notas,              // I: Notas
       origen,             // J: Origen
       empresa             // K: Empresa / Villa (B2B)
-    ]);
+    ];
+    sheet.getRange(nextRow, 1, 1, rowValues.length).setValues([rowValues]);
 
     // 2. Enviar correo de notificación a Sofía (santasofiayoga@gmail.com)
     sendLeadEmail_({
@@ -154,6 +158,16 @@ function testLeadSubmission() {
 }
 
 // --- Helpers internos ---
+
+function getNextEmptyRowInColA_(sheet) {
+  const colA = sheet.getRange('A1:A' + sheet.getMaxRows()).getValues();
+  for (let i = 1; i < colA.length; i++) {
+    if (String(colA[i][0] || '').trim() === '') {
+      return i + 1;
+    }
+  }
+  return sheet.getMaxRows() + 1;
+}
 
 function parsePayload_(e) {
   if (e && e.postData && e.postData.contents) {
