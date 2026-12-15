@@ -49,7 +49,7 @@ out = out.replace(
 
 const esTitle = es['meta.title'] || 'Santa Sofía® | Ceremonias Mayas Sagradas y Yoga en Akumal';
 const esDesc =
-  'Ceremonias Mayas y Simbólicas bilingües en el Centro Ceremonial de Santa Sofía (Cenote + Playa en Bahía de Akumal), Akumal, Puerto Aventuras y Tulum, Retiros de Mujeres y Yoga en Akumal.';
+  'Yoga en Akumal (Clases Drop-In de invierno, Yoga Privado en Villas y Retiro 6–10 feb 2027) y Ceremonias Mayas y Simbólicas bilingües desde $400 USD en Akumal, Puerto Aventuras y Tulum.';
 
 out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(esTitle)}</title>`);
 out = out.replace(
@@ -94,6 +94,10 @@ out = out
   .replace(
     'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20am%20a%20wedding%20planner%20%2F%20retreat%20host%20%2F%20villa%20manager%20interested%20in%20partnering.',
     'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20soy%20wedding%20planner%20%2F%20administrador%20de%20villa%20y%20me%20gustar%C3%ADa%20conocer%20tarifas%20de%20aliado.'
+  )
+  .replaceAll(
+    'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20see%20the%20full%20program%20and%20register%20for%20the%20Yoga%20en%20Akumal%20Retreat%20(Feb%206%E2%80%9310%2C%202027).',
+    'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20quiero%20consultar%20el%20programa%20e%20inscribirme%20al%20Retiro%20Yoga%20en%20Akumal%20(6%E2%80%9310%20feb%202027).'
   );
 
 // 4b. Faithful Spanish translation of the 6 FAQPage JSON-LD entries (no rewriting)
@@ -111,7 +115,7 @@ const esFaqMainEntity = [
     name: '¿Cuánto dura una Ceremonia y qué pasa si llueve?',
     acceptedAnswer: {
       '@type': 'Answer',
-      text: 'Las Ceremonias de Boda Maya y Simbólica duran de 30 a 45 minutos e incluyen un altar artesanal de mandala floral, incienso de copal, velas, elementos ceremoniales sagrados, guion bilingüe personalizado y coordinación con el fotógrafo. Con nuestra garantía flexible ante el clima, si la lluvia cambia tu día reubicamos sin problemas el altar a tu terraza techada o ajustamos el horario sin cargos por penalización.'
+      text: 'Las Ceremonias de Boda Maya y Simbólica duran de 30 a 45 minutos (desde $400 USD con anticipo del 30–50%; renta de venue aparte) e incluyen un altar artesanal de mandala floral, incienso de copal, velas, elementos ceremoniales sagrados, guion bilingüe personalizado y coordinación con el fotógrafo. Las políticas de lluvia dependen de cada locación o venue; para resguardo natural ante la lluvia, la Cueva Catedral Natural es una opción subterránea.'
     }
   },
   {
@@ -143,7 +147,7 @@ const esFaqMainEntity = [
     name: '¿Cuándo es el próximo Retiro de Yoga en Akumal y cómo funcionan las alianzas para planners o Retiros?',
     acceptedAnswer: {
       '@type': 'Answer',
-      text: 'El próximo Retiro anual de Yoga en Akumal con Santa Sofía se realiza del 6 al 10 de febrero de 2027 en Akumal (espacios limitados: contacta a Sofía para conocer el programa completo, precios y opciones de hospedaje). Wedding planners, anfitriones de Retiros de Mujeres y administradores de villas también cuentan con tarifas preferenciales de aliado, bloqueos prioritarios de fecha y un dossier imprimible de 1 página.'
+      text: 'El próximo Retiro anual de Yoga en Akumal con Santa Sofía se realiza del 6 al 10 de febrero de 2027 en Akumal (cupo máximo 18 personas). Es un retiro abierto sin pago forzoso de hospedaje ni alimentos, con libertad de tomar el retiro completo o clases y talleres individuales registrándote directamente con Sofía por WhatsApp.'
     }
   }
 ];
