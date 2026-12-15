@@ -3102,7 +3102,22 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
 
-    const ANALYTICS_DEBUG = new URLSearchParams(window.location.search).get('debug_analytics') === '1';
+    const ANALYTICS_DEBUG = (function resolveAnalyticsDebug() {
+      try {
+        const flag = new URLSearchParams(window.location.search).get('debug_analytics');
+        if (flag === '1') {
+          sessionStorage.setItem('lss_debug_analytics', '1');
+          return true;
+        }
+        if (flag === '0') {
+          sessionStorage.removeItem('lss_debug_analytics');
+          return false;
+        }
+        return sessionStorage.getItem('lss_debug_analytics') === '1';
+      } catch (_) {
+        return new URLSearchParams(window.location.search).get('debug_analytics') === '1';
+      }
+    })();
 
     (function initAnalytics() {
       // Capturar UTMs de entrada (Instagram bio, Google Business Profile, QR B2B)
@@ -3126,7 +3141,9 @@
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
       document.head.appendChild(script);
       gtag('js', new Date());
-      gtag('config', gaId, { anonymize_ip: true, debug_mode: ANALYTICS_DEBUG });
+      const gaConfig = { anonymize_ip: true };
+      if (ANALYTICS_DEBUG) gaConfig.debug_mode = true;
+      gtag('config', gaId, gaConfig);
     })();
 
     function getStoredUtm() {
@@ -3142,6 +3159,7 @@
         ...params,
         page_language: typeof currentLang === 'string' ? currentLang : 'en'
       };
+      if (ANALYTICS_DEBUG) payload.debug_mode = true;
       if (SITE_CONFIG.ga4MeasurementId) {
         gtag('event', eventName, payload);
       } else {
@@ -3878,15 +3896,26 @@
       });
     });
 
-    // Initialize language from URL param (?lang=es) or localStorage
+    // Initialize language from URL param (?lang=es) or pathname, consolidating legacy ?lang=es -> /es/
     (function initLang() {
       const params = new URLSearchParams(window.location.search);
       const qLang = params.get('lang');
+      const isEsPath = window.location.pathname.startsWith('/es');
+      if (window.location.protocol !== 'file:') {
+        if (qLang === 'es' && !isEsPath) {
+          window.location.replace(buildLangUrl('es'));
+          return;
+        }
+        if (qLang === 'en' && isEsPath) {
+          window.location.replace(buildLangUrl('en'));
+          return;
+        }
+      }
       if (qLang === 'es' || qLang === 'en') {
         setLanguage(qLang, true);
         return;
       }
-      if (window.location.pathname.startsWith('/es')) {
+      if (isEsPath) {
         setLanguage('es', false);
         return;
       }
@@ -4291,10 +4320,24 @@
       }
     });
 
+    const FAQ_TOPICS = [
+      'Q1: Venue & fee',
+      'Q2: Duration & rain',
+      'Q3: Drop-in yoga',
+      'Q4: Private yoga pricing',
+      'Q5: Ceremony languages',
+      'Q6: Retreat 2027 & B2B'
+    ];
+
     document.querySelectorAll('.faq-item').forEach((item, idx) => {
       item.addEventListener('toggle', () => {
         if (item.open) {
-          trackEvent('faq_expand', { faq_index: idx + 1 });
+          const summary = item.querySelector('summary');
+          const fallbackTopic = summary ? summary.textContent.trim().slice(0, 80) : `Q${idx + 1}`;
+          trackEvent('faq_expand', {
+            faq_index: idx + 1,
+            faq_topic: FAQ_TOPICS[idx] || fallbackTopic
+          });
         }
       });
     });
