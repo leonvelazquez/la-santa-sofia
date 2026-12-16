@@ -512,6 +512,59 @@
 
     .header-cta { padding: 0.55rem 1.05rem; }
 
+    /* Mobile navigation toggle & drawer (<=960px) */
+    .mobile-nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid currentColor;
+      border-radius: var(--radius);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .mobile-nav-toggle:hover { opacity: 0.85; }
+    .mobile-nav-toggle .icon-close { display: none; }
+    .mobile-nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+    .mobile-nav-toggle[aria-expanded="true"] .icon-close { display: block; }
+
+    .mobile-nav-panel {
+      display: none;
+      background: rgba(247, 245, 240, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      color: var(--ink-primary);
+    }
+
+    .mobile-nav-panel.is-open {
+      display: block;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem 0 0.9rem;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.6rem 0;
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mobile-nav-list a:last-child { border-bottom: 0; }
+
     /* Hero: full-bleed photographic takeover from y=0 */
     .hero {
       position: relative;
@@ -536,13 +589,6 @@
       height: 100%;
       object-fit: cover;
       object-position: center 42%;
-      animation: heroDrift 24s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-
-    @keyframes heroDrift {
-      0% { transform: scale(1) translate3d(0, 0, 0); }
-      100% { transform: scale(1.06) translate3d(-1%, -0.8%, 0); }
     }
 
     /* Clean lower-third contrast clearing without muddying the sunbeams */
@@ -576,10 +622,39 @@
     }
 
     .hero p {
-      margin: 0 0 2rem;
+      margin: 0 0 1.65rem;
       max-width: 48ch;
       font-size: var(--text-body);
       color: var(--ink-on-dark-muted);
+    }
+
+    .hero-credibility {
+      margin: clamp(1.5rem, 3vh, 2.25rem) 0 0;
+      padding: 1.05rem 0 0;
+      border-top: 1px solid rgba(247, 245, 240, 0.22);
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.65rem;
+    }
+
+    .hero-credibility li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: rgba(247, 245, 240, 0.92);
+    }
+
+    .hero-credibility li::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      flex-shrink: 0;
     }
 
     /* Audience Path Switcher Bar (Connected segmented tabs) */
@@ -935,28 +1010,59 @@
       font-weight: 500;
     }
 
-    .field input, .field select {
+    .field input, .field select, .field textarea {
       width: 100%;
       padding: 0.8rem 0.95rem;
       border-radius: var(--radius);
       font-size: var(--text-body);
+      font-family: inherit;
       border: 1px solid var(--hairline);
       background: #FFFFFF;
       color: var(--ink-primary);
       transition: border-color 180ms var(--ease-out);
     }
 
-    .field input:focus, .field select:focus {
+    .field textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
       outline: 2px solid var(--accent-crimson);
       outline-offset: 1px;
       border-color: var(--accent-crimson);
     }
 
+    .field [aria-invalid="true"] {
+      border-color: var(--accent-crimson);
+    }
+
+    .field-error {
+      margin: 0.35rem 0 0;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      color: var(--accent-crimson);
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
     .b2b-section .field input,
-    .b2b-section .field select {
+    .b2b-section .field select,
+    .b2b-section .field textarea {
       background: rgba(247, 245, 240, 0.08);
       border-color: var(--hairline-dark);
       color: var(--ink-on-dark);
+    }
+
+    .b2b-section .field [aria-invalid="true"] {
+      border-color: #FFB4A8;
+    }
+
+    .b2b-section .field-error {
+      color: #FFD1C9;
     }
 
     .b2b-section .field select option {
@@ -964,7 +1070,8 @@
       color: var(--ink-on-dark);
     }
 
-    .b2b-section .field input::placeholder { color: rgba(203, 214, 212, 0.7); }
+    .b2b-section .field input::placeholder,
+    .b2b-section .field textarea::placeholder { color: rgba(203, 214, 212, 0.7); }
 
     .form-note {
       margin: 0.85rem 0 0;
@@ -1802,7 +1909,9 @@
 
     .location-compare-table-wrap {
       margin-top: 2.25rem;
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .location-compare-table {
@@ -2007,6 +2116,9 @@
 
     @media (max-width: 960px) {
       .nav-links { display: none; }
+      .mobile-nav-toggle { display: inline-flex; }
+      .header-inner { gap: 0.75rem; }
+      .header-controls { gap: 0.55rem; }
       .experience-row,
       .experience-row.reverse,
       .about-grid,
@@ -2027,6 +2139,22 @@
       .lgbt-photo.is-lead {
         grid-row: auto;
       }
+      .lgbt-editorial-grid .lgbt-photo {
+        grid-column: auto !important;
+        min-width: 0;
+        max-width: 100%;
+      }
+      .lgbt-photo-frame,
+      .yoga-way-card,
+      .location-compare-block,
+      .location-compare-table-wrap {
+        min-width: 0;
+        max-width: 100%;
+      }
+      .btn-primary {
+        white-space: normal;
+        text-align: center;
+      }
       .lgbt-photo.is-lead .lgbt-photo-frame {
         aspect-ratio: 4 / 3;
       }
@@ -2036,6 +2164,9 @@
 
     @media (max-width: 720px) {
       .header-cta { display: none; }
+      .brand-link { gap: 0.5rem; }
+      .brand-emblem { width: 30px; height: 30px; }
+      .brand-name { font-size: 1.2rem; }
       .sunrise-strip { grid-template-columns: 1fr; }
       body { padding-bottom: 72px; }
       .mobile-sticky {
@@ -2381,8 +2512,28 @@
           <a id="langEs" href="/es/" hreflang="es">ES</a>
         </div>
         <a href="#inquire" class="btn-primary header-cta" data-i18n="nav.cta">Check availability</a>
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
+          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav-panel" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-list">
+        <a href="#yoga" data-i18n="nav.yoga">Yoga en Akumal</a>
+        <a href="#ceremonies" data-i18n="nav.ceremonies">Ceremonies</a>
+        <a href="#gallery" data-i18n="nav.gallery">Photos &amp; Videos</a>
+        <a href="#partners" data-i18n="nav.partners">Planners &amp; Retreats</a>
+        <a href="#sofia" data-i18n="nav.sofia">About Sofía</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -2394,11 +2545,17 @@
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-content">
         <h1 data-i18n="hero.title">Yoga en Akumal, Retreats &amp; Sacred Ceremonies</h1>
-        <p data-i18n="hero.subtitle">Winter Tantra Yoga Drop-In Classes, Private In-Villa Yoga &amp; Retreats in Akumal (Feb 6–10, 2027), plus bilingual Mayan &amp; Symbolic Wedding Ceremonies from $400 USD across Akumal, Puerto Aventuras, and Tulum.</p>
+        <p data-i18n="hero.subtitle">Winter Tantra Yoga &amp; Retreats in Akumal, plus bilingual Mayan &amp; Symbolic Ceremonies across Riviera Maya.</p>
         <div class="hero-actions">
           <a href="#inquire" class="btn-primary" data-i18n="hero.cta">Check date availability</a>
           <a href="#gallery" class="btn-ghost-hero" data-i18n="hero.galleryCta">Explore photos &amp; videos ↓</a>
         </div>
+        <ul class="hero-credibility" aria-label="Key highlights">
+          <li data-i18n="hero.cred1">30+ yrs Yoga en Akumal (18 with Sofía)</li>
+          <li data-i18n="hero.cred2">Bilingual EN / ES</li>
+          <li data-i18n="hero.cred3">Drop-In $20 USD · Ceremonies from $400 USD</li>
+          <li data-i18n="hero.cred4">Direct reply from Sofía &lt;24h</li>
+        </ul>
       </div>
     </section>
 
@@ -2544,10 +2701,10 @@
 
         <div class="sunrise-strip">
           <figure>
-            <img src="assets/images/retreat-sofia-beach-teaching.jpg" data-lightbox-src="assets/images/retreat-sofia-beach-teaching.jpg" width="960" height="1280" alt="Santa Sofía guiding an oceanfront Tantra Yoga and reflection circle in Akumal" loading="lazy" decoding="async" />
+            <img src="assets/images/retreat-sofia-beach-teaching.webp" srcset="assets/images/retreat-sofia-beach-teaching-640w.webp 640w, assets/images/retreat-sofia-beach-teaching.webp 960w" sizes="(max-width: 720px) 100vw, 50vw" data-lightbox-src="assets/images/retreat-sofia-beach-teaching.webp" width="960" height="1280" alt="Santa Sofía guiding an oceanfront Tantra Yoga and reflection circle in Akumal" loading="lazy" decoding="async" />
           </figure>
           <figure>
-            <img src="assets/images/retreat-beach-journaling.jpg" data-lightbox-src="assets/images/retreat-beach-journaling.jpg" width="1280" height="960" alt="Yoga en Akumal Retreat participants journaling on mats along the Caribbean beach" loading="lazy" decoding="async" />
+            <img src="assets/images/retreat-beach-journaling.webp" srcset="assets/images/retreat-beach-journaling-640w.webp 640w, assets/images/retreat-beach-journaling.webp 1280w" sizes="(max-width: 720px) 100vw, 50vw" data-lightbox-src="assets/images/retreat-beach-journaling.webp" width="1280" height="960" alt="Yoga en Akumal Retreat participants journaling on mats along the Caribbean beach" loading="lazy" decoding="async" />
           </figure>
         </div>
 
@@ -2576,7 +2733,7 @@
         <!-- Experience 3: Surprise Proposals -->
         <article class="experience-row reverse">
           <div class="exp-media">
-            <img src="assets/images/lgbt-cenote-proposal.jpg" data-lightbox-src="assets/images/lgbt-cenote-proposal.jpg" width="960" height="650" alt="Joyful surprise marriage proposal toast in a lush Akumal jungle cenote officiated by Santa Sofía" loading="lazy" decoding="async" />
+            <img src="assets/images/lgbt-cenote-proposal.webp" srcset="assets/images/lgbt-cenote-proposal-640w.webp 640w, assets/images/lgbt-cenote-proposal.webp 960w" sizes="(max-width: 960px) 100vw, 50vw" data-lightbox-src="assets/images/lgbt-cenote-proposal.webp" width="960" height="650" alt="Joyful surprise marriage proposal toast in a lush Akumal jungle cenote officiated by Santa Sofía" loading="lazy" decoding="async" />
           </div>
           <div class="exp-copy">
             <h2 data-i18n="exp2.title">Surprise cenote &amp; beach proposals</h2>
@@ -2588,7 +2745,7 @@
               <li><span data-i18n="meta.quote">Investment</span><span data-i18n="exp2.quote">From $400 USD · 30–50% deposit · Altar &amp; candles included (venue fee separate)</span></li>
             </ul>
             <div class="exp-actions">
-              <button type="button" class="btn-outline js-open-gallery" data-gallery-src="assets/images/lgbt-cenote-proposal.jpg" data-i18n="exp2.galleryCta">View proposal gallery</button>
+              <button type="button" class="btn-outline js-open-gallery" data-gallery-src="assets/images/lgbt-cenote-proposal.webp" data-i18n="exp2.galleryCta">View proposal gallery</button>
               <button type="button" class="inline-inquire-link js-select-service" data-service="Surprise Marriage Proposal" data-i18n="exp2.cta">Plan a surprise proposal →</button>
             </div>
           </div>
@@ -2609,13 +2766,13 @@
 
           <div class="location-stage" role="tabpanel" id="locationStage">
             <div class="location-stage-media">
-              <img id="locStageImg" src="assets/images/location-jungle-cenote.jpg" data-lightbox-src="assets/images/location-jungle-cenote.jpg" width="1169" height="760" alt="Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía" loading="lazy" decoding="async" />
+              <img id="locStageImg" src="assets/images/location-jungle-cenote.webp" srcset="assets/images/location-jungle-cenote-640w.webp 640w, assets/images/location-jungle-cenote.webp 1169w" sizes="(max-width: 960px) 100vw, 55vw" data-lightbox-src="assets/images/location-jungle-cenote.webp" width="1169" height="760" alt="Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía" loading="lazy" decoding="async" />
             </div>
             <div class="location-stage-copy">
               <h3 id="locStageTitle" data-i18n="loc.c1Title">Jungle Cenote</h3>
               <p id="locStageDesc" data-i18n="loc.c1Desc">Magical open-air nature, luminous atmosphere, crystal-clear freshwater, copal incense aromas, and morning birdsong. A sanctuary of peace where all 4 elements coexist in harmonious balance. Like a fairy tale!</p>
               <div class="exp-actions">
-                <button type="button" class="btn-outline js-open-gallery" id="locStageZoom" data-gallery-src="assets/images/location-jungle-cenote.jpg" data-i18n="loc.zoomCta">View full-screen photo</button>
+                <button type="button" class="btn-outline js-open-gallery" id="locStageZoom" data-gallery-src="assets/images/location-jungle-cenote.webp" data-i18n="loc.zoomCta">View full-screen photo</button>
                 <button type="button" class="inline-inquire-link js-select-service" id="locStageCta" data-service="Jungle Cenote Ceremony" data-i18n="loc.c1Cta">Inquire for Jungle Cenote →</button>
               </div>
             </div>
@@ -2687,7 +2844,7 @@
                 <p data-i18n="venues.v1Desc">Santa Sofía® also travels to your home, rental villa, hotel, beach, or cenote across Akumal, Puerto Aventuras, and Tulum. You or your Wedding planner reserve the venue directly and contact Sofía for a tailored Ceremony quote based on location.</p>
               </div>
               <div class="venue-card-footer">
-                <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/location-caribbean-beach.jpg" data-i18n="venues.v1Link">Explore real Ceremony venues &amp; photos →</button>
+                <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/location-caribbean-beach.webp" data-i18n="venues.v1Link">Explore real Ceremony venues &amp; photos →</button>
               </div>
             </article>
 
@@ -2698,7 +2855,7 @@
                 <p data-i18n="venues.v3Desc">Celebrate your union inside a breathtaking subterranean cave that feels like a natural cathedral. This exclusive space can be reserved directly through Sofía — she personally verifies availability for your date.</p>
               </div>
               <div class="venue-card-footer">
-                <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/location-natural-cathedral.jpg" data-i18n="venues.v3Link">See the natural cave cathedral →</button>
+                <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/location-natural-cathedral.webp" data-i18n="venues.v3Link">See the natural cave cathedral →</button>
               </div>
             </article>
 
@@ -2709,7 +2866,7 @@
                 <p data-i18n="venues.v4Desc">Looking for something different? Sofía knows and can recommend other stunning open-air jungle cenotes near Akumal so your Ritual and photography unfold in the exact nature setting you envision.</p>
               </div>
               <div class="venue-card-footer">
-                <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/location-jungle-cenote.jpg" data-i18n="venues.v4Link">Preview an open-air jungle cenote →</button>
+                <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/location-jungle-cenote.webp" data-i18n="venues.v4Link">Preview an open-air jungle cenote →</button>
               </div>
             </article>
           </div>
@@ -2728,7 +2885,7 @@
           <div class="lgbt-editorial-grid">
             <figure class="lgbt-photo is-lead">
               <div class="lgbt-photo-frame">
-                <img src="assets/images/lgbt-brides-sofia-joy.jpg" data-lightbox-src="assets/images/lgbt-brides-sofia-joy.jpg" width="1080" height="699" alt="Two brides laughing joyfully with Santa Sofía on the beach at sunset" loading="lazy" decoding="async" />
+                <img src="assets/images/lgbt-brides-sofia-joy.webp" srcset="assets/images/lgbt-brides-sofia-joy-640w.webp 640w, assets/images/lgbt-brides-sofia-joy.webp 1080w" sizes="(max-width: 960px) 100vw, 50vw" data-lightbox-src="assets/images/lgbt-brides-sofia-joy.webp" width="1080" height="699" alt="Two brides laughing joyfully with Santa Sofía on the beach at sunset" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong data-i18n="lgbt.p1Title">Pure joy &amp; natural connection.</strong>
@@ -2738,7 +2895,7 @@
 
             <figure class="lgbt-photo">
               <div class="lgbt-photo-frame">
-                <img src="assets/images/lgbt-rainbow-blessing.jpg" data-lightbox-src="assets/images/lgbt-rainbow-blessing.jpg" width="960" height="627" alt="Couple silhouette under a real rainbow on the Caribbean beach with Santa Sofía raising copal incense" loading="lazy" decoding="async" />
+                <img src="assets/images/lgbt-rainbow-blessing.webp" srcset="assets/images/lgbt-rainbow-blessing-640w.webp 640w, assets/images/lgbt-rainbow-blessing.webp 960w" sizes="(max-width: 960px) 100vw, 25vw" data-lightbox-src="assets/images/lgbt-rainbow-blessing.webp" width="960" height="627" alt="Couple silhouette under a real rainbow on the Caribbean beach with Santa Sofía raising copal incense" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong data-i18n="lgbt.p2Title">Rainbow blessing by the sea.</strong>
@@ -2748,7 +2905,7 @@
 
             <figure class="lgbt-photo">
               <div class="lgbt-photo-frame">
-                <img src="assets/images/lgbt-grooms-ocean.jpg" data-lightbox-src="assets/images/lgbt-grooms-ocean.jpg" width="960" height="719" alt="Two grooms holding hands in the shallow Caribbean waters at golden hour" loading="lazy" decoding="async" />
+                <img src="assets/images/lgbt-grooms-ocean.webp" srcset="assets/images/lgbt-grooms-ocean-640w.webp 640w, assets/images/lgbt-grooms-ocean.webp 960w" sizes="(max-width: 960px) 100vw, 25vw" data-lightbox-src="assets/images/lgbt-grooms-ocean.webp" width="960" height="719" alt="Two grooms holding hands in the shallow Caribbean waters at golden hour" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong data-i18n="lgbt.p3Title">Intimate golden-hour vows.</strong>
@@ -2758,7 +2915,7 @@
 
             <figure class="lgbt-photo" style="grid-column: span 2;">
               <div class="lgbt-photo-frame" style="aspect-ratio: 16 / 9;">
-                <img src="assets/images/lgbt-petals-celebration.jpg" data-lightbox-src="assets/images/lgbt-petals-celebration.jpg" width="952" height="848" class="crop-top-strip" alt="Newlywed couple running barefoot on the beach as guests shower them with marigold petals" loading="lazy" decoding="async" />
+                <img src="assets/images/lgbt-petals-celebration.webp" srcset="assets/images/lgbt-petals-celebration-640w.webp 640w, assets/images/lgbt-petals-celebration.webp 952w" sizes="(max-width: 960px) 100vw, 50vw" data-lightbox-src="assets/images/lgbt-petals-celebration.webp" width="952" height="848" class="crop-top-strip" alt="Newlywed couple running barefoot on the beach as guests shower them with marigold petals" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong data-i18n="lgbt.p4Title">Marigold petal celebration.</strong>
@@ -2770,12 +2927,12 @@
           <!-- 100% Pet Friendly Feature -->
           <div class="pet-friendly-banner">
             <div class="pet-friendly-media">
-              <img src="assets/images/pet-friendly-xola.jpg" data-lightbox-src="assets/images/pet-friendly-xola.jpg" width="960" height="754" alt="Xola the dog leaping joyfully on the beach as ring-bearer during a wedding ceremony" loading="lazy" decoding="async" />
+              <img src="assets/images/pet-friendly-xola.webp" srcset="assets/images/pet-friendly-xola-640w.webp 640w, assets/images/pet-friendly-xola.webp 960w" sizes="(max-width: 960px) 100vw, 40vw" data-lightbox-src="assets/images/pet-friendly-xola.webp" width="960" height="754" alt="Xola the dog leaping joyfully on the beach as ring-bearer during a wedding ceremony" loading="lazy" decoding="async" />
             </div>
             <div class="pet-friendly-copy">
               <h3 data-i18n="pet.title">100% Pet Friendly 💍</h3>
               <p data-i18n="pet.desc">We gladly integrate your beloved pets into your wedding ritual! In this celebration, their sweet dog “Xola” was the official ring-bearer, bringing pure joy, laughter, and unforgettable memories to the beach.</p>
-              <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/pet-friendly-xola.jpg" data-i18n="pet.fbLink">Open full-screen celebration gallery →</button>
+              <button type="button" class="editorial-ext-link js-open-gallery" data-gallery-src="assets/images/pet-friendly-xola.webp" data-i18n="pet.fbLink">Open full-screen celebration gallery →</button>
             </div>
           </div>
 
@@ -2811,36 +2968,36 @@
               <img src="assets/images/altar-mayan.webp" width="1179" height="1280" alt="Handcrafted sacred Mayan altar with marigold petals and copal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c2">Floral Mandala Altar</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-jungle-cenote.jpg" aria-label="Open-air jungle cenote wedding ceremony">
-              <img src="assets/images/location-jungle-cenote.jpg" width="1169" height="760" alt="Couple in crystal-clear Jungle Cenote waters with Santa Sofía" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-jungle-cenote.webp" aria-label="Open-air jungle cenote wedding ceremony">
+              <img src="assets/images/location-jungle-cenote.webp" srcset="assets/images/location-jungle-cenote-640w.webp 640w, assets/images/location-jungle-cenote.webp 1169w" sizes="(max-width: 720px) 50vw, 25vw" width="1169" height="760" alt="Couple in crystal-clear Jungle Cenote waters with Santa Sofía" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c3">Open-Air Jungle Cenote</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-caribbean-beach.jpg" aria-label="Barefoot Caribbean beach ceremony with drum">
-              <img src="assets/images/location-caribbean-beach.jpg" width="960" height="720" alt="Santa Sofía leading a barefoot Caribbean Beach wedding ceremony" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-caribbean-beach.webp" aria-label="Barefoot Caribbean beach ceremony with drum">
+              <img src="assets/images/location-caribbean-beach.webp" srcset="assets/images/location-caribbean-beach-640w.webp 640w, assets/images/location-caribbean-beach.webp 1048w" sizes="(max-width: 720px) 50vw, 25vw" width="1048" height="759" alt="Santa Sofía leading a barefoot Caribbean Beach wedding ceremony" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c4">Caribbean Beach Ceremony</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-natural-cathedral.jpg" aria-label="Natural Cathedral cave wedding ceremony">
-              <img src="assets/images/location-natural-cathedral.jpg" width="960" height="720" alt="Candlelit Natural Cathedral subterranean cave wedding ceremony" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-natural-cathedral.webp" aria-label="Natural Cathedral cave wedding ceremony">
+              <img src="assets/images/location-natural-cathedral.webp" srcset="assets/images/location-natural-cathedral-640w.webp 640w, assets/images/location-natural-cathedral.webp 672w" sizes="(max-width: 720px) 50vw, 25vw" width="672" height="540" alt="Candlelit Natural Cathedral subterranean cave wedding ceremony" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c5">Natural Cathedral Cave</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-natural-cathedral-sunbeams.jpg" aria-label="Sunbeams inside the Natural Cathedral cave">
-              <img src="assets/images/location-natural-cathedral-sunbeams.jpg" width="960" height="720" alt="Natural sunbeams illuminating an underground cenote cave near Akumal" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/location-natural-cathedral-sunbeams.webp" aria-label="Sunbeams inside the Natural Cathedral cave">
+              <img src="assets/images/location-natural-cathedral-sunbeams.webp" srcset="assets/images/location-natural-cathedral-sunbeams-640w.webp 640w, assets/images/location-natural-cathedral-sunbeams.webp 1169w" sizes="(max-width: 720px) 50vw, 25vw" width="1169" height="750" alt="Natural sunbeams illuminating an underground cenote cave near Akumal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c6">Cenote Sunbeams</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/lgbt-cenote-proposal.jpg" aria-label="Surprise marriage proposal in a jungle cenote">
-              <img src="assets/images/lgbt-cenote-proposal.jpg" width="960" height="650" alt="Joyful surprise marriage proposal toast in an Akumal jungle cenote" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/lgbt-cenote-proposal.webp" aria-label="Surprise marriage proposal in a jungle cenote">
+              <img src="assets/images/lgbt-cenote-proposal.webp" srcset="assets/images/lgbt-cenote-proposal-640w.webp 640w, assets/images/lgbt-cenote-proposal.webp 960w" sizes="(max-width: 720px) 50vw, 25vw" width="960" height="650" alt="Joyful surprise marriage proposal toast in an Akumal jungle cenote" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c7">Cenote Surprise Proposal</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/lgbt-brides-sofia-joy.jpg" aria-label="Two brides laughing joyfully with Santa Sofía">
-              <img src="assets/images/lgbt-brides-sofia-joy.jpg" width="1080" height="699" alt="Two brides laughing joyfully with Santa Sofía on the beach at sunset" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/lgbt-brides-sofia-joy.webp" aria-label="Two brides laughing joyfully with Santa Sofía">
+              <img src="assets/images/lgbt-brides-sofia-joy.webp" srcset="assets/images/lgbt-brides-sofia-joy-640w.webp 640w, assets/images/lgbt-brides-sofia-joy.webp 1080w" sizes="(max-width: 720px) 50vw, 25vw" width="1080" height="699" alt="Two brides laughing joyfully with Santa Sofía on the beach at sunset" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c8">Sunset Beach Celebration</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/lgbt-rainbow-blessing.jpg" aria-label="Rainbow copal blessing by the sea">
-              <img src="assets/images/lgbt-rainbow-blessing.jpg" width="960" height="627" alt="Couple silhouette under a rainbow on the Caribbean beach with copal" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/lgbt-rainbow-blessing.webp" aria-label="Rainbow copal blessing by the sea">
+              <img src="assets/images/lgbt-rainbow-blessing.webp" srcset="assets/images/lgbt-rainbow-blessing-640w.webp 640w, assets/images/lgbt-rainbow-blessing.webp 960w" sizes="(max-width: 720px) 50vw, 25vw" width="960" height="627" alt="Couple silhouette under a rainbow on the Caribbean beach with copal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c9">Rainbow Copal Blessing</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/pet-friendly-xola.jpg" aria-label="Pet-friendly wedding ceremony with Xola the ring-bearer">
-              <img src="assets/images/pet-friendly-xola.jpg" width="960" height="754" alt="Xola the dog leaping joyfully as ring-bearer on the beach" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/pet-friendly-xola.webp" aria-label="Pet-friendly wedding ceremony with Xola the ring-bearer">
+              <img src="assets/images/pet-friendly-xola.webp" srcset="assets/images/pet-friendly-xola-640w.webp 640w, assets/images/pet-friendly-xola.webp 960w" sizes="(max-width: 720px) 50vw, 25vw" width="960" height="754" alt="Xola the dog leaping joyfully as ring-bearer on the beach" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c10">100% Pet Friendly Rituals</span>
             </button>
             <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/yoga-palapa.webp" aria-label="Beachfront palapa yoga deck in Akumal">
@@ -2851,20 +3008,20 @@
               <img src="assets/images/yoga-villa.webp" width="1179" height="660" alt="Private oceanfront villa terrace yoga practice in Akumal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c12">Private In-Villa Yoga</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-sofia-beach-teaching.jpg" aria-label="Santa Sofía teaching Tantra Yoga by the ocean in Akumal">
-              <img src="assets/images/retreat-sofia-beach-teaching.jpg" width="960" height="1280" alt="Santa Sofía guiding an oceanfront Tantra Yoga circle in Akumal" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-sofia-beach-teaching.webp" aria-label="Santa Sofía teaching Tantra Yoga by the ocean in Akumal">
+              <img src="assets/images/retreat-sofia-beach-teaching.webp" srcset="assets/images/retreat-sofia-beach-teaching-640w.webp 640w, assets/images/retreat-sofia-beach-teaching.webp 960w" sizes="(max-width: 720px) 50vw, 25vw" width="960" height="1280" alt="Santa Sofía guiding an oceanfront Tantra Yoga circle in Akumal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c13">Oceanfront Retreat Circle</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-beach-journaling.jpg" aria-label="Yoga en Akumal Retreat beach journaling session">
-              <img src="assets/images/retreat-beach-journaling.jpg" width="1280" height="960" alt="Retreat participants journaling on yoga mats by the Caribbean Sea in Akumal" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-beach-journaling.webp" aria-label="Yoga en Akumal Retreat beach journaling session">
+              <img src="assets/images/retreat-beach-journaling.webp" srcset="assets/images/retreat-beach-journaling-640w.webp 640w, assets/images/retreat-beach-journaling.webp 1280w" sizes="(max-width: 720px) 50vw, 25vw" width="1280" height="960" alt="Retreat participants journaling on yoga mats by the Caribbean Sea in Akumal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c14">Beachfront Journaling</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-cenote-candles.jpg" aria-label="Candlelit cenote ritual during Yoga en Akumal Retreat">
-              <img src="assets/images/retreat-cenote-candles.jpg" width="1185" height="1280" alt="Sofía and retreat participants holding candles inside an Akumal cenote cavern" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-cenote-candles.webp" aria-label="Candlelit cenote ritual during Yoga en Akumal Retreat">
+              <img src="assets/images/retreat-cenote-candles.webp" srcset="assets/images/retreat-cenote-candles-640w.webp 640w, assets/images/retreat-cenote-candles.webp 1185w" sizes="(max-width: 720px) 50vw, 25vw" width="1185" height="1280" alt="Sofía and retreat participants holding candles inside an Akumal cenote cavern" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c15">Candlelit Cenote Ritual</span>
             </button>
-            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-fire-ritual.jpg" aria-label="Night fire liberation ritual during Yoga en Akumal Retreat">
-              <img src="assets/images/retreat-fire-ritual.jpg" width="1280" height="847" alt="Retreat group gathered joyfully around a night fire liberation ritual in Akumal" loading="lazy" decoding="async" />
+            <button type="button" class="gallery-tile js-open-gallery" data-gallery-src="assets/images/retreat-fire-ritual.webp" aria-label="Night fire liberation ritual during Yoga en Akumal Retreat">
+              <img src="assets/images/retreat-fire-ritual.webp" srcset="assets/images/retreat-fire-ritual-640w.webp 640w, assets/images/retreat-fire-ritual.webp 1280w" sizes="(max-width: 720px) 50vw, 25vw" width="1280" height="847" alt="Retreat group gathered joyfully around a night fire liberation ritual in Akumal" loading="lazy" decoding="async" />
               <span class="gallery-tile-cap" data-i18n="gal.c16">Fire Liberation Ritual</span>
             </button>
           </div>
@@ -3034,19 +3191,23 @@
             <input type="text" id="b2bHp" name="_hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="field">
               <label for="b2bName" data-i18n="b2b.fName">Your name</label>
-              <input type="text" id="b2bName" name="name" required placeholder="Elena Morales" data-i18n-placeholder="b2b.pName" />
+              <input type="text" id="b2bName" name="name" required autocomplete="name" inputmode="text" aria-describedby="b2bNameErr" placeholder="Elena Morales" data-i18n-placeholder="b2b.pName" />
+              <p class="field-error" id="b2bNameErr" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="b2bCompany" data-i18n="b2b.fCompany">Agency, Retreat, venue, or villa name</label>
-              <input type="text" id="b2bCompany" name="company" required placeholder="Riviera Weddings / Akumal Villas" data-i18n-placeholder="b2b.pCompany" />
+              <input type="text" id="b2bCompany" name="company" required autocomplete="organization" inputmode="text" aria-describedby="b2bCompanyErr" placeholder="Riviera Weddings / Akumal Villas" data-i18n-placeholder="b2b.pCompany" />
+              <p class="field-error" id="b2bCompanyErr" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="b2bEmail" data-i18n="b2b.fEmail">Work email</label>
-              <input type="email" id="b2bEmail" name="email" required placeholder="elena@agency.com" data-i18n-placeholder="b2b.pEmail" />
+              <input type="email" id="b2bEmail" name="email" required autocomplete="email" inputmode="email" aria-describedby="b2bEmailErr" placeholder="elena@agency.com" data-i18n-placeholder="b2b.pEmail" />
+              <p class="field-error" id="b2bEmailErr" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="b2bWhatsapp" data-i18n="b2b.fWhatsapp">WhatsApp / Phone (optional)</label>
-              <input type="tel" id="b2bWhatsapp" name="whatsapp" placeholder="+52 984 123 4567" />
+              <input type="tel" id="b2bWhatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" aria-describedby="b2bWhatsappErr" placeholder="+52 984 123 4567" />
+              <p class="field-error" id="b2bWhatsappErr" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="b2bType" data-i18n="b2b.fType">Partnership type</label>
@@ -3057,6 +3218,10 @@
                 <option value="Photographer / Creative Partner" data-i18n="b2b.opt3">Photographer / Creative Partner</option>
                 <option value="Boutique Hotel / Venue" data-i18n="b2b.opt4">Boutique Hotel / Venue</option>
               </select>
+            </div>
+            <div class="field">
+              <label for="b2bNotes" data-i18n="b2b.fNotes">Project details or dates (optional)</label>
+              <textarea id="b2bNotes" name="notes" rows="3" placeholder="Tell Sofía briefly about your event, estimated dates, group size, or venue…" data-i18n-placeholder="b2b.pNotes"></textarea>
             </div>
             <button type="submit" class="btn-primary" id="b2bSubmitBtn" style="width:100%;" data-i18n="b2b.fSubmit">Send partner request</button>
             <p class="form-note" data-i18n="b2b.fNote">Delivered directly to Sofía's inbox. We send clean partner sheets without competing branding.</p>
@@ -3136,12 +3301,23 @@
               </select>
             </div>
             <div class="field">
-              <label for="b2cDate" data-i18n="b2c.fDate">Estimated date</label>
-              <input type="date" id="b2cDate" name="estimated_date" required />
+              <label for="b2cDate" data-i18n="b2c.fDate">Estimated date (optional)</label>
+              <input type="date" id="b2cDate" name="estimated_date" />
             </div>
             <div class="field">
-              <label for="b2cContact" data-i18n="b2c.fContact">Your name &amp; email (or WhatsApp)</label>
-              <input type="text" id="b2cContact" name="contact" required placeholder="Sarah &amp; Daniel · sarah@email.com" data-i18n-placeholder="b2c.pContact" />
+              <label for="b2cName" data-i18n="b2c.fName">Your name</label>
+              <input type="text" id="b2cName" name="name" required autocomplete="name" inputmode="text" aria-describedby="b2cNameErr" placeholder="Sarah &amp; Daniel" data-i18n-placeholder="b2c.pName" />
+              <p class="field-error" id="b2cNameErr" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="b2cEmail" data-i18n="b2c.fEmail">Email address</label>
+              <input type="email" id="b2cEmail" name="email" required autocomplete="email" inputmode="email" aria-describedby="b2cEmailErr" placeholder="sarah@email.com" data-i18n-placeholder="b2c.pEmail" />
+              <p class="field-error" id="b2cEmailErr" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="b2cWhatsapp" data-i18n="b2c.fWhatsapp">WhatsApp (optional)</label>
+              <input type="tel" id="b2cWhatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" aria-describedby="b2cWhatsappErr" placeholder="+1 555 234 5678" data-i18n-placeholder="b2c.pWhatsapp" />
+              <p class="field-error" id="b2cWhatsappErr" aria-live="polite"></p>
             </div>
             <button type="submit" class="btn-primary" id="b2cSubmitBtn" style="width:100%;" data-i18n="b2c.fSubmit">Request date availability</button>
             <p class="form-note" data-i18n="b2c.fNote">Sent directly to Sofía's inbox with a reply in 24 hours. Location, guest count, and altar preferences are coordinated after confirming your date.</p>
@@ -3319,9 +3495,13 @@
         'nav.sofia': 'About Sofía',
         'nav.cta': 'Check availability',
         'hero.title': 'Yoga en Akumal, Retreats & Sacred Ceremonies',
-        'hero.subtitle': 'Winter Tantra Yoga Drop-In Classes, Private In-Villa Yoga & Retreats in Akumal (Feb 6–10, 2027), plus bilingual Mayan & Symbolic Wedding Ceremonies from $400 USD across Akumal, Puerto Aventuras, and Tulum.',
+        'hero.subtitle': 'Winter Tantra Yoga & Retreats in Akumal, plus bilingual Mayan & Symbolic Ceremonies across Riviera Maya.',
         'hero.cta': 'Check date availability',
         'hero.galleryCta': 'Explore photos & videos ↓',
+        'hero.cred1': '30+ yrs Yoga en Akumal (18 with Sofía)',
+        'hero.cred2': 'Bilingual EN / ES',
+        'hero.cred3': 'Drop-In $20 USD · Ceremonies from $400 USD',
+        'hero.cred4': 'Direct reply from Sofía <24h',
         'path.label': 'Choose your pathway to explore services and availability',
         'path.b2c': 'Couples & Villa Guests',
         'path.b2b': 'Planners, Retreats & Villas',
@@ -3489,6 +3669,8 @@
         'b2b.opt2': 'Luxury Villa / Property Manager',
         'b2b.opt3': 'Photographer / Creative Partner',
         'b2b.opt4': 'Boutique Hotel / Venue',
+        'b2b.fNotes': 'Project details or dates (optional)',
+        'b2b.pNotes': 'Tell Sofía briefly about your event, estimated dates, group size, or venue…',
         'b2b.fSubmit': 'Send partner request',
         'b2b.fNote': "Delivered directly to Sofía's inbox. We send clean partner sheets without competing branding.",
         'b2c.heading': 'Request availability — reply within 24h',
@@ -3585,9 +3767,13 @@
         'simple.h2Desc': 'Living this experience is simple! Feel free to request a Videocall with Santa Sofía to meet her, ask questions, and feel completely comfortable and happy expressing your intention.',
         'simple.h3Title': '🇪🇸 🇺🇸 🇮🇹 🇧🇷 Live Translation',
         'simple.h3Desc': 'We can translate the ceremony simultaneously into English, Portuguese, or Italian (alongside Spanish) if needed, so all participants enjoy this unforgettable experience together.',
-        'b2c.fDate': 'Estimated date',
-        'b2c.fContact': 'Your name & email (or WhatsApp)',
-        'b2c.pContact': 'Sarah & Daniel · sarah@email.com',
+        'b2c.fDate': 'Estimated date (optional)',
+        'b2c.fName': 'Your name',
+        'b2c.pName': 'Sarah & Daniel',
+        'b2c.fEmail': 'Email address',
+        'b2c.pEmail': 'sarah@email.com',
+        'b2c.fWhatsapp': 'WhatsApp (optional)',
+        'b2c.pWhatsapp': '+1 555 234 5678',
         'b2c.fSubmit': 'Request date availability',
         'b2c.fNote': "Instant confirmation by email (if provided) and personal reply from Sofía within 24 hours. Location, guest count, and altar preferences are coordinated after confirming your date.",
         'footer.copy': '© 2026 Santa Sofía® · Registered Trademark (IMPI) · Akumal, Quintana Roo, Mexico',
@@ -3626,9 +3812,13 @@
         'nav.sofia': 'Sobre Sofía',
         'nav.cta': 'Consultar fechas',
         'hero.title': 'Yoga en Akumal, Retiros y Ceremonias Sagradas',
-        'hero.subtitle': 'Clases Drop-In de Tantra Yoga en invierno, Yoga Privado en Villas y Retiro Yoga en Akumal (6–10 feb 2027), además de Bodas Mayas y Simbólicas bilingües desde $400 USD en Akumal, Puerto Aventuras y Tulum.',
+        'hero.subtitle': 'Tantra Yoga de invierno y Retiros en Akumal, además de Ceremonias Mayas y Simbólicas bilingües en Riviera Maya.',
         'hero.cta': 'Consultar disponibilidad',
         'hero.galleryCta': 'Ver fotos y videos ↓',
+        'hero.cred1': '30+ años Yoga en Akumal (18 con Sofía)',
+        'hero.cred2': 'Bilingüe EN / ES',
+        'hero.cred3': 'Drop-In $20 USD · Ceremonias desde $400 USD',
+        'hero.cred4': 'Respuesta directa de Sofía <24h',
         'path.label': 'Elige tu ruta para explorar servicios y disponibilidad',
         'path.b2c': 'Parejas y Huéspedes',
         'path.b2b': 'Planners, Retiros y Villas',
@@ -3796,6 +3986,8 @@
         'b2b.opt2': 'Villa de Lujo / Property Manager',
         'b2b.opt3': 'Fotógrafo / Aliado Creativo',
         'b2b.opt4': 'Hotel Boutique / Venue',
+        'b2b.fNotes': 'Detalles del evento o fechas (opcional)',
+        'b2b.pNotes': 'Cuéntale brevemente a Sofía sobre tu evento, fechas estimadas, tamaño de grupo o venue…',
         'b2b.fSubmit': 'Enviar solicitud de alianza',
         'b2b.fNote': 'Llega directo a la bandeja de Sofía. Enviamos fichas neutras listas para compartir con tus novios o participantes.',
         'b2c.heading': 'Solicita disponibilidad — respuesta en 24 h',
@@ -3892,9 +4084,13 @@
         'simple.h2Desc': '¡Es muy sencillo vivir esta experiencia! Pide una videollamada con Santa Sofía para conocerla y hacer preguntas; lo más importante es que se sientan felices y cómodos expresando su intención.',
         'simple.h3Title': '🇪🇸 🇺🇸 🇮🇹 🇧🇷 Traducción Simultánea',
         'simple.h3Desc': 'Podemos traducir la ceremonia simultáneamente al inglés, portugués o italiano (además del español) si es necesario, para que todos los invitados disfruten juntos esta experiencia.',
-        'b2c.fDate': 'Fecha estimada',
-        'b2c.fContact': 'Tu nombre y correo (o WhatsApp)',
-        'b2c.pContact': 'Ana y Carlos · ana@correo.com',
+        'b2c.fDate': 'Fecha estimada (opcional)',
+        'b2c.fName': 'Tu nombre',
+        'b2c.pName': 'Ana y Carlos',
+        'b2c.fEmail': 'Correo electrónico',
+        'b2c.pEmail': 'ana@correo.com',
+        'b2c.fWhatsapp': 'WhatsApp (opcional)',
+        'b2c.pWhatsapp': '+52 984 123 4567',
         'b2c.fSubmit': 'Solicitar disponibilidad',
         'b2c.fNote': 'Confirmación inmediata por correo (si lo incluyes) y respuesta personal de Sofía en menos de 24 horas. La locación exacta, invitados y detalles del altar se definen tras confirmar tu fecha.',
         'footer.copy': '© 2026 Santa Sofía® · Marca Registrada (IMPI) · Akumal, Quintana Roo, México',
@@ -4021,7 +4217,8 @@
     // Interactive 3-Location Stage Switcher
     const locationStageData = {
       cenote: {
-        img: 'assets/images/location-jungle-cenote.jpg',
+        img: 'assets/images/location-jungle-cenote.webp',
+        srcset: 'assets/images/location-jungle-cenote-640w.webp 640w, assets/images/location-jungle-cenote.webp 1169w',
         alt: 'Couple standing in crystal-clear Jungle Cenote waters during a Mayan wedding ceremony with Santa Sofía',
         titleKey: 'loc.c1Title',
         descKey: 'loc.c1Desc',
@@ -4029,7 +4226,8 @@
         service: 'Jungle Cenote Ceremony'
       },
       beach: {
-        img: 'assets/images/location-caribbean-beach.jpg',
+        img: 'assets/images/location-caribbean-beach.webp',
+        srcset: 'assets/images/location-caribbean-beach-640w.webp 640w, assets/images/location-caribbean-beach.webp 1048w',
         alt: 'Santa Sofía leading a barefoot Caribbean Beach wedding ceremony with ceremonial drum and ocean waves',
         titleKey: 'loc.c2Title',
         descKey: 'loc.c2Desc',
@@ -4037,7 +4235,8 @@
         service: 'Caribbean Beach Ceremony'
       },
       cave: {
-        img: 'assets/images/location-natural-cathedral.jpg',
+        img: 'assets/images/location-natural-cathedral.webp',
+        srcset: 'assets/images/location-natural-cathedral-640w.webp 640w, assets/images/location-natural-cathedral.webp 672w',
         alt: 'Candlelit Natural Cathedral subterranean cave wedding ceremony with stalactites and sacred underground river',
         titleKey: 'loc.c3Title',
         descKey: 'loc.c3Desc',
@@ -4058,6 +4257,7 @@
         const desc = document.getElementById('locStageDesc');
         const cta = document.getElementById('locStageCta');
         img.src = cfg.img;
+        img.srcset = cfg.srcset;
         img.alt = cfg.alt;
         img.setAttribute('data-lightbox-src', cfg.img);
         if (zoomBtn) zoomBtn.setAttribute('data-gallery-src', cfg.img);
@@ -4103,6 +4303,42 @@
       header.classList.toggle('scrolled', window.scrollY > 40);
     }, { passive: true });
 
+    // Accessible mobile navigation drawer (<=960px)
+    const mobileNavToggle = document.getElementById('mobileNavToggle');
+    const mobileNav = document.getElementById('mobileNav');
+    function setMobileNavOpen(open) {
+      if (!mobileNavToggle || !mobileNav) return;
+      mobileNavToggle.setAttribute('aria-expanded', String(open));
+      mobileNavToggle.setAttribute(
+        'aria-label',
+        open
+          ? (currentLang === 'es' ? 'Cerrar menú de navegación' : 'Close navigation menu')
+          : (currentLang === 'es' ? 'Abrir menú de navegación' : 'Open navigation menu')
+      );
+      mobileNav.classList.toggle('is-open', open);
+      mobileNav.hidden = !open;
+    }
+    if (mobileNavToggle && mobileNav) {
+      mobileNavToggle.addEventListener('click', () => {
+        const isOpen = mobileNavToggle.getAttribute('aria-expanded') === 'true';
+        setMobileNavOpen(!isOpen);
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setMobileNavOpen(false));
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileNavToggle.getAttribute('aria-expanded') === 'true') {
+          setMobileNavOpen(false);
+          mobileNavToggle.focus();
+        }
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth > 960 && mobileNavToggle.getAttribute('aria-expanded') === 'true') {
+          setMobileNavOpen(false);
+        }
+      });
+    }
+
     // Toast helper
     const toastEl = document.getElementById('toast');
     let toastTimer;
@@ -4120,7 +4356,7 @@
       tabB2C.setAttribute('aria-selected', 'true');
       tabB2B.setAttribute('aria-selected', 'false');
       trackEvent('audience_tab_click', { audience: 'b2c' });
-      document.getElementById('ceremonies').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('yoga').scrollIntoView({ behavior: 'smooth' });
     });
     tabB2B.addEventListener('click', () => {
       tabB2B.setAttribute('aria-selected', 'true');
@@ -4206,6 +4442,53 @@
       return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    // Inline onBlur validation with aria-describedby & aria-invalid
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    function getFieldErrorMsg(field) {
+      const val = field.value.trim();
+      const isEs = currentLang === 'es';
+      if (field.id === 'b2cName' || field.id === 'b2bName') {
+        if (!val) return isEs ? 'Por favor escribe tu nombre.' : 'Please enter your name.';
+      }
+      if (field.id === 'b2bCompany') {
+        if (!val) return isEs ? 'Indica tu agencia, retiro, venue o villa.' : 'Please enter your agency, retreat, venue, or villa.';
+      }
+      if (field.id === 'b2cEmail' || field.id === 'b2bEmail') {
+        if (!val) return isEs ? 'Por favor escribe tu correo electrónico.' : 'Please enter your email address.';
+        if (!EMAIL_RE.test(val)) return isEs ? 'Ingresa un correo válido (ej. nombre@correo.com).' : 'Please enter a valid email (e.g. name@email.com).';
+      }
+      if (field.id === 'b2cWhatsapp' || field.id === 'b2bWhatsapp') {
+        if (val && val.replace(/\D/g, '').length < 7) {
+          return isEs ? 'Ingresa al menos 7 dígitos o déjalo vacío (es opcional).' : 'Please enter at least 7 digits or leave it blank (optional).';
+        }
+      }
+      return '';
+    }
+
+    function validateField(field) {
+      if (!field) return true;
+      const errId = field.getAttribute('aria-describedby');
+      const errEl = errId ? document.getElementById(errId) : null;
+      const msg = getFieldErrorMsg(field);
+      if (msg) {
+        field.setAttribute('aria-invalid', 'true');
+        if (errEl) errEl.textContent = msg;
+        return false;
+      }
+      field.removeAttribute('aria-invalid');
+      if (errEl) errEl.textContent = '';
+      return true;
+    }
+
+    ['b2cName', 'b2cEmail', 'b2cWhatsapp', 'b2bName', 'b2bCompany', 'b2bEmail', 'b2bWhatsapp'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('blur', () => validateField(el));
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') validateField(el);
+      });
+    });
+
     // B2C Quick Inquiry native submit + secondary WhatsApp fast-track
     document.getElementById('b2cForm').addEventListener('submit', async e => {
       e.preventDefault();
@@ -4213,13 +4496,24 @@
       const service = select.value;
       const serviceLabel = select.options[select.selectedIndex]?.textContent || service;
       const date = document.getElementById('b2cDate').value || (currentLang === 'en' ? 'Flexible dates' : 'Fechas flexibles');
-      const contact = document.getElementById('b2cContact').value.trim();
+      const nameEl = document.getElementById('b2cName');
+      const emailEl = document.getElementById('b2cEmail');
+      const waEl = document.getElementById('b2cWhatsapp');
 
-      if (!contact) {
-        showToast(currentLang === 'en' ? 'Please add your name and email or WhatsApp.' : 'Por favor agrega tu nombre y correo o WhatsApp.');
-        document.getElementById('b2cContact').focus();
+      const validName = validateField(nameEl);
+      const validEmail = validateField(emailEl);
+      const validWa = validateField(waEl);
+      if (!validName || !validEmail || !validWa) {
+        const firstBad = [nameEl, emailEl, waEl].find(el => el.getAttribute('aria-invalid') === 'true');
+        if (firstBad) firstBad.focus();
+        showToast(currentLang === 'en' ? 'Please check the highlighted fields.' : 'Por favor revisa los campos marcados.');
         return;
       }
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const whatsapp = waEl.value.trim();
+      const contact = [name, email, whatsapp].filter(Boolean).join(' · ');
 
       const btn = document.getElementById('b2cSubmitBtn');
       btn.disabled = true;
@@ -4236,15 +4530,22 @@
           leadType: 'B2C',
           service: service,
           estimatedDate: date,
+          name: name,
+          email: email,
+          whatsapp: whatsapp,
           contact: contact,
           language: currentLang.toUpperCase(),
           _hp: document.getElementById('b2cHp')?.value || ''
         },
         {
           _subject: `New Availability Request: ${service} (${date})`,
+          _replyto: email,
           Form: 'B2C Availability Inquiry',
           Experience: service,
           'Estimated Date': date,
+          Name: name,
+          Email: email,
+          WhatsApp: whatsapp || 'Not provided',
           Contact: contact,
           Language: currentLang.toUpperCase()
         }
@@ -4296,26 +4597,40 @@
     // B2B Partner Form native submit + secondary WhatsApp fast-track
     document.getElementById('b2bForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const name = document.getElementById('b2bName').value.trim();
-      const company = document.getElementById('b2bCompany').value.trim();
-      const email = document.getElementById('b2bEmail').value.trim();
-      const whatsapp = document.getElementById('b2bWhatsapp').value.trim();
-      const typeSelect = document.getElementById('b2bType');
-      const type = typeSelect.value;
+      const nameEl = document.getElementById('b2bName');
+      const companyEl = document.getElementById('b2bCompany');
+      const emailEl = document.getElementById('b2bEmail');
+      const waEl = document.getElementById('b2bWhatsapp');
+      const notesEl = document.getElementById('b2bNotes');
 
-      if (!name || !company || !email) {
-        showToast(currentLang === 'en' ? 'Please complete your name, agency/villa, and work email.' : 'Completa tu nombre, agencia/villa y correo corporativo.');
+      const validName = validateField(nameEl);
+      const validCompany = validateField(companyEl);
+      const validEmail = validateField(emailEl);
+      const validWa = validateField(waEl);
+      if (!validName || !validCompany || !validEmail || !validWa) {
+        const firstBad = [nameEl, companyEl, emailEl, waEl].find(el => el.getAttribute('aria-invalid') === 'true');
+        if (firstBad) firstBad.focus();
+        showToast(currentLang === 'en' ? 'Please check the highlighted fields.' : 'Por favor revisa los campos marcados.');
         return;
       }
+
+      const name = nameEl.value.trim();
+      const company = companyEl.value.trim();
+      const email = emailEl.value.trim();
+      const whatsapp = waEl.value.trim();
+      const notes = notesEl ? notesEl.value.trim() : '';
+      const typeSelect = document.getElementById('b2bType');
+      const type = typeSelect.value;
 
       const btn = document.getElementById('b2bSubmitBtn');
       btn.disabled = true;
       btn.textContent = currentLang === 'en' ? 'Sending request…' : 'Enviando solicitud…';
 
       const waPart = whatsapp ? ` · WhatsApp: ${whatsapp}` : '';
+      const notesPart = notes ? ` · Details: ${notes}` : '';
       const msg = currentLang === 'en'
-        ? `Hello Sofía, I am ${name} from ${company} (${type}). I just requested partner rates and availability on lasantasofia.com. Email: ${email}${waPart}`
-        : `Hola Sofía, soy ${name} de ${company} (${type}). Acabo de solicitar tarifas de aliado y disponibilidad en lasantasofia.com. Correo: ${email}${waPart}`;
+        ? `Hello Sofía, I am ${name} from ${company} (${type}). I just requested partner rates and availability on lasantasofia.com. Email: ${email}${waPart}${notesPart}`
+        : `Hola Sofía, soy ${name} de ${company} (${type}). Acabo de solicitar tarifas de aliado y disponibilidad en lasantasofia.com. Correo: ${email}${waPart}${notes ? ' · Detalles: ' + notes : ''}`;
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
       const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Partner Inquiry: ' + company)}&body=${encodeURIComponent(msg)}`;
 
@@ -4327,6 +4642,7 @@
           email: email,
           whatsapp: whatsapp,
           partnershipType: type,
+          notes: notes,
           language: currentLang.toUpperCase(),
           _hp: document.getElementById('b2bHp')?.value || ''
         },
@@ -4339,6 +4655,7 @@
           Email: email,
           WhatsApp: whatsapp || 'Not provided',
           'Partnership Type': type,
+          Notes: notes || 'Not provided',
           Language: currentLang.toUpperCase()
         }
       );
@@ -4400,23 +4717,23 @@
     const galleryItems = [
       { src: 'assets/images/hero-cenote.webp', en: 'Candlelit Mayan Wedding Ceremony inside a jungle cenote near Akumal.', es: 'Ceremonia de Boda Maya a la luz de las velas en cenote cerca de Akumal.' },
       { src: 'assets/images/altar-mayan.webp', en: 'Handcrafted floral mandala altar with marigold petals, copal incense, and candles.', es: 'Altar floral en mandala hecho a mano con pétalos de cempasúchil, copal y velas.' },
-      { src: 'assets/images/location-jungle-cenote.jpg', en: 'Open-Air Jungle Cenote — crystal-clear freshwater surrounded by nature.', es: 'Jungle Cenote al aire libre — agua dulce cristalina rodeada de selva.' },
-      { src: 'assets/images/location-caribbean-beach.jpg', en: 'Caribbean Beach Ceremony — barefoot vows with ceremonial drum by the sea.', es: 'Ceremonia en Playa del Caribe — votos descalzos con tambor ceremonial frente al mar.' },
-      { src: 'assets/images/location-natural-cathedral.jpg', en: 'Natural Cathedral Cave — ancient subterranean formations with Zero Rain Stress.', es: 'Cueva Catedral Natural — formaciones milenarias subterráneas con Zero Rain Stress.' },
-      { src: 'assets/images/location-natural-cathedral-sunbeams.jpg', en: 'Natural sunbeams illuminating an underground cenote cave near Akumal.', es: 'Rayos de luz natural iluminando un cenote subterráneo cerca de Akumal.' },
-      { src: 'assets/images/lgbt-cenote-proposal.jpg', en: 'Surprise marriage proposal celebration inside an Akumal jungle cenote.', es: 'Celebración de pedida de mano sorpresa en un cenote de selva en Akumal.' },
-      { src: 'assets/images/lgbt-brides-sofia-joy.jpg', en: 'Two brides laughing joyfully with Santa Sofía on the beach at sunset.', es: 'Dos novias riendo con Santa Sofía en la playa al atardecer.' },
-      { src: 'assets/images/lgbt-rainbow-blessing.jpg', en: 'Copal blessing under a real rainbow over the Caribbean Sea.', es: 'Bendición con copal bajo un arcoíris real frente al mar Caribe.' },
-      { src: 'assets/images/lgbt-grooms-ocean.jpg', en: 'Intimate golden-hour vows standing barefoot in the Caribbean waters.', es: 'Votos íntimos en la hora dorada con los pies en el mar Caribe.' },
-      { src: 'assets/images/lgbt-petals-celebration.jpg', en: 'Family and friends showering newlyweds with marigold petals on the beach.', es: 'Familia y amigos celebrando a los recién casados con pétalos de cempasúchil.' },
-      { src: 'assets/images/pet-friendly-xola.jpg', en: '100% Pet Friendly — Xola leaping joyfully on the beach as ring-bearer.', es: '100% Pet Friendly — Xola saltando feliz en la playa como portadora de los anillos.' },
+      { src: 'assets/images/location-jungle-cenote.webp', en: 'Open-Air Jungle Cenote — crystal-clear freshwater surrounded by nature.', es: 'Jungle Cenote al aire libre — agua dulce cristalina rodeada de selva.' },
+      { src: 'assets/images/location-caribbean-beach.webp', en: 'Caribbean Beach Ceremony — barefoot vows with ceremonial drum by the sea.', es: 'Ceremonia en Playa del Caribe — votos descalzos con tambor ceremonial frente al mar.' },
+      { src: 'assets/images/location-natural-cathedral.webp', en: 'Natural Cathedral Cave — ancient subterranean formations with Zero Rain Stress.', es: 'Cueva Catedral Natural — formaciones milenarias subterráneas con Zero Rain Stress.' },
+      { src: 'assets/images/location-natural-cathedral-sunbeams.webp', en: 'Natural sunbeams illuminating an underground cenote cave near Akumal.', es: 'Rayos de luz natural iluminando un cenote subterráneo cerca de Akumal.' },
+      { src: 'assets/images/lgbt-cenote-proposal.webp', en: 'Surprise marriage proposal celebration inside an Akumal jungle cenote.', es: 'Celebración de pedida de mano sorpresa en un cenote de selva en Akumal.' },
+      { src: 'assets/images/lgbt-brides-sofia-joy.webp', en: 'Two brides laughing joyfully with Santa Sofía on the beach at sunset.', es: 'Dos novias riendo con Santa Sofía en la playa al atardecer.' },
+      { src: 'assets/images/lgbt-rainbow-blessing.webp', en: 'Copal blessing under a real rainbow over the Caribbean Sea.', es: 'Bendición con copal bajo un arcoíris real frente al mar Caribe.' },
+      { src: 'assets/images/lgbt-grooms-ocean.webp', en: 'Intimate golden-hour vows standing barefoot in the Caribbean waters.', es: 'Votos íntimos en la hora dorada con los pies en el mar Caribe.' },
+      { src: 'assets/images/lgbt-petals-celebration.webp', en: 'Family and friends showering newlyweds with marigold petals on the beach.', es: 'Familia y amigos celebrando a los recién casados con pétalos de cempasúchil.' },
+      { src: 'assets/images/pet-friendly-xola.webp', en: '100% Pet Friendly — Xola leaping joyfully on the beach as ring-bearer.', es: '100% Pet Friendly — Xola saltando feliz en la playa como portadora de los anillos.' },
       { src: 'assets/images/yoga-palapa.webp', en: 'Yoga en Akumal — beachfront palapa sanctuary at Hotel Las Casitas Akumal.', es: 'Yoga en Akumal — palapa frente al mar en Hotel Las Casitas Akumal.' },
       { src: 'assets/images/yoga-sunrise.webp', en: 'Sunrise Tantra Yoga along Akumal Bay with mats and props included.', es: 'Tantra Yoga al amanecer en Bahía de Akumal con tapetes y props incluidos.' },
       { src: 'assets/images/yoga-villa.webp', en: 'Private in-villa Yoga Session on an oceanfront terrace in Akumal.', es: 'Sesión privada de Yoga en terraza frente al mar en una villa de Akumal.' },
-      { src: 'assets/images/retreat-sofia-beach-teaching.jpg', en: 'Santa Sofía guiding an oceanfront Tantra Yoga & reflection circle during the Akumal Retreat.', es: 'Santa Sofía guiando un círculo de Tantra Yoga y reflexión frente al mar durante el Retiro en Akumal.' },
-      { src: 'assets/images/retreat-beach-journaling.jpg', en: 'Yoga en Akumal Retreat participants journaling on mats along the Caribbean beach.', es: 'Participantes del Retiro Yoga en Akumal en sesión de journaling frente al mar Caribe.' },
-      { src: 'assets/images/retreat-cenote-candles.jpg', en: 'Candlelit cenote ritual with Sofía and retreat guests in Akumal.', es: 'Ritual con velas dentro de un cenote con Sofía y participantes del retiro en Akumal.' },
-      { src: 'assets/images/retreat-fire-ritual.jpg', en: 'Night fire liberation & manifestation ritual during Yoga en Akumal Retreat.', es: 'Ritual nocturno de fuego de liberación y manifestación en el Retiro Yoga en Akumal.' }
+      { src: 'assets/images/retreat-sofia-beach-teaching.webp', en: 'Santa Sofía guiding an oceanfront Tantra Yoga & reflection circle during the Akumal Retreat.', es: 'Santa Sofía guiando un círculo de Tantra Yoga y reflexión frente al mar durante el Retiro en Akumal.' },
+      { src: 'assets/images/retreat-beach-journaling.webp', en: 'Yoga en Akumal Retreat participants journaling on mats along the Caribbean beach.', es: 'Participantes del Retiro Yoga en Akumal en sesión de journaling frente al mar Caribe.' },
+      { src: 'assets/images/retreat-cenote-candles.webp', en: 'Candlelit cenote ritual with Sofía and retreat guests in Akumal.', es: 'Ritual con velas dentro de un cenote con Sofía y participantes del retiro en Akumal.' },
+      { src: 'assets/images/retreat-fire-ritual.webp', en: 'Night fire liberation & manifestation ritual during Yoga en Akumal Retreat.', es: 'Ritual nocturno de fuego de liberación y manifestación en el Retiro Yoga en Akumal.' }
     ];
 
     const lightboxEl = document.getElementById('photoLightbox');

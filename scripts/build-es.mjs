@@ -77,11 +77,15 @@ out = out.replace(
   `<meta name="twitter:description" content="${escapeAttr(esDesc)}" />`
 );
 
-// 3. Rewrite relative asset & favicon paths for /es/ subdirectory
+// 3. Rewrite relative asset & favicon paths for /es/ subdirectory (including srcset & JS arrays)
 out = out
-  .replace(/(href|src|poster)="assets\//g, '$1="../assets/')
+  .replace(/(href|src|poster|data-lightbox-src|data-gallery-src)="assets\//g, '$1="../assets/')
+  .replace(/srcset="([^"]+)"/g, (full, val) => `srcset="${val.replace(/(?<!\.\.\/)assets\//g, '../assets/')}"`)
   .replace(/(href)="(favicon[^"]+|apple-touch-icon\.png)"/g, '$1="../$2"')
-  .replace(/'assets\/images\//g, "'../assets/images/");
+  .replace(/(?<!https:\/\/lasantasofia\.com\/)(?<!\.\.\/)assets\/images\//g, '../assets/images/')
+  .replace('aria-label="Open navigation menu"', 'aria-label="Abrir menú de navegación"')
+  .replace('aria-label="Mobile navigation"', 'aria-label="Navegación móvil"')
+  .replace('aria-label="Key highlights"', 'aria-label="Puntos clave"');
 
 // 4. Update language toggle aria-current defaults & pre-render Spanish WhatsApp hrefs
 out = out
