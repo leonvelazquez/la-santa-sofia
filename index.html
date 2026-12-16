@@ -22,6 +22,21 @@
   <link rel="alternate" hreflang="es" href="https://lasantasofia.com/es/" />
   <link rel="alternate" hreflang="x-default" href="https://lasantasofia.com/" />
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://lasantasofia.com/llms.txt" />
+  <script>
+    // Consolidate legacy ?lang=es -> /es/ and /es/?lang=en -> / before analytics or body render
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      var params = new URLSearchParams(window.location.search);
+      var qLang = params.get('lang');
+      var isEs = window.location.pathname.indexOf('/es') === 0;
+      if ((qLang === 'es' && !isEs) || (qLang === 'en' && isEs)) {
+        params.delete('lang');
+        var qs = params.toString();
+        var target = (qLang === 'es' ? '/es/' : '/') + (qs ? '?' + qs : '') + (window.location.hash || '');
+        window.location.replace(target);
+      }
+    })();
+  </script>
   <link rel="preload" as="image" href="assets/images/hero-cenote.webp" fetchpriority="high" />
 
   <!-- Open Graph / WhatsApp / Social Link Preview -->
@@ -3476,19 +3491,23 @@
     function gtag() { window.dataLayer.push(arguments); }
 
     const ANALYTICS_DEBUG = (function resolveAnalyticsDebug() {
+      const params = new URLSearchParams(window.location.search);
+      const flag = params.get('debug_analytics');
+      const utmSource = (params.get('utm_source') || '').trim();
+      const isQaSource = /^(qa($|[_-])|test[_-])/i.test(utmSource);
+      const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
       try {
-        const flag = new URLSearchParams(window.location.search).get('debug_analytics');
-        if (flag === '1') {
-          sessionStorage.setItem('lss_debug_analytics', '1');
-          return true;
-        }
         if (flag === '0') {
           sessionStorage.removeItem('lss_debug_analytics');
           return false;
         }
+        if (flag === '1' || isQaSource || isLocalHost) {
+          sessionStorage.setItem('lss_debug_analytics', '1');
+          return true;
+        }
         return sessionStorage.getItem('lss_debug_analytics') === '1';
       } catch (_) {
-        return new URLSearchParams(window.location.search).get('debug_analytics') === '1';
+        return flag === '1' || isQaSource || isLocalHost;
       }
     })();
 
@@ -3515,7 +3534,12 @@
         document.head.appendChild(script);
         gtag('js', new Date());
         const gaConfig = { anonymize_ip: true };
-        if (ANALYTICS_DEBUG) gaConfig.debug_mode = true;
+        if (ANALYTICS_DEBUG) {
+          // Aplicar globalmente antes de config para que page_view y Enhanced Measurement queden excluidos por Developer + Internal Traffic
+          gtag('set', { debug_mode: true, traffic_type: 'internal' });
+          gaConfig.debug_mode = true;
+          gaConfig.traffic_type = 'internal';
+        }
         gtag('config', gaId, gaConfig);
       }
 
@@ -3543,7 +3567,10 @@
         ...params,
         page_language: typeof currentLang === 'string' ? currentLang : 'en'
       };
-      if (ANALYTICS_DEBUG) payload.debug_mode = true;
+      if (ANALYTICS_DEBUG) {
+        payload.debug_mode = true;
+        payload.traffic_type = 'internal';
+      }
       if (SITE_CONFIG.ga4MeasurementId) {
         gtag('event', eventName, payload);
       } else {
@@ -4953,9 +4980,18 @@
     ];
 
     document.querySelectorAll('.faq-item').forEach((item, idx) => {
+      let userTriggered = false;
+      const summary = item.querySelector('summary');
+      if (summary) {
+        summary.addEventListener('click', () => { userTriggered = true; });
+        summary.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') userTriggered = true;
+        });
+      }
       item.addEventListener('toggle', () => {
+        if (!userTriggered) return;
+        userTriggered = false;
         if (item.open) {
-          const summary = item.querySelector('summary');
           const fallbackTopic = summary ? summary.textContent.trim().slice(0, 80) : `Q${idx + 1}`;
           trackEvent('faq_expand', {
             faq_index: idx + 1,
