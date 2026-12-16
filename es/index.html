@@ -334,7 +334,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg-page: #F7F5F0;
@@ -2945,8 +2947,8 @@
           <div class="films-grid">
             <figure class="film-card">
               <div class="film-frame">
-                <video controls playsinline preload="metadata" poster="../assets/videos/ceremony-altar-cenote-poster.jpg" data-video-name="ceremony_altar_cenote" aria-label="Sofía opening a candlelit Mayan cenote ceremony with copal incense and live harp">
-                  <source src="../assets/videos/ceremony-altar-cenote.mp4#t=0.1" type="video/mp4" />
+                <video controls playsinline preload="none" poster="../assets/videos/ceremony-altar-cenote-poster.jpg" data-video-name="ceremony_altar_cenote" aria-label="Sofía opening a candlelit Mayan cenote ceremony with copal incense and live harp">
+                  <source src="../assets/videos/ceremony-altar-cenote.mp4" type="video/mp4" />
                 </video>
               </div>
               <figcaption>
@@ -2957,8 +2959,8 @@
 
             <figure class="film-card">
               <div class="film-frame">
-                <video controls playsinline preload="metadata" poster="../assets/videos/ceremony-officiating-en-poster.jpg" data-video-name="ceremony_officiating_en" aria-label="Sofía officiating a Mayan wedding ceremony in English inside an Akumal cenote">
-                  <source src="../assets/videos/ceremony-officiating-en.mp4#t=0.1" type="video/mp4" />
+                <video controls playsinline preload="none" poster="../assets/videos/ceremony-officiating-en-poster.jpg" data-video-name="ceremony_officiating_en" aria-label="Sofía officiating a Mayan wedding ceremony in English inside an Akumal cenote">
+                  <source src="../assets/videos/ceremony-officiating-en.mp4" type="video/mp4" />
                 </video>
               </div>
               <figcaption>
@@ -2969,8 +2971,8 @@
 
             <figure class="film-card">
               <div class="film-frame">
-                <video controls playsinline preload="metadata" poster="../assets/videos/ceremony-blessing-drum-poster.jpg" data-video-name="ceremony_blessing_drum" aria-label="Sofía leading the ceremonial shawl and drum blessing for the couple">
-                  <source src="../assets/videos/ceremony-blessing-drum.mp4#t=0.1" type="video/mp4" />
+                <video controls playsinline preload="none" poster="../assets/videos/ceremony-blessing-drum-poster.jpg" data-video-name="ceremony_blessing_drum" aria-label="Sofía leading the ceremonial shawl and drum blessing for the couple">
+                  <source src="../assets/videos/ceremony-blessing-drum.mp4" type="video/mp4" />
                 </video>
               </div>
               <figcaption>
