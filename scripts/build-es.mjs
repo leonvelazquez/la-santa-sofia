@@ -69,6 +69,10 @@ out = out.replace(
   `<meta property="og:description" content="${escapeAttr(esDesc)}" />`
 );
 out = out.replace(
+  /<meta property="og:image:alt" content="[^"]*" \/>/,
+  '<meta property="og:image:alt" content="Ceremonia Maya a la luz de las velas en un cenote de Akumal — Santa Sofía®" />'
+);
+out = out.replace(
   /<meta name="twitter:title" content="[^"]*" \/>/,
   `<meta name="twitter:title" content="${escapeAttr(esTitle)}" />`
 );
@@ -85,7 +89,9 @@ out = out
   .replace(/(?<!https:\/\/lasantasofia\.com\/)(?<!\.\.\/)assets\/images\//g, '../assets/images/')
   .replace('aria-label="Open navigation menu"', 'aria-label="Abrir menú de navegación"')
   .replace('aria-label="Mobile navigation"', 'aria-label="Navegación móvil"')
-  .replace('aria-label="Key highlights"', 'aria-label="Puntos clave"');
+  .replace('aria-label="Key highlights"', 'aria-label="Puntos clave"')
+  .replace(/src="\.\.\/assets\/videos\/([^"]+)\.en\.vtt" default/g, 'src="../assets/videos/$1.en.vtt"')
+  .replace(/src="\.\.\/assets\/videos\/([^"]+)\.es\.vtt" \/>/g, 'src="../assets/videos/$1.es.vtt" default />');
 
 // 4. Update language toggle aria-current defaults & pre-render Spanish WhatsApp hrefs
 out = out
@@ -156,15 +162,116 @@ const esFaqMainEntity = [
   }
 ];
 
+// 4c. Faithful Spanish localization of Person, LocalBusiness, OfferCatalog & VideoObject nodes
+const esOfferCatalog = {
+  '@type': 'OfferCatalog',
+  name: 'Ceremonias, Retiros y Yoga en Akumal',
+  itemListElement: [
+    {
+      '@type': 'Offer',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        minPrice: '400',
+        priceCurrency: 'USD'
+      },
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Ceremonias de Boda Maya y Simbólica',
+        serviceType: 'Oficiante de Bodas y Ceremonia Maya',
+        description:
+          'Bodas destino íntimas, renovación de votos y Bendiciones Mayas bilingües (ES/EN) de 30–45 minutos desde $400 USD (anticipo del 30–50% para apartar; renta de venue aparte). En el Centro Ceremonial de Santa Sofía (Cenote + Playa en Bahía de Akumal), Cueva Catedral Natural, cenotes de selva cerca de Akumal o tu venue en Akumal, Puerto Aventuras y Tulum.'
+      }
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Pedidas de Mano Sorpresa en Cenote y Playa',
+        serviceType: 'Ritual de Bendición para Pedida de Mano',
+        description:
+          'Ritual privado de 20–30 minutos con planeación discreta previa junto a fotógrafos y decoradores locales, incluyendo altar floral y velas.'
+      }
+    },
+    {
+      '@type': 'Offer',
+      price: '20',
+      priceCurrency: 'USD',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Clases Abiertas (Drop-In) de Tantra Yoga en Invierno — Yoga en Akumal',
+        serviceType: 'Clase de Yoga Drop-In',
+        description:
+          'Clases abiertas de Tantra Yoga en temporada de invierno todos los lunes, miércoles y viernes a las 8:00 AM (noviembre a marzo) en Yoga en Akumal, dentro de Hotel Las Casitas Akumal. Sin reservación. $20 USD o $350 MXN por clase con tapetes, bloques y props incluidos.'
+      }
+    },
+    {
+      '@type': 'Offer',
+      price: '65',
+      priceCurrency: 'USD',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Sesiones Privadas de Yoga y Retiros para Mujeres en Akumal',
+        serviceType: 'Instrucción Privada de Yoga a Domicilio y Facilitación de Retiros',
+        description:
+          'Sesiones privadas todo el año de 60 o 90 minutos en tu villa o casa en Akumal: $65 USD/clase (1–2 participantes), $25 USD/persona (3–10 participantes), $20 USD/persona (10+ yoguis). Niños menores de 12 años gratis. Adaptadas para Retiros de Mujeres (Yoga + Ceremonias), vacaciones, cumpleaños, despedidas de soltera, familias, parejas pre-boda y grupos de boda.'
+      }
+    },
+    {
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: 'Retiro Anual Yoga en Akumal (6 al 10 de febrero de 2027)',
+        serviceType: 'Retiro de Yoga',
+        description:
+          'Retiro anual abierto Yoga en Akumal con Santa Sofía (6 al 10 de febrero de 2027, cupo máximo 18 personas). Elige tu propio hospedaje y alimentos (con orientación local de Sofía) e inscríbete al retiro completo o a clases y talleres individuales vía WhatsApp. Incluye Tantra Hatha Yoga multinivel, Mudras, Mantras, Ecstatic Dance, Rituales, Respiración, Meditación y Journaling.'
+      }
+    }
+  ]
+};
+
+const esVideosByUrl = {
+  'https://lasantasofia.com/assets/videos/ceremony-altar-cenote.mp4': {
+    name: 'Altar Sagrado y apertura con copal — Ceremonia Maya en cenote de Akumal',
+    description:
+      'Sofía abriendo una Ceremonia Maya a la luz de las velas en un cenote de Akumal con altar floral en mandala hecho a mano, incienso de copal y arpa en vivo.',
+    inLanguage: 'es'
+  },
+  'https://lasantasofia.com/assets/videos/ceremony-officiating-en.mp4': {
+    name: 'Guía bilingüe de Boda Maya en inglés y español — Santa Sofía',
+    description:
+      'Sofía oficiando una Ceremonia de Boda Maya bilingüe dentro de un cenote en Akumal con arpa en vivo.',
+    inLanguage: 'es'
+  },
+  'https://lasantasofia.com/assets/videos/ceremony-blessing-drum.mp4': {
+    name: 'Abrazo ancestral con rebozo y Bendición con tambor ceremonial — Santa Sofía',
+    description:
+      'Sofía guiando el abrazo con rebozo sagrado y la bendición con tambor ceremonial dentro de un cenote en Akumal.',
+    inLanguage: 'es'
+  }
+};
+
 out = out.replace(
   /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
   (full, openTag, jsonText, closeTag) => {
     const graph = JSON.parse(jsonText);
-    const faqNode = (graph['@graph'] || []).find((n) => n['@type'] === 'FAQPage');
-    if (faqNode) {
-      faqNode['@id'] = 'https://lasantasofia.com/es/#faq';
-      faqNode.inLanguage = 'es';
-      faqNode.mainEntity = esFaqMainEntity;
+    for (const node of graph['@graph'] || []) {
+      const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      if (types.includes('Person')) {
+        node.jobTitle = 'Oficiante de Bodas Mayas y Simbólicas e Instructora de Tantra Yoga';
+      }
+      if (types.includes('LocalBusiness')) {
+        node.description =
+          'Ceremonias Mayas Sagradas y Simbólicas bilingües (español e inglés) en el Centro Ceremonial de Santa Sofía (Cenote + Playa en Bahía de Akumal), con cobertura en Akumal, Puerto Aventuras y Tulum, Retiros para Mujeres y Yoga en Akumal (santuario de Tantra Yoga con más de 30 años).';
+        node.hasOfferCatalog = esOfferCatalog;
+      }
+      if (types.includes('FAQPage')) {
+        node['@id'] = 'https://lasantasofia.com/es/#faq';
+        node.inLanguage = 'es';
+        node.mainEntity = esFaqMainEntity;
+      }
+      if (types.includes('VideoObject') && esVideosByUrl[node.contentUrl]) {
+        Object.assign(node, esVideosByUrl[node.contentUrl]);
+      }
     }
     return `${openTag}\n${JSON.stringify(graph, null, 2)}\n  ${closeTag}`;
   }

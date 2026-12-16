@@ -324,6 +324,47 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font-family: inherit; }
 
+    /* WCAG 2.2 AA: Skip link, global focus-visible & scroll-margin-top (2.4.11) */
+    .skip-link {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 200;
+      padding: 0.75rem 1.1rem;
+      background: var(--bg-deep-2);
+      color: var(--ink-on-dark);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      transform: translateY(-200%);
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .skip-link:focus-visible {
+      transform: translateY(0);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-crimson);
+      outline-offset: 3px;
+    }
+
+    .site-header:not(.scrolled) :focus-visible,
+    .hero :focus-visible,
+    .bliss-quote-banner :focus-visible,
+    .b2b-section :focus-visible,
+    .lightbox-backdrop :focus-visible,
+    .btn-primary:focus-visible {
+      outline-color: var(--accent-gold);
+    }
+
+    section[id],
+    article[id],
+    div[id] {
+      scroll-margin-top: 88px;
+    }
+
     .container {
       width: 100%;
       max-width: var(--max-w);
@@ -431,12 +472,15 @@
       border: 0;
       background: transparent;
       color: inherit;
+      min-width: 44px;
+      min-height: 44px;
       padding: 0.35rem 0.65rem;
       font-size: 0.875rem;
       font-weight: 500;
       line-height: 1.2;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       text-decoration: none;
       cursor: pointer;
       transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
@@ -1326,11 +1370,17 @@
       background: transparent;
       border: 1px solid var(--hairline);
       color: var(--ink-primary);
-      width: 36px;
-      height: 36px;
+      min-width: 44px;
+      min-height: 44px;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
       border-radius: var(--radius);
       cursor: pointer;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       line-height: 1;
     }
 
@@ -2489,6 +2539,7 @@
   </style>
 </head>
 <body>
+  <a href="#top" class="skip-link" data-i18n="a11y.skip">Skip to main content</a>
 
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
@@ -3040,6 +3091,8 @@
               <div class="film-frame">
                 <video controls playsinline preload="none" poster="assets/videos/ceremony-altar-cenote-poster.jpg" data-video-name="ceremony_altar_cenote" aria-label="Sofía opening a candlelit Mayan cenote ceremony with copal incense and live harp">
                   <source src="assets/videos/ceremony-altar-cenote.mp4" type="video/mp4" />
+                  <track kind="captions" srclang="en" label="English" src="assets/videos/ceremony-altar-cenote.en.vtt" default />
+                  <track kind="captions" srclang="es" label="Español" src="assets/videos/ceremony-altar-cenote.es.vtt" />
                 </video>
               </div>
               <figcaption>
@@ -3052,6 +3105,8 @@
               <div class="film-frame">
                 <video controls playsinline preload="none" poster="assets/videos/ceremony-officiating-en-poster.jpg" data-video-name="ceremony_officiating_en" aria-label="Sofía officiating a Mayan wedding ceremony in English inside an Akumal cenote">
                   <source src="assets/videos/ceremony-officiating-en.mp4" type="video/mp4" />
+                  <track kind="captions" srclang="en" label="English" src="assets/videos/ceremony-officiating-en.en.vtt" default />
+                  <track kind="captions" srclang="es" label="Español" src="assets/videos/ceremony-officiating-en.es.vtt" />
                 </video>
               </div>
               <figcaption>
@@ -3064,6 +3119,8 @@
               <div class="film-frame">
                 <video controls playsinline preload="none" poster="assets/videos/ceremony-blessing-drum-poster.jpg" data-video-name="ceremony_blessing_drum" aria-label="Sofía leading the ceremonial shawl and drum blessing for the couple">
                   <source src="assets/videos/ceremony-blessing-drum.mp4" type="video/mp4" />
+                  <track kind="captions" srclang="en" label="English" src="assets/videos/ceremony-blessing-drum.en.vtt" default />
+                  <track kind="captions" srclang="es" label="Español" src="assets/videos/ceremony-blessing-drum.es.vtt" />
                 </video>
               </div>
               <figcaption>
@@ -3404,7 +3461,8 @@
       contactEmail: 'sofia@lasantasofia.com',
       fallbackEmail: 'santasofiayoga@gmail.com', // Correo activo de Sofía (respaldo si falta webhook)
       crmWebhookUrl: 'https://script.google.com/macros/s/AKfycbz4aSV3yWEjtS7APP4RsTqzauADY9mtlrjS3NGiIXpoK-fTfBjCt55P4UTBetexCMdASg/exec',
-      ga4MeasurementId: 'G-6X8WXBF554'
+      ga4MeasurementId: 'G-6X8WXBF554',
+      clarityProjectId: '' // Pegar aquí el Project ID de Microsoft Clarity para activar grabaciones/heatmaps
     };
 
     const WA_NUMBER = SITE_CONFIG.waNumber;
@@ -3450,15 +3508,26 @@
 
       // Cargar GA4 automáticamente si ga4MeasurementId está configurado
       const gaId = (SITE_CONFIG.ga4MeasurementId || '').trim();
-      if (!gaId) return;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
-      document.head.appendChild(script);
-      gtag('js', new Date());
-      const gaConfig = { anonymize_ip: true };
-      if (ANALYTICS_DEBUG) gaConfig.debug_mode = true;
-      gtag('config', gaId, gaConfig);
+      if (gaId) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+        document.head.appendChild(script);
+        gtag('js', new Date());
+        const gaConfig = { anonymize_ip: true };
+        if (ANALYTICS_DEBUG) gaConfig.debug_mode = true;
+        gtag('config', gaId, gaConfig);
+      }
+
+      // Cargar Microsoft Clarity automáticamente si clarityProjectId está configurado (y no en QA debug)
+      const clarityId = (SITE_CONFIG.clarityProjectId || '').trim();
+      if (clarityId && !ANALYTICS_DEBUG) {
+        (function(c, l, a, r, i, t, y) {
+          c[a] = c[a] || function() { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + encodeURIComponent(i);
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarityId);
+      }
     })();
 
     function getStoredUtm() {
@@ -3487,6 +3556,7 @@
 
     const copy = {
       en: {
+        'a11y.skip': 'Skip to main content',
         'meta.title': 'Santa Sofía® | Yoga en Akumal, Retreats & Sacred Mayan Ceremonies',
         'nav.ceremonies': 'Ceremonies',
         'nav.yoga': 'Yoga en Akumal',
@@ -3804,6 +3874,7 @@
         'faq.a6': "The next Yoga en Akumal Retreat with Santa Sofía takes place February 6–10, 2027 in Akumal (max 18 participants). It is an open retreat: no mandatory lodging or meal package, and you can join the full retreat or individual workshops and classes by registering directly with Sofía via WhatsApp. Wedding planners, Women's Retreat hosts, and villa managers can also inquire for private sessions and ceremonies."
       },
       es: {
+        'a11y.skip': 'Saltar al contenido principal',
         'meta.title': 'Santa Sofía® | Yoga en Akumal, Retiros y Ceremonias Mayas Sagradas',
         'nav.ceremonies': 'Ceremonias',
         'nav.yoga': 'Yoga en Akumal',
@@ -4702,17 +4773,47 @@
       confirm.classList.add('visible');
     });
 
-    // Partner Dossier Modal
+    // Partner Dossier Modal (with WCAG 2.2 focus trap & focus return)
+    const FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    function trapFocusIn(container, e) {
+      if (e.key !== 'Tab') return;
+      const focusables = Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
     const modal = document.getElementById('dossierModal');
-    document.getElementById('openDossierBtn').addEventListener('click', () => {
+    let dossierLastFocus = null;
+    function openDossierModal() {
+      dossierLastFocus = document.activeElement;
       modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
       trackEvent('dossier_open');
-    });
+      document.getElementById('closeDossierBtn')?.focus();
+    }
+    function closeDossierModal() {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      if (dossierLastFocus && typeof dossierLastFocus.focus === 'function') {
+        dossierLastFocus.focus();
+      }
+      dossierLastFocus = null;
+    }
+    document.getElementById('openDossierBtn').addEventListener('click', openDossierModal);
     document.getElementById('printDossierBtn')?.addEventListener('click', () => {
       trackEvent('dossier_print');
     });
-    document.getElementById('closeDossierBtn').addEventListener('click', () => modal.classList.remove('open'));
-    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+    document.getElementById('closeDossierBtn').addEventListener('click', closeDossierModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeDossierModal(); });
     // Full-Screen Photo Lightbox (15 approved photos from assets/images/)
     const galleryItems = [
       { src: 'assets/images/hero-cenote.webp', en: 'Candlelit Mayan Wedding Ceremony inside a jungle cenote near Akumal.', es: 'Ceremonia de Boda Maya a la luz de las velas en cenote cerca de Akumal.' },
@@ -4752,19 +4853,26 @@
       lightboxCounter.textContent = `${lightboxIdx + 1} / ${galleryItems.length}`;
     }
 
+    let lightboxLastFocus = null;
     function openLightboxBySrc(src) {
+      lightboxLastFocus = document.activeElement;
       const targetFile = String(src || '').split('/').pop();
       const found = galleryItems.findIndex(item => item.src.split('/').pop() === targetFile);
       renderLightbox(found >= 0 ? found : 0);
       lightboxEl.classList.add('open');
       document.body.style.overflow = 'hidden';
       trackEvent('gallery_lightbox_open', { photo: targetFile || 'first' });
+      document.getElementById('lightboxClose')?.focus();
     }
 
     function closeLightbox() {
       if (!lightboxEl.classList.contains('open')) return;
       lightboxEl.classList.remove('open');
       document.body.style.overflow = '';
+      if (lightboxLastFocus && typeof lightboxLastFocus.focus === 'function') {
+        lightboxLastFocus.focus();
+      }
+      lightboxLastFocus = null;
     }
 
     document.addEventListener('click', e => {
@@ -4792,12 +4900,31 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        modal.classList.remove('open');
+        closeDossierModal();
         closeLightbox();
+      } else if (modal.classList.contains('open')) {
+        trapFocusIn(modal, e);
       } else if (lightboxEl.classList.contains('open')) {
+        trapFocusIn(lightboxEl, e);
         if (e.key === 'ArrowLeft') renderLightbox(lightboxIdx - 1);
         else if (e.key === 'ArrowRight') renderLightbox(lightboxIdx + 1);
       }
+    });
+
+    // Evento GA4 form_start en primer foco de #b2cForm y #b2bForm (1 vez por sesión/carga)
+    [
+      { id: 'b2cForm', leadType: 'B2C' },
+      { id: 'b2bForm', leadType: 'B2B' }
+    ].forEach(({ id, leadType }) => {
+      const formEl = document.getElementById(id);
+      if (!formEl) return;
+      let started = false;
+      formEl.addEventListener('focusin', e => {
+        if (started) return;
+        if (!e.target || !e.target.matches('input, select, textarea')) return;
+        started = true;
+        trackEvent('form_start', { form_id: id, lead_type: leadType });
+      });
     });
 
     // Seguimiento global delegado de clics en WhatsApp, Correo y FAQ
