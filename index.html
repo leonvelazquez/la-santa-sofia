@@ -1516,6 +1516,72 @@
       display: block;
     }
 
+    .film-play-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      background: linear-gradient(180deg, rgba(16, 26, 26, 0.14) 0%, rgba(16, 26, 26, 0.34) 100%);
+      border: 0;
+      padding: 1rem;
+      cursor: pointer;
+      color: #FFFFFF;
+      transition: opacity 180ms ease, background-color 180ms ease;
+    }
+
+    .film-play-overlay:hover,
+    .film-play-overlay:focus-visible {
+      background: linear-gradient(180deg, rgba(16, 26, 26, 0.24) 0%, rgba(16, 26, 26, 0.48) 100%);
+    }
+
+    .film-play-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(16, 26, 26, 0.76);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+
+    .film-play-overlay:hover .film-play-circle,
+    .film-play-overlay:focus-visible .film-play-circle {
+      transform: scale(1.06);
+      background: var(--accent-crimson);
+    }
+
+    .film-play-pill {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(16, 26, 26, 0.78);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .film-frame.is-playing .film-play-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .film-play-overlay,
+      .film-play-circle {
+        transition: none;
+      }
+    }
+
     .film-card figcaption {
       font-size: var(--text-sm);
       color: var(--ink-secondary);
@@ -1754,6 +1820,35 @@
       font-size: 0.85rem;
       font-style: italic;
       margin: 0;
+      color: var(--ink-secondary);
+    }
+
+    .way-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .way-action-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--bg-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    .way-action-link:hover {
+      color: var(--accent-crimson);
+    }
+
+    .way-action-link.is-muted {
+      font-weight: 500;
       color: var(--ink-secondary);
     }
 
@@ -2579,7 +2674,7 @@
           <a id="langEn" href="/" hreflang="en" aria-current="page">EN</a>
           <a id="langEs" href="/es/" hreflang="es">ES</a>
         </div>
-        <a href="#inquire" class="btn-primary header-cta" data-i18n="nav.cta">Check availability</a>
+        <a href="#inquire" class="btn-primary header-cta" data-cta-loc="header_availability" data-i18n="nav.cta">Check availability</a>
         <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu">
           <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -2615,7 +2710,7 @@
         <h1 data-i18n="hero.title">Yoga en Akumal, Retreats &amp; Sacred Ceremonies</h1>
         <p data-i18n="hero.subtitle">Winter Tantra Yoga &amp; Retreats in Akumal, plus bilingual Mayan &amp; Symbolic Ceremonies across Riviera Maya.</p>
         <div class="hero-actions">
-          <a href="#inquire" class="btn-primary" data-i18n="hero.cta">Check date availability</a>
+          <a href="#inquire" class="btn-primary" data-cta-loc="hero_availability" data-i18n="hero.cta">Check date availability</a>
           <a href="#gallery" class="btn-ghost-hero" data-i18n="hero.galleryCta">Explore photos &amp; videos ↓</a>
         </div>
         <ul class="hero-credibility" aria-label="Key highlights">
@@ -2688,6 +2783,10 @@
               </ul>
             </div>
             <p class="way-note" data-i18n="yoga.w1Note">Everyone is welcome to drop in — no reservation required.</p>
+            <div class="way-actions">
+              <a href="https://maps.google.com/?q=Hotel+Las+Casitas+Akumal,+Carr.+Cancun+Tulum+KM+104,+Akumal,+Quintana+Roo" target="_blank" rel="noopener" class="way-action-link" data-directions-loc="yoga_dropin" data-i18n="yoga.w1Maps">Open Akumal location in Google Maps →</a>
+              <a id="dropInWaLink" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20plan%20to%20join%20a%20Morning%20Drop-In%20Yoga%20class%20at%20Yoga%20en%20Akumal." data-wa-loc="yoga_dropin" target="_blank" rel="noopener" class="way-action-link is-muted" data-i18n="yoga.w1Wa">Ask Sofía on WhatsApp</a>
+            </div>
           </div>
 
           <div class="yoga-way-card featured-retreat" id="retreat-2027">
@@ -2702,7 +2801,7 @@
                 <li data-i18n-html="yoga.w2Info"><strong>Inner Practice:</strong> Exchange of Philosophies, Ideas &amp; Emotions · Breathwork, Meditation &amp; Journaling</li>
               </ul>
             </div>
-            <a href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20see%20the%20full%20program%20and%20register%20for%20the%20Yoga%20en%20Akumal%20Retreat%20(Feb%206%E2%80%9310%2C%202027)." data-wa-loc="retreat_card" target="_blank" rel="noopener" class="btn-light" data-i18n="yoga.w2Cta">Register &amp; request program on WhatsApp</a>
+            <a id="retreatWaLink" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20see%20the%20full%20program%20and%20register%20for%20the%20Yoga%20en%20Akumal%20Retreat%20(Feb%206%E2%80%9310%2C%202027)." data-wa-loc="retreat_card" target="_blank" rel="noopener" class="btn-light" data-i18n="yoga.w2Cta">Feb 6–10, 2027 · Max 18 spots — Reserve on WhatsApp</a>
           </div>
 
           <div class="yoga-way-card">
@@ -3111,6 +3210,12 @@
                   <track kind="captions" srclang="en" label="English" src="assets/videos/ceremony-altar-cenote.en.vtt" default />
                   <track kind="captions" srclang="es" label="Español" src="assets/videos/ceremony-altar-cenote.es.vtt" />
                 </video>
+                <button type="button" class="film-play-overlay" aria-label="Play altar and copal opening video with audio">
+                  <span class="film-play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                  </span>
+                  <span class="film-play-pill">0:11 · Audio</span>
+                </button>
               </div>
               <figcaption>
                 <strong data-i18n="films.v1Title">Sacred altar &amp; copal opening</strong>
@@ -3125,6 +3230,12 @@
                   <track kind="captions" srclang="en" label="English" src="assets/videos/ceremony-officiating-en.en.vtt" default />
                   <track kind="captions" srclang="es" label="Español" src="assets/videos/ceremony-officiating-en.es.vtt" />
                 </video>
+                <button type="button" class="film-play-overlay" aria-label="Play bilingual ceremony video with audio">
+                  <span class="film-play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                  </span>
+                  <span class="film-play-pill">0:19 · Audio</span>
+                </button>
               </div>
               <figcaption>
                 <strong data-i18n="films.v2Title">Bilingual guidance in English &amp; Spanish</strong>
@@ -3139,6 +3250,12 @@
                   <track kind="captions" srclang="en" label="English" src="assets/videos/ceremony-blessing-drum.en.vtt" default />
                   <track kind="captions" srclang="es" label="Español" src="assets/videos/ceremony-blessing-drum.es.vtt" />
                 </video>
+                <button type="button" class="film-play-overlay" aria-label="Play rebozo and drum blessing video with audio">
+                  <span class="film-play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8,5 19,12 8,19"></polygon></svg>
+                  </span>
+                  <span class="film-play-pill">0:16 · Audio</span>
+                </button>
               </div>
               <figcaption>
                 <strong data-i18n="films.v3Title">Ancestral union &amp; drum Blessing</strong>
@@ -3362,16 +3479,11 @@
             <div class="field">
               <label for="b2cService" data-i18n="b2c.fService">Experience</label>
               <select id="b2cService" name="experience">
-                <option value="Private Yoga Session (Akumal)" data-i18n="b2c.opt3">Private Yoga Session (Akumal)</option>
-                <option value="Yoga en Akumal Retreat (Feb 6–10, 2027)" data-i18n="b2c.opt6">Yoga en Akumal Retreat (Feb 6–10, 2027)</option>
-                <option value="Women's Retreat — Yoga & Ceremonies" data-i18n="b2c.opt5">Women's Retreat — Yoga &amp; Ceremonies</option>
-                <option value="Mayan / Symbolic Wedding" data-i18n="b2c.opt1">Mayan / Symbolic Wedding (from $400 USD)</option>
-                <option value="LGBT+ Wedding / Symbolic Ceremony" data-i18n="b2c.opt7">LGBT+ Wedding / Symbolic Ceremony</option>
-                <option value="Jungle Cenote Ceremony" data-i18n="b2c.opt8">Jungle Cenote Ceremony</option>
-                <option value="Caribbean Beach Ceremony" data-i18n="b2c.opt9">Caribbean Beach Ceremony</option>
-                <option value="Natural Cathedral Cave Ceremony" data-i18n="b2c.opt10">Natural Cathedral Cave Ceremony (Zero Rain Stress)</option>
-                <option value="Ceremony at Santa Sofía Ceremonial Center (Akumal Bay)" data-i18n="b2c.opt4">Ceremony at Santa Sofía Ceremonial Center (Akumal Bay)</option>
-                <option value="Surprise Marriage Proposal" data-i18n="b2c.opt2">Surprise Marriage Proposal</option>
+                <option value="Drop-In Yoga (Akumal)" data-i18n="b2c.optDropIn">Drop-In Yoga · Mon/Wed/Fri 8 AM ($20 USD)</option>
+                <option value="Private Yoga Session (Akumal)" data-i18n="b2c.opt3">Private In-Villa Yoga &amp; Women's Retreats</option>
+                <option value="Yoga en Akumal Retreat (Feb 6–10, 2027)" data-i18n="b2c.opt6">Yoga en Akumal Retreat (Feb 6–10, 2027 · Max 18)</option>
+                <option value="Mayan / Symbolic Wedding" data-i18n="b2c.opt1">Mayan &amp; Symbolic Wedding (from $400 USD)</option>
+                <option value="Surprise Marriage Proposal" data-i18n="b2c.opt2">Surprise Marriage Proposal / Custom Ritual</option>
               </select>
             </div>
             <div class="field">
@@ -3426,7 +3538,7 @@
   <!-- Mobile Sticky Bar -->
   <div class="mobile-sticky" aria-label="Quick contact actions">
     <a id="mobileWaLink" data-wa-loc="mobile_sticky" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20check%20availability%20in%20Akumal." target="_blank" rel="noopener" class="btn-primary" data-i18n="mobile.wa">WhatsApp Sofía</a>
-    <a href="#inquire" class="btn-deep" data-i18n="mobile.quote">Check dates</a>
+    <a href="#inquire" class="btn-deep" data-cta-loc="mobile_sticky_dates" data-i18n="mobile.quote">Check dates</a>
   </div>
 
   <!-- Printable 1-Page Partner Dossier Modal -->
@@ -3660,6 +3772,8 @@
         'yoga.w1Where': '<strong>Where:</strong> Yoga en Akumal, inside Hotel Las Casitas Akumal',
         'yoga.w1Cost': '<strong>Drop-in cost:</strong> $20 USD or $350 MXN per Class (mats, blocks &amp; props included)',
         'yoga.w1Note': 'Everyone is welcome to drop in — no reservation required.',
+        'yoga.w1Maps': 'Open Akumal location in Google Maps →',
+        'yoga.w1Wa': 'Ask Sofía on WhatsApp',
         'yoga.w2Tag': '02 · Annual Open Retreat · Max 18 Guests',
         'yoga.w2Title': 'Yoga en Akumal Retreat · Feb 6–10, 2027',
         'yoga.w2Desc': 'An open-format retreat in Akumal: no mandatory lodging or meal package — stay wherever fits your budget and style (Sofía gladly guides you to local options). Join the full retreat (most guests do) or attend only the workshops and classes you choose (~30% pick à la carte).',
@@ -3667,7 +3781,7 @@
         'yoga.w2Place': '<strong>You can expect:</strong> Multilevel Tantra Hatha Yoga · Power of Mudras, Mantras &amp; Ecstatic Dance',
         'yoga.w2Spots': '<strong>Rituals &amp; Exploration:</strong> Liberation, Purification, Expansion &amp; Manifestation Rituals · Experimental Dynamics, Histrionism &amp; Storytelling',
         'yoga.w2Info': '<strong>Inner Practice:</strong> Exchange of Philosophies, Ideas &amp; Emotions · Breathwork, Meditation &amp; Journaling',
-        'yoga.w2Cta': 'Register & request program on WhatsApp',
+        'yoga.w2Cta': 'Feb 6–10, 2027 · Max 18 spots — Reserve on WhatsApp',
         'yoga.w3Tag': '03 · Available Year-Round',
         'yoga.w3Title': 'Private Yoga Sessions in Akumal',
         'yoga.w3Desc': 'Tailored 60 or 90-minute private Sessions brought directly to your villa, beachfront home, or terrace — all year round.',
@@ -3784,16 +3898,11 @@
         'b2c.emailLabel': 'Email:',
         'b2c.waLabel': 'Direct WhatsApp:',
         'b2c.fService': 'Experience',
-        'b2c.opt1': 'Mayan / Symbolic Wedding (from $400 USD)',
-        'b2c.opt4': 'Ceremony at Santa Sofía Ceremonial Center (Akumal Bay)',
-        'b2c.opt2': 'Surprise Marriage Proposal',
-        'b2c.opt3': 'Private Yoga Session (Akumal)',
-        'b2c.opt5': "Women's Retreat — Yoga & Ceremonies",
-        'b2c.opt6': 'Yoga en Akumal Retreat (Feb 6–10, 2027)',
-        'b2c.opt7': 'LGBT+ Wedding / Symbolic Ceremony',
-        'b2c.opt8': 'Jungle Cenote Ceremony',
-        'b2c.opt9': 'Caribbean Beach Ceremony',
-        'b2c.opt10': 'Natural Cathedral Cave Ceremony (Zero Rain Stress)',
+        'b2c.optDropIn': 'Drop-In Yoga · Mon/Wed/Fri 8 AM ($20 USD)',
+        'b2c.opt1': 'Mayan & Symbolic Wedding (from $400 USD)',
+        'b2c.opt2': 'Surprise Marriage Proposal / Custom Ritual',
+        'b2c.opt3': "Private In-Villa Yoga & Women's Retreats",
+        'b2c.opt6': 'Yoga en Akumal Retreat (Feb 6–10, 2027 · Max 18)',
         'loc.heading': 'Compare the 3 Ceremony Location Settings',
         'loc.intro': 'Every couple has a different natural element that calls to their heart. Compare our three signature ceremony environments—each offering complete privacy and an effortless, joyful experience.',
         'loc.specSetting': 'Setting',
@@ -3978,6 +4087,8 @@
         'yoga.w1Where': '<strong>Lugar:</strong> Yoga en Akumal, dentro del Hotel Las Casitas Akumal',
         'yoga.w1Cost': '<strong>Costo por Clase:</strong> $20 USD o $350 MXN por persona (incluye tapete, bloques y props)',
         'yoga.w1Note': 'Todos son bienvenidos — no necesitas reservar con anticipación.',
+        'yoga.w1Maps': 'Abrir ubicación en Google Maps →',
+        'yoga.w1Wa': 'Preguntar a Sofía por WhatsApp',
         'yoga.w2Tag': '02 · Retiro Anual Abierto · Cupo máx. 18 personas',
         'yoga.w2Title': 'Retiro Yoga en Akumal · 6 al 10 de Feb 2027',
         'yoga.w2Desc': 'Es un retiro abierto sin pago forzoso de hospedaje ni alimentos: cada participante es libre de alojarse donde guste (Sofía te orienta según tu presupuesto). Puedes tomar el retiro completo (la mayoría lo hace) o asistir solo a los workshops y clases que elijas (~30% elige esta opción).',
@@ -3985,7 +4096,7 @@
         'yoga.w2Place': '<strong>Qué puedes esperar:</strong> Tantra Hatha Yoga multinivel · Poder de Mudras, Mantras y Ecstatic Dance',
         'yoga.w2Spots': '<strong>Rituales y dinámicas:</strong> Rituales de Liberación, Purificación, Expansión y Manifestación · Dinámicas experimentales, histrionismo, narrativa y mito',
         'yoga.w2Info': '<strong>Práctica interior:</strong> Intercambio de filosofías, ideas y emociones · Técnicas de respiración, meditación y journaling',
-        'yoga.w2Cta': 'Consultar programa e inscribirme por WhatsApp',
+        'yoga.w2Cta': '6–10 feb 2027 · Máx. 18 lugares — Reservar por WhatsApp',
         'yoga.w3Tag': '03 · Disponible Todo el Año',
         'yoga.w3Title': 'Sesiones privadas de Yoga en Akumal',
         'yoga.w3Desc': 'Clases privadas a medida de 60 o 90 minutos llevadas directamente hasta tu villa, casa de vacaciones o terraza en Akumal durante todo el año.',
@@ -4102,16 +4213,11 @@
         'b2c.emailLabel': 'Correo:',
         'b2c.waLabel': 'WhatsApp directo:',
         'b2c.fService': 'Experiencia',
+        'b2c.optDropIn': 'Clases Drop-In de Yoga · Lun/Mié/Vie 8 AM ($20 USD / $350 MXN)',
         'b2c.opt1': 'Boda Maya / Simbólica (desde $400 USD)',
-        'b2c.opt4': 'Ceremonia en el Centro Ceremonial Santa Sofía (Bahía de Akumal)',
-        'b2c.opt2': 'Pedida de Mano Sorpresa',
-        'b2c.opt3': 'Sesión de Yoga Privada (Akumal)',
-        'b2c.opt5': 'Retiro para Mujeres — Yoga y Ceremonias',
-        'b2c.opt6': 'Retiro Yoga en Akumal (6–10 Feb 2027)',
-        'b2c.opt7': 'Boda LGBT+ / Ceremonia Simbólica',
-        'b2c.opt8': 'Ceremonia en Jungle Cenote',
-        'b2c.opt9': 'Ceremonia en Playa del Caribe (Caribbean Beach)',
-        'b2c.opt10': 'Ceremonia en Catedral Natural (Cueva · Zero Rain Stress)',
+        'b2c.opt2': 'Pedida de Mano Sorpresa / Ritual a medida',
+        'b2c.opt3': 'Yoga Privado en Villas y Retiros de Mujeres',
+        'b2c.opt6': 'Retiro Yoga en Akumal (6–10 Feb 2027 · Máx. 18)',
         'loc.heading': 'Comparativo de las 3 Opciones de Locación',
         'loc.intro': 'Cada pareja conecta con un elemento distinto de la naturaleza. Compara nuestros tres escenarios ceremoniales—todos con privacidad absoluta y una experiencia sencilla llena de gozo.',
         'loc.specSetting': 'Escenario',
@@ -4271,6 +4377,20 @@
           ? 'Hello Sofía, I am a wedding planner / villa manager interested in partnering.'
           : 'Hola Sofía, soy wedding planner / administrador de villa y me gustaría conocer tarifas de aliado.';
         dossierWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+      }
+      const dropInWa = document.getElementById('dropInWaLink');
+      if (dropInWa) {
+        const txt = lang === 'en'
+          ? 'Hello Sofía, I plan to join a Morning Drop-In Yoga class at Yoga en Akumal.'
+          : 'Hola Sofía, quiero asistir a una clase Drop-In de Yoga en Akumal.';
+        dropInWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+      }
+      const retreatWa = document.getElementById('retreatWaLink');
+      if (retreatWa) {
+        const txt = lang === 'en'
+          ? 'Hello Sofía, I would like to see the full program and register for the Yoga en Akumal Retreat (Feb 6–10, 2027).'
+          : 'Hola Sofía, quiero consultar el programa e inscribirme al Retiro Yoga en Akumal (6–10 feb 2027).';
+        retreatWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
       }
 
       if (persist) {
@@ -4467,12 +4587,27 @@
     });
 
     // Per-service direct CTA prefill + immediate UI feedback
+    const SERVICE_OPTION_MAP = {
+      'Drop-In Yoga (Akumal)': 'Drop-In Yoga (Akumal)',
+      'Private Yoga Session (Akumal)': 'Private Yoga Session (Akumal)',
+      "Women's Retreat — Yoga & Ceremonies": 'Private Yoga Session (Akumal)',
+      'Yoga en Akumal Retreat (Feb 6–10, 2027)': 'Yoga en Akumal Retreat (Feb 6–10, 2027)',
+      'Mayan / Symbolic Wedding': 'Mayan / Symbolic Wedding',
+      'LGBT+ Wedding / Symbolic Ceremony': 'Mayan / Symbolic Wedding',
+      'Jungle Cenote Ceremony': 'Mayan / Symbolic Wedding',
+      'Caribbean Beach Ceremony': 'Mayan / Symbolic Wedding',
+      'Natural Cathedral Cave Ceremony': 'Mayan / Symbolic Wedding',
+      'Ceremony at Santa Sofía Ceremonial Center (Akumal Bay)': 'Mayan / Symbolic Wedding',
+      'Surprise Marriage Proposal': 'Surprise Marriage Proposal'
+    };
     document.querySelectorAll('.js-select-service').forEach(btn => {
       btn.addEventListener('click', () => {
         const svc = btn.getAttribute('data-service');
         trackEvent('service_cta_click', { service: svc });
         const select = document.getElementById('b2cService');
-        select.value = svc;
+        const mappedSvc = SERVICE_OPTION_MAP[svc] || 'Mayan / Symbolic Wedding';
+        select.value = mappedSvc;
+        if (!select.value) select.selectedIndex = 0;
         const selectedLabel = select.options[select.selectedIndex]?.textContent || svc;
         const original = btn.textContent;
         btn.textContent = currentLang === 'en' ? '✓ Selected below' : '✓ Seleccionado abajo';
@@ -4957,12 +5092,19 @@
       });
     });
 
-    // Seguimiento global delegado de clics en WhatsApp, Correo y FAQ
+    // Seguimiento global delegado de clics en WhatsApp, Correo, Direcciones, CTAs y FAQ
     document.addEventListener('click', e => {
       const link = e.target.closest('a[href]');
       if (!link) return;
       const href = link.getAttribute('href') || '';
-      if (href.includes('wa.me')) {
+      const ctaLoc = link.getAttribute('data-cta-loc');
+      const dirLoc = link.getAttribute('data-directions-loc');
+      if (ctaLoc) {
+        trackEvent('service_cta_click', { service: ctaLoc });
+      }
+      if (dirLoc) {
+        trackEvent('directions_click', { click_location: dirLoc });
+      } else if (href.includes('wa.me')) {
         trackEvent('whatsapp_click', {
           click_location: link.getAttribute('data-wa-loc') || 'other'
         });
@@ -5004,14 +5146,30 @@
       });
     });
 
-    // Seguimiento de reproducción de videos reales de ceremonia
-    document.querySelectorAll('video[data-video-name]').forEach(vid => {
+    // Seguimiento de reproducción de videos reales de ceremonia + botón visual Play
+    document.querySelectorAll('.film-frame').forEach(frame => {
+      const vid = frame.querySelector('video[data-video-name]');
+      const overlayBtn = frame.querySelector('.film-play-overlay');
+      if (!vid) return;
       let tracked = false;
-      vid.addEventListener('play', () => {
-        if (tracked) return;
-        tracked = true;
-        trackEvent('video_play', { video_name: vid.getAttribute('data-video-name') });
-      });
+      const markPlaying = () => {
+        frame.classList.add('is-playing');
+        if (!tracked) {
+          tracked = true;
+          trackEvent('video_play', { video_name: vid.getAttribute('data-video-name') });
+        }
+      };
+      if (overlayBtn) {
+        overlayBtn.addEventListener('click', () => {
+          markPlaying();
+          const playPromise = vid.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => { frame.classList.remove('is-playing'); });
+          }
+        });
+      }
+      vid.addEventListener('play', markPlaying);
+      vid.addEventListener('ended', () => { frame.classList.remove('is-playing'); });
     });
   </script>
 </body>

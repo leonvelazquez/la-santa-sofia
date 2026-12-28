@@ -90,6 +90,9 @@ out = out
   .replace('aria-label="Open navigation menu"', 'aria-label="Abrir menú de navegación"')
   .replace('aria-label="Mobile navigation"', 'aria-label="Navegación móvil"')
   .replace('aria-label="Key highlights"', 'aria-label="Puntos clave"')
+  .replace('aria-label="Play altar and copal opening video with audio"', 'aria-label="Reproducir video de apertura del altar y copal con audio"')
+  .replace('aria-label="Play bilingual ceremony video with audio"', 'aria-label="Reproducir video de ceremonia bilingüe con audio"')
+  .replace('aria-label="Play rebozo and drum blessing video with audio"', 'aria-label="Reproducir video de bendición con rebozo y tambor con audio"')
   .replace(/src="\.\.\/assets\/videos\/([^"]+)\.en\.vtt" default/g, 'src="../assets/videos/$1.en.vtt"')
   .replace(/src="\.\.\/assets\/videos\/([^"]+)\.es\.vtt" \/>/g, 'src="../assets/videos/$1.es.vtt" default />');
 
@@ -108,6 +111,10 @@ out = out
   .replaceAll(
     'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20see%20the%20full%20program%20and%20register%20for%20the%20Yoga%20en%20Akumal%20Retreat%20(Feb%206%E2%80%9310%2C%202027).',
     'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20quiero%20consultar%20el%20programa%20e%20inscribirme%20al%20Retiro%20Yoga%20en%20Akumal%20(6%E2%80%9310%20feb%202027).'
+  )
+  .replaceAll(
+    'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20plan%20to%20join%20a%20Morning%20Drop-In%20Yoga%20class%20at%20Yoga%20en%20Akumal.',
+    'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20quiero%20asistir%20a%20una%20clase%20Drop-In%20de%20Yoga%20en%20Akumal.'
   );
 
 // 4b. Faithful Spanish translation of the 6 FAQPage JSON-LD entries (no rewriting)
