@@ -119,6 +119,10 @@ out = out
   .replaceAll(
     'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20read%20your%20FAQs%20and%20have%20a%20quick%20question%20about%20availability%20in%20Akumal.',
     'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20le%C3%AD%20las%20preguntas%20frecuentes%20y%20tengo%20una%20duda%20sobre%20disponibilidad%20en%20Akumal.'
+  )
+  .replaceAll(
+    'https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20would%20like%20to%20request%20a%20videocall%20to%20meet%20you%20and%20ask%20about%20our%20ceremony.',
+    'https://wa.me/529848762652?text=Hola%20Sof%C3%ADa%2C%20me%20gustar%C3%ADa%20pedir%20una%20videollamada%20para%20conocerte%20y%20resolver%20dudas%20sobre%20nuestra%20ceremonia.'
   );
 
 // 4b. Faithful Spanish translation of the 6 FAQPage JSON-LD entries (no rewriting)
