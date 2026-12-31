@@ -1325,6 +1325,32 @@
       max-width: 68ch;
     }
 
+    .faq-wa-bridge {
+      max-width: 820px;
+      margin-top: 2rem;
+      padding: 1.35rem 1.5rem;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      background: var(--bg-canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    .faq-wa-bridge p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--bg-deep);
+      font-weight: 500;
+    }
+
+    .faq-wa-bridge .btn-deep {
+      min-height: 44px;
+      white-space: nowrap;
+    }
+
     /* Visual gallery pair in Yoga section */
     .sunrise-strip {
       display: grid;
@@ -1750,6 +1776,18 @@
       background: var(--bg-deep);
       color: var(--ink-on-dark);
       border-color: var(--bg-deep);
+      cursor: pointer;
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .yoga-way-card.featured-retreat:hover {
+      border-color: var(--accent-gold);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .yoga-way-card.featured-retreat {
+        transition: none;
+      }
     }
 
     .yoga-way-card.featured-retreat h3,
@@ -3455,6 +3493,10 @@
             <p data-i18n="faq.a6">The next Yoga en Akumal Retreat with Santa Sofía takes place February 6–10, 2027 in Akumal (max 18 participants). It is an open retreat: no mandatory lodging or meal package, and you can join the full retreat or individual workshops and classes by registering directly with Sofía via WhatsApp. Wedding planners, Women's Retreat hosts, and villa managers can also inquire for private sessions and ceremonies.</p>
           </details>
         </div>
+        <div class="faq-wa-bridge">
+          <p data-i18n="faq.waPrompt">Still have a quick question about dates, pricing, or your villa?</p>
+          <a id="faqWaLink" href="https://wa.me/529848762652?text=Hello%20Sof%C3%ADa%2C%20I%20read%20your%20FAQs%20and%20have%20a%20quick%20question%20about%20availability%20in%20Akumal." data-wa-loc="faq_section" target="_blank" rel="noopener" class="btn-deep" data-i18n="faq.waCta">Message Sofía on WhatsApp →</a>
+        </div>
       </div>
     </section>
 
@@ -4010,7 +4052,9 @@
         'faq.q5': 'Can our Ceremony be translated into English, Portuguese, or Italian?',
         'faq.a5': 'Yes! In addition to Spanish, we can translate the ceremony simultaneously into English, Portuguese, or Italian if necessary, so all international guests and family members enjoy this unforgettable experience together.',
         'faq.q6': 'When is the next Yoga en Akumal Retreat, and how do planner or Retreat partnerships work?',
-        'faq.a6': "The next Yoga en Akumal Retreat with Santa Sofía takes place February 6–10, 2027 in Akumal (max 18 participants). It is an open retreat: no mandatory lodging or meal package, and you can join the full retreat or individual workshops and classes by registering directly with Sofía via WhatsApp. Wedding planners, Women's Retreat hosts, and villa managers can also inquire for private sessions and ceremonies."
+        'faq.a6': "The next Yoga en Akumal Retreat with Santa Sofía takes place February 6–10, 2027 in Akumal (max 18 participants). It is an open retreat: no mandatory lodging or meal package, and you can join the full retreat or individual workshops and classes by registering directly with Sofía via WhatsApp. Wedding planners, Women's Retreat hosts, and villa managers can also inquire for private sessions and ceremonies.",
+        'faq.waPrompt': 'Still have a quick question about dates, pricing, or your villa?',
+        'faq.waCta': 'Message Sofía on WhatsApp →'
       },
       es: {
         'a11y.skip': 'Saltar al contenido principal',
@@ -4325,7 +4369,9 @@
         'faq.q5': '¿Pueden traducir nuestra Ceremonia al inglés, portugués o italiano?',
         'faq.a5': '¡Sí! Además del español, podemos traducir la ceremonia simultáneamente al inglés, portugués o italiano si es necesario, para que todos los participantes disfruten juntos esta experiencia inolvidable.',
         'faq.q6': '¿Cuándo es el próximo Retiro de Yoga en Akumal y cómo funcionan las alianzas?',
-        'faq.a6': 'El próximo Retiro Yoga en Akumal con Santa Sofía se celebrará del 6 al 10 de febrero de 2027 (cupo máximo 18 personas). Es un retiro abierto sin pago forzoso de hospedaje ni alimentos, con libertad de tomar el retiro completo o clases y talleres individuales registrándote directamente con Sofía por WhatsApp. Planners, anfitriones de Retiros y administradores de villas también pueden consultar para sesiones privadas y ceremonias.'
+        'faq.a6': 'El próximo Retiro Yoga en Akumal con Santa Sofía se celebrará del 6 al 10 de febrero de 2027 (cupo máximo 18 personas). Es un retiro abierto sin pago forzoso de hospedaje ni alimentos, con libertad de tomar el retiro completo o clases y talleres individuales registrándote directamente con Sofía por WhatsApp. Planners, anfitriones de Retiros y administradores de villas también pueden consultar para sesiones privadas y ceremonias.',
+        'faq.waPrompt': '¿Te quedó alguna duda sobre fechas, tarifas o tu villa?',
+        'faq.waCta': 'Escribir a Sofía por WhatsApp →'
       }
     };
 
@@ -4391,6 +4437,13 @@
           ? 'Hello Sofía, I would like to see the full program and register for the Yoga en Akumal Retreat (Feb 6–10, 2027).'
           : 'Hola Sofía, quiero consultar el programa e inscribirme al Retiro Yoga en Akumal (6–10 feb 2027).';
         retreatWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
+      }
+      const faqWa = document.getElementById('faqWaLink');
+      if (faqWa) {
+        const txt = lang === 'en'
+          ? 'Hello Sofía, I read your FAQs and have a quick question about availability in Akumal.'
+          : 'Hola Sofía, leí las preguntas frecuentes y tengo una duda sobre disponibilidad en Akumal.';
+        faqWa.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}`;
       }
 
       if (persist) {
@@ -4617,6 +4670,27 @@
         setTimeout(() => document.getElementById('b2cDate').focus(), 450);
       });
     });
+
+    // Make the Retreat Feb 2027 card surface interactive (fixes mobile dead taps)
+    const retreatCard = document.getElementById('retreat-2027');
+    if (retreatCard) {
+      retreatCard.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        const sel = window.getSelection ? String(window.getSelection()).trim() : '';
+        if (sel) return;
+        const retreatSvc = 'Yoga en Akumal Retreat (Feb 6–10, 2027)';
+        trackEvent('service_cta_click', { service: retreatSvc, click_location: 'retreat_card_surface' });
+        const select = document.getElementById('b2cService');
+        if (select) {
+          select.value = SERVICE_OPTION_MAP[retreatSvc] || retreatSvc;
+          if (!select.value) select.selectedIndex = 0;
+          const selectedLabel = select.options[select.selectedIndex]?.textContent || retreatSvc;
+          showToast(currentLang === 'en' ? `Prefilled: ${selectedLabel}` : `Prellenado: ${selectedLabel}`);
+        }
+        document.getElementById('inquire').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => document.getElementById('b2cDate')?.focus(), 450);
+      });
+    }
 
     // Envío principal a Google Apps Script (CRM Contactos + correo a santasofiayoga@gmail.com)
     // con respaldo automático a FormSubmit si aún no se pega crmWebhookUrl.
