@@ -7,14 +7,25 @@
   <meta name="theme-color" content="#163F40" />
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="canonical" href="https://lasantasofia.com/design-system.html" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Santa Sofía®" />
+  <meta property="og:url" content="https://lasantasofia.com/design-system.html" />
   <meta property="og:title" content="Santa Sofía® | Brand Identity &amp; Design System" />
   <meta property="og:description" content="Vector Sri Yantra &amp; Lotus logo system, Akumal color tokens, typography, and partner applications." />
-  <meta property="og:image" content="https://leonvelazquez.github.io/la-santa-sofia/assets/images/og-preview.jpg" />
+  <meta property="og:image" content="https://lasantasofia.com/assets/images/og-preview.jpg?v=2" />
+  <meta property="og:image:secure_url" content="https://lasantasofia.com/assets/images/og-preview.jpg?v=2" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Candlelit Mayan Ceremony in an Akumal cenote — Santa Sofía®" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Santa Sofía® | Brand Identity &amp; Design System" />
+  <meta name="twitter:description" content="Vector Sri Yantra &amp; Lotus logo system, Akumal color tokens, typography, and partner applications." />
+  <meta name="twitter:image" content="https://lasantasofia.com/assets/images/og-preview.jpg?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -22,10 +33,13 @@
     :root {
       --bg-page: #F7F5F0;
       --bg-surface: #EFECE4;
+      --bg-card: #FFFFFF;
       --bg-deep: #163F40;
       --bg-deep-2: #102F30;
       --ink-primary: #142222;
       --ink-secondary: #435555;
+      --ink-on-dark: #F7F5F0;
+      --ink-on-dark-muted: #CBD6D4;
       --accent-crimson: #B52B25;
       --accent-gold: #D49A2A;
       --hairline: rgba(22, 63, 64, 0.14);
@@ -79,25 +93,25 @@
       border: 1px solid var(--hairline);
       border-radius: 4px;
       padding: 2rem;
-      background: #FFFFFF;
+      background: var(--bg-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1.25rem;
     }
-    .logo-tile.dark { background: var(--bg-deep); color: #F7F5F0; border-color: var(--bg-deep); }
-    .logo-tile.dark .tile-meta { color: #CBD6D4; }
+    .logo-tile.dark { background: var(--bg-deep); color: var(--ink-on-dark); border-color: var(--bg-deep); }
+    .logo-tile.dark .tile-meta { color: var(--ink-on-dark-muted); }
     .logo-tile img { max-height: 140px; width: auto; max-width: 100%; margin: 0 auto; object-fit: contain; }
     .tile-meta { font-size: 0.875rem; color: var(--ink-secondary); display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(128,128,128,0.2); padding-top: 0.75rem; }
     .swatch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-    .swatch { border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; background: #fff; }
+    .swatch { border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; background: var(--bg-card); }
     .swatch-color { height: 112px; }
     .swatch-info { padding: 1rem; font-size: 0.875rem; }
     .swatch-info strong { display: block; color: var(--ink-primary); margin-bottom: 0.25rem; }
     .swatch-info span { display: block; color: var(--ink-secondary); }
     .type-sample { border-top: 1px solid var(--hairline); padding: 1.25rem 0; display: grid; grid-template-columns: 220px 1fr; gap: 1.5rem; align-items: baseline; }
     .app-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
-    .app-card { border: 1px solid var(--hairline); border-radius: 4px; padding: 1.25rem; background: #fff; }
+    .app-card { border: 1px solid var(--hairline); border-radius: 4px; padding: 1.25rem; background: var(--bg-card); }
     .app-card img { width: 100%; height: auto; border-radius: 4px; display: block; }
     @media (max-width: 768px) {
       .type-sample, .app-grid { grid-template-columns: 1fr; }
@@ -151,7 +165,7 @@
 
     <section>
       <h2>Color Tokens (Extracted from Real Assets)</h2>
-      <p>Every text-on-background pairing exceeds WCAG 2.2 AA (4.5:1) for direct sunlight mobile readability in Akumal.</p>
+      <p>Every text-on-background pairing exceeds WCAG 2.2 AA (4.5:1) for direct sunlight mobile readability in Akumal. Machine-readable W3C DTCG 2025.10 tokens: <a href="assets/design-tokens.tokens.json" style="color:var(--bg-deep); font-weight:600; text-decoration:underline;">assets/design-tokens.tokens.json</a>.</p>
       <div class="swatch-grid">
         <div class="swatch">
           <div class="swatch-color" style="background:#163F40;"></div>

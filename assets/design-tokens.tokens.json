@@ -1,0 +1,84 @@
+{
+  "$description": "Santa Sofía® Design Tokens — W3C DTCG 2025.10 format. Single source of truth for primitive, semantic, and component tokens.",
+  "color": {
+    "$type": "color",
+    "primitive": {
+      "limestone": { "$value": { "colorSpace": "srgb", "components": [0.969, 0.961, 0.941], "hex": "#F7F5F0" } },
+      "sand": { "$value": { "colorSpace": "srgb", "components": [0.937, 0.925, 0.894], "hex": "#EFECE4" } },
+      "white": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#FFFFFF" } },
+      "cenote-teal": { "$value": { "colorSpace": "srgb", "components": [0.086, 0.247, 0.251], "hex": "#163F40" } },
+      "cenote-deep": { "$value": { "colorSpace": "srgb", "components": [0.063, 0.184, 0.188], "hex": "#102F30" } },
+      "obsidian": { "$value": { "colorSpace": "srgb", "components": [0.078, 0.133, 0.133], "hex": "#142222" } },
+      "slate": { "$value": { "colorSpace": "srgb", "components": [0.263, 0.333, 0.333], "hex": "#435555" } },
+      "mist": { "$value": { "colorSpace": "srgb", "components": [0.796, 0.839, 0.831], "hex": "#CBD6D4" } },
+      "crimson": { "$value": { "colorSpace": "srgb", "components": [0.71, 0.169, 0.145], "hex": "#B52B25" } },
+      "crimson-deep": { "$value": { "colorSpace": "srgb", "components": [0.588, 0.125, 0.106], "hex": "#96201B" } },
+      "gold": { "$value": { "colorSpace": "srgb", "components": [0.831, 0.604, 0.165], "hex": "#D49A2A" } },
+      "coral-light": { "$value": { "colorSpace": "srgb", "components": [1, 0.706, 0.659], "hex": "#FFB4A8" } },
+      "coral-tint": { "$value": { "colorSpace": "srgb", "components": [1, 0.82, 0.788], "hex": "#FFD1C9" } }
+    },
+    "semantic": {
+      "bg": {
+        "page": { "$value": "{color.primitive.limestone}" },
+        "surface": { "$value": "{color.primitive.sand}" },
+        "card": { "$value": "{color.primitive.white}" },
+        "deep": { "$value": "{color.primitive.cenote-teal}" },
+        "deep-alt": { "$value": "{color.primitive.cenote-deep}" }
+      },
+      "ink": {
+        "primary": { "$value": "{color.primitive.obsidian}", "$description": "15.2:1 contrast on Akumal Limestone (AAA)." },
+        "secondary": { "$value": "{color.primitive.slate}", "$description": "7.1:1 contrast on Akumal Limestone (AAA)." },
+        "on-dark": { "$value": "{color.primitive.limestone}" },
+        "on-dark-muted": { "$value": "{color.primitive.mist}" },
+        "on-accent": { "$value": "{color.primitive.white}" }
+      },
+      "accent": {
+        "primary": { "$value": "{color.primitive.crimson}", "$description": "Reserved for primary CTAs and brand focal points." },
+        "primary-hover": { "$value": "{color.primitive.crimson-deep}" },
+        "gold": { "$value": "{color.primitive.gold}", "$description": "Dark-mode accent and focus indicator." }
+      },
+      "status": {
+        "error-on-dark": { "$value": "{color.primitive.coral-tint}" },
+        "error-on-dark-border": { "$value": "{color.primitive.coral-light}" }
+      }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "display": { "$value": ["Cormorant Garamond", "Georgia", "serif"] },
+      "body": { "$value": ["Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "sans-serif"] }
+    },
+    "size": {
+      "$type": "dimension",
+      "body": { "$value": { "value": 1.0625, "unit": "rem" }, "$description": "17px base body size." },
+      "sm": { "$value": { "value": 0.9375, "unit": "rem" }, "$description": "15px secondary/UI metadata size." }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "base": { "$value": { "value": 4, "unit": "px" } }
+  },
+  "layout": {
+    "$type": "dimension",
+    "max-width": { "$value": { "value": 1220, "unit": "px" } }
+  },
+  "motion": {
+    "ease-out": {
+      "$type": "cubicBezier",
+      "$value": [0.22, 1, 0.36, 1]
+    }
+  },
+  "component": {
+    "button": {
+      "primary": {
+        "background": { "$type": "color", "$value": "{color.semantic.accent.primary}" },
+        "background-hover": { "$type": "color", "$value": "{color.semantic.accent.primary-hover}" },
+        "text": { "$type": "color", "$value": "{color.semantic.ink.on-accent}" }
+      }
+    },
+    "card": {
+      "background": { "$type": "color", "$value": "{color.semantic.bg.card}" }
+    }
+  }
+}
